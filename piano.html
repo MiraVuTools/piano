@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Khuôn Nhạc Piano 88 Nốt — Thu Gọn 2 Khuôn Nhạc</title>
+    <style>
+        /* =====================================================================
+           GIAO DIỆN SÁNG, HIỆN ĐẠI, TỰ CHỦ 100% (KHÔNG CDN, KHÔNG FONT NGOÀI)
+           ===================================================================== */
+        :root {
+            --bg-page: #f8fafc;
+            --bg-surface: #ffffff;
+            --border: #e2e8f0;
+            --border-strong: #cbd5e1;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --teal-nat: #0f766e;
+            --teal-nat-stroke: #115e59;
+            --slate-chr: #1e4f54;
+            --c4-amber: #d97706;
+            --c4-amber-dark: #92400e;
+            --c-blue: #0369a1;
+            --c-blue-dark: #075985;
+            --ledger-up: #15803d;
+            --ledger-up-bg: #dcfce7;
+            --ledger-down: #7e22ce;
+            --ledger-down-bg: #f3e8ff;
+            --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+            line-height: 1.4;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* =====================================================================
+           THANH CÔNG CỤ CỐ ĐỊNH 2 HÀNG (STICKY TOP)
+           ===================================================================== */
+        .toolbar-wrapper {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+        }
+
+        .toolbar {
+            padding: 8px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .toolbar-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px 8px;
+        }
+
+        .row-label {
+            font-size: 11px;
+            font-weight: 800;
+            color: #334155;
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin-right: 4px;
+        }
+
+        .brand-logo {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: var(--teal-nat);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--text-main);
+            white-space: nowrap;
+        }
+
+        .btn-group {
+            display: inline-flex;
+            align-items: center;
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2px;
+            gap: 2px;
+            flex-wrap: wrap;
+        }
+
+        .zoom-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #f8fafc;
+            border: 1px solid var(--border-strong);
+            border-radius: 8px;
+            padding: 2px 6px;
+        }
+
+        .gap-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f8fafc;
+            border: 1px solid var(--border-strong);
+            border-radius: 8px;
+            padding: 2px 8px;
+            height: 30px;
+        }
+
+        .gap-val {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--teal-nat);
+            min-width: 34px;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        button.btn {
+            appearance: none;
+            border: 1px solid transparent;
+            background: transparent;
+            color: #334155;
+            font-family: inherit;
+            font-size: 11.5px;
+            font-weight: 700;
+            height: 25px;
+            padding: 0 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            white-space: nowrap;
+            transition: background-color 0.12s ease, color 0.12s ease, transform 0.08s ease;
+            user-select: none;
+        }
+
+        button.btn:hover:not(:disabled) {
+            background: #e2e8f0;
+            color: #0f172a;
+        }
+
+        button.btn:active:not(:disabled) {
+            transform: scale(0.96);
+        }
+
+        button.btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        button.btn.icon-btn {
+            min-width: 24px;
+            padding: 0;
+            font-size: 14px;
+            font-weight: 800;
+            background: #ffffff;
+            border-color: var(--border-strong);
+            color: #0f172a;
+        }
+
+        button.btn.pct-btn {
+            min-width: 44px;
+            background: #f0fdfa;
+            border-color: #99f6e4;
+            color: var(--teal-nat);
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+        }
+
+        button.btn.active-teal {
+            background: var(--teal-nat);
+            color: #ffffff;
+            box-shadow: 0 1px 2px rgba(15, 118, 110, 0.25);
+        }
+
+        button.btn.active-dark {
+            background: #1e293b;
+            color: #ffffff;
+        }
+
+        button.btn.active-amber {
+            background: #fef3c7;
+            border-color: #f59e0b;
+            color: #92400e;
+        }
+
+        button.btn.toggle-chip {
+            background: #f8fafc;
+            border: 1px solid var(--border-strong);
+            color: #475569;
+            border-radius: 7px;
+            padding: 0 7px;
+            height: 26px;
+        }
+
+        button.btn.toggle-chip.on {
+            background: #f0fdfa;
+            border-color: #0f766e;
+            color: #115e59;
+        }
+
+        button.btn.toggle-chip.on-main {
+            background: #e2e8f0;
+            border-color: #334155;
+            color: #0f172a;
+        }
+
+        button.btn.toggle-chip.on-ledger {
+            background: var(--ledger-up-bg);
+            border-color: var(--ledger-up);
+            color: #14532d;
+        }
+
+        button.btn.toggle-chip.on-inline {
+            background: #fef9c3;
+            border-color: #ca8a04;
+            color: #713f12;
+        }
+
+        button.btn.toggle-chip.on-guide {
+            background: var(--ledger-down-bg);
+            border-color: var(--ledger-down);
+            color: #581c87;
+        }
+
+        button.btn.toggle-chip.on-hover {
+            background: #e0f2fe;
+            border-color: #0284c7;
+            color: #0c4a6e;
+        }
+
+        button.btn.export-btn {
+            background: #0f172a;
+            color: #ffffff;
+            padding: 0 11px;
+            margin-left: auto;
+            border-radius: 8px;
+            height: 28px;
+        }
+
+        button.btn.export-btn:hover {
+            background: #334155;
+            color: #ffffff;
+        }
+
+        input[type="range"].mini-slider {
+            width: 82px;
+            height: 5px;
+            accent-color: var(--teal-nat);
+            cursor: pointer;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 999px;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        /* Thanh trạng thái trực tiếp */
+        .status-strip {
+            background: #f8fafc;
+            border-top: 1px solid var(--border);
+            padding: 5px 12px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px 12px;
+            font-size: 11.5px;
+            color: var(--text-muted);
+        }
+
+        .status-left {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px 12px;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 40px;
+            height: 21px;
+            padding: 0 8px;
+            border-radius: 999px;
+            background: var(--c4-amber);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 11px;
+        }
+
+        .status-strip strong {
+            color: var(--text-main);
+        }
+
+        .toast-badge {
+            display: none;
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+            padding: 1px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* =====================================================================
+           KHUNG HIỂN THỊ KHUÔN NHẠC (CUỘN MƯỢT & THU PHÓNG)
+           ===================================================================== */
+        .viewport-container {
+            flex: 1;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        .staves-scroll-area {
+            flex: 1;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            overflow: auto;
+            -webkit-overflow-scrolling: touch;
+            position: relative;
+            min-height: 260px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .staves-scroll-area.align-top-left {
+            align-items: flex-start;
+            justify-content: flex-start;
+        }
+
+        .staves-scroll-area::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        .staves-scroll-area::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        .staves-scroll-area::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 999px;
+            border: 2px solid #f1f5f9;
+        }
+
+        .svg-holder {
+            display: inline-block;
+            background: #ffffff;
+            line-height: 0;
+            padding: 6px;
+        }
+
+        /* Tương tác nốt nhạc */
+        .note-node {
+            cursor: pointer;
+        }
+
+        .note-node:hover .note-shape {
+            filter: brightness(1.12);
+        }
+
+        .note-node.is-linked .linked-ring {
+            opacity: 1 !important;
+        }
+
+        .note-node.is-playing .note-shape {
+            fill: #f59e0b !important;
+            stroke: #b45309 !important;
+            stroke-width: 2.2 !important;
+        }
+
+        .note-node.is-playing .note-text {
+            fill: #0f172a !important;
+        }
+
+        /* Chân trang chú thích */
+        .footer-bar {
+            padding: 6px 12px 10px;
+            font-size: 11px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px 12px;
+        }
+
+        .legend-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-weight: 600;
+        }
+
+        .error-banner {
+            display: none;
+            margin: 8px 12px 0;
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            input[type="range"].mini-slider {
+                width: 66px;
+            }
+            button.btn.export-btn {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="errorBanner" class="error-banner" role="alert"></div>
+
+    <!-- Thanh công cụ cố định 2 hàng -->
+    <header class="toolbar-wrapper">
+        <div class="toolbar">
+            <!-- HÀNG 1: Tiêu đề + 88/52 nốt + ♯/♭ + Thu phóng + Tải PNG -->
+            <div class="toolbar-row">
+                <div class="brand">
+                    <div class="brand-logo">88</div>
+                    <span class="brand-title">Khuôn Nhạc Piano</span>
+                </div>
+
+                <div class="btn-group" role="group" aria-label="Tập nốt">
+                    <button type="button" id="btnModeAll" class="btn active-teal">88 nốt</button>
+                    <button type="button" id="btnModeNat" class="btn">52 trắng</button>
+                </div>
+
+                <div class="btn-group" role="group" aria-label="Dấu hóa">
+                    <button type="button" id="btnSharp" class="btn active-dark">♯</button>
+                    <button type="button" id="btnFlat" class="btn">♭</button>
+                </div>
+
+                <div class="zoom-group" role="group" aria-label="Thu phóng">
+                    <button type="button" id="btnZoomOut" class="btn icon-btn" title="Thu nhỏ (-15% | Phím -)">−</button>
+                    <input type="range" id="zoomSlider" class="mini-slider" min="20" max="300" step="5" value="100" aria-label="Thanh trượt thu phóng">
+                    <button type="button" id="btnZoomPct" class="btn pct-btn" title="Nhấn để về 100% (Phím 0)">100%</button>
+                    <button type="button" id="btnZoomIn" class="btn icon-btn" title="Phóng to (+15% | Phím +)">+</button>
+                    <button type="button" id="btnFitWidth" class="btn" title="Vừa chiều rộng">Vừa ngang</button>
+                    <button type="button" id="btnFitPage" class="btn" title="Vừa trọn trang">Vừa trang</button>
+                    <button type="button" id="btnZoom100" class="btn" title="Kích thước gốc 100%">100%</button>
+                </div>
+
+                <button type="button" id="btnExportPng" class="btn export-btn">⬇ Tải PNG</button>
+            </div>
+
+            <!-- HÀNG 2: Chế độ ẩn nốt & thu gọn + Phạm vi + Khoảng cách 2 khuôn + Kiểu dòng phụ + Bật/tắt nhãn -->
+            <div class="toolbar-row">
+                <div class="btn-group" role="group" aria-label="Chế độ lọc">
+                    <button type="button" id="btnFilterHide" class="btn active-teal" title="Ẩn luôn nốt vượt phạm vi và kéo 2 khuôn nhạc sát lại gần nhau">Ẩn nốt &amp; thu gọn</button>
+                    <button type="button" id="btnFilterLines" class="btn" title="Giữ đủ 88/52 nốt, chỉ ẩn bớt đường kẻ phụ">Chỉ ẩn dòng phụ</button>
+                </div>
+
+                <div class="btn-group" id="presetGroup" role="group" aria-label="Phạm vi dòng kẻ phụ">
+                    <button type="button" class="btn" data-preset="0">0</button>
+                    <button type="button" class="btn" data-preset="1">±1</button>
+                    <button type="button" class="btn" data-preset="2">±2</button>
+                    <button type="button" class="btn active-teal" data-preset="3">±3</button>
+                    <button type="button" class="btn" data-preset="4">±4</button>
+                    <button type="button" class="btn" data-preset="5">±5</button>
+                    <button type="button" class="btn" data-preset="6">±6</button>
+                    <button type="button" class="btn" data-preset="splitC4" title="Khóa Fa: A0→C4, Khóa Sol: C4→C8 (đủ 88 nốt, 2 khuôn vẫn sát nhau)">Chia C4 (88)</button>
+                    <button type="button" class="btn" data-preset="all">Đủ 88</button>
+                </div>
+
+                <div class="gap-group" title="Chỉnh khoảng cách dọc giữa 2 khuôn nhạc">
+                    <span class="row-label">Khoảng cách 2 khuôn</span>
+                    <input type="range" id="staffGapSlider" class="mini-slider" style="width:70px;" min="8" max="120" step="2" value="28" aria-label="Khoảng cách giữa 2 khuôn nhạc">
+                    <span id="staffGapVal" class="gap-val">28px</span>
+                </div>
+
+                <div class="btn-group" role="group" aria-label="Kiểu vẽ dòng kẻ phụ">
+                    <button type="button" class="btn active-dark" data-style="stacked">Xếp đủ</button>
+                    <button type="button" class="btn" data-style="compact">Gọn (tại nốt)</button>
+                    <button type="button" class="btn" data-style="c_only">Chỉ Đô (C)</button>
+                </div>
+
+                <button type="button" id="btnToggleMain" class="btn toggle-chip on-main">Số chính</button>
+                <button type="button" id="btnToggleLedgerNums" class="btn toggle-chip on-ledger">Số phụ</button>
+                <button type="button" id="btnToggleInlineNums" class="btn toggle-chip on-inline">Số sát nốt</button>
+                <button type="button" id="btnToggleGuide" class="btn toggle-chip on-guide">Đường gióng</button>
+                <button type="button" id="btnToggleHover" class="btn toggle-chip on-hover">Rê xem đủ</button>
+            </div>
+        </div>
+
+        <!-- Thanh trạng thái trực tiếp -->
+        <div class="status-strip">
+            <div class="status-left" id="statusLeft">
+                <span id="statusSummary">Đang khởi tạo khuôn nhạc...</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span id="statusNote" style="display:none;align-items:center;gap:6px;">
+                    <span id="noteBadgePill" class="status-badge">C4</span>
+                    <strong id="noteDetailText">C4 • Đô 4 • 261.63 Hz</strong>
+                </span>
+                <span id="toastBadge" class="toast-badge"></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Khung cuộn chứa 2 khuôn nhạc SVG -->
+    <main class="viewport-container">
+        <div id="scrollArea" class="staves-scroll-area">
+            <div id="svgHolder" class="svg-holder"></div>
+        </div>
+    </main>
+
+    <!-- Chú thích màu sắc ngắn gọn -->
+    <footer class="footer-bar">
+        <div class="legend-row">
+            <span class="legend-item"><span class="dot" style="background:#0f766e;"></span> Nốt tự nhiên</span>
+            <span class="legend-item"><span class="dot" style="background:#1e4f54;"></span> Phím đen (♯/♭)</span>
+            <span class="legend-item"><span class="dot" style="background:#d97706;"></span> Đô giữa (C4)</span>
+            <span class="legend-item"><span class="dot" style="background:#0369a1;"></span> Nốt Đô (C)</span>
+            <span class="legend-item"><span class="dot" style="background:#15803d;"></span> Dòng phụ trên (+)</span>
+            <span class="legend-item"><span class="dot" style="background:#7e22ce;"></span> Dòng phụ dưới (−)</span>
+        </div>
+        <div>Ctrl+cuộn / chụm 2 ngón để thu phóng • Phím tắt: <strong>+</strong>, <strong>−</strong>, <strong>0</strong> • Nhấn nốt để nghe piano</div>
+    </footer>
+
+    <script>
+        (function () {
+            "use strict";
+
+            /**
+             * =====================================================================
+             * 1. HẰNG SỐ NHẠC LÝ & KÍCH THƯỚC HÌNH HỌC CHUẨN
+             * =====================================================================
+             */
+            const SVG_NS = "http://www.w3.org/2000/svg";
+            const FONT_STACK = "system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif";
+            const LETTERS = ["C", "D", "E", "F", "G", "A", "B"];
+            const VIET_NAMES = { C: "Đô", D: "Rê", E: "Mi", F: "Fa", G: "Sol", A: "La", B: "Si" };
+
+            const PC_SHARP = [
+                { letter: "C", acc: "", isBlack: false },
+                { letter: "C", acc: "♯", isBlack: true },
+                { letter: "D", acc: "", isBlack: false },
+                { letter: "D", acc: "♯", isBlack: true },
+                { letter: "E", acc: "", isBlack: false },
+                { letter: "F", acc: "", isBlack: false },
+                { letter: "F", acc: "♯", isBlack: true },
+                { letter: "G", acc: "", isBlack: false },
+                { letter: "G", acc: "♯", isBlack: true },
+                { letter: "A", acc: "", isBlack: false },
+                { letter: "A", acc: "♯", isBlack: true },
+                { letter: "B", acc: "", isBlack: false }
+            ];
+
+            const PC_FLAT = [
+                { letter: "C", acc: "", isBlack: false },
+                { letter: "D", acc: "♭", isBlack: true },
+                { letter: "D", acc: "", isBlack: false },
+                { letter: "E", acc: "♭", isBlack: true },
+                { letter: "E", acc: "", isBlack: false },
+                { letter: "F", acc: "", isBlack: false },
+                { letter: "G", acc: "♭", isBlack: true },
+                { letter: "G", acc: "", isBlack: false },
+                { letter: "A", acc: "♭", isBlack: true },
+                { letter: "A", acc: "", isBlack: false },
+                { letter: "B", acc: "♭", isBlack: true },
+                { letter: "B", acc: "", isBlack: false }
+            ];
+
+            const STEP = 8;          // 1 bậc diatonic = 8px
+            const LINE_GAP = 16;     // Khoảng cách giữa 2 dòng chính = 16px (5 dòng = 64px)
+            const CORE_SPAN = 8;     // offset 0 (dòng 1) -> offset 8 (dòng 5)
+
+            const STAFF_CONFIGS = [
+                {
+                    key: "treble",
+                    shortName: "Khóa Sol",
+                    title: "Khóa Sol",
+                    line1Diatonic: 30, // E4
+                    line5Diatonic: 38, // F5
+                    lineNames: ["E4", "G4", "B4", "D5", "F5"],
+                    clefAnchorOffset: 2 // Vòng xoắn ôm dòng 2 (G4)
+                },
+                {
+                    key: "bass",
+                    shortName: "Khóa Fa",
+                    title: "Khóa Fa",
+                    line1Diatonic: 18, // G2
+                    line5Diatonic: 26, // A3
+                    lineNames: ["G2", "B2", "D3", "F3", "A3"],
+                    clefAnchorOffset: 6 // 2 dấu chấm ôm dòng 4 (F3)
+                }
+            ];
+
+            // Trạng thái mặc định: 88 nốt, ♯, Ẩn nốt & thu gọn, phạm vi ±3, khoảng cách 28px, Xếp đủ
+            const state = {
+                noteMode: "all",          // "all" (88) | "natural" (52)
+                accidental: "sharp",      // "sharp" | "flat"
+                filterMode: "hide",       // "hide" (Ẩn nốt & thu gọn) | "linesOnly" (Chỉ ẩn dòng phụ)
+                preset: "3",              // "0".."6" | "splitC4" | "all"
+                staffGap: 28,             // 8..120px
+                ledgerStyle: "stacked",   // "stacked" | "compact" | "c_only"
+                showMainNums: true,
+                showLedgerNums: true,
+                showInlineNums: true,
+                showGuides: true,
+                hoverReveal: true,
+                zoom: 1.0,
+                activeZoomPreset: "fitPage",
+                selectedMidi: null
+            };
+
+            let currentSvgEl = null;
+            let hoverOverlayLayers = {};
+            let baseVbWidth = 1000;
+            let baseVbHeight = 500;
+            let audioCtx = null;
+            let toastTimer = null;
+
+            /**
+             * =====================================================================
+             * 2. TIỆN ÍCH SVG & NHẠC LÝ
+             * =====================================================================
+             */
+            function svgEl(tag, attrs) {
+                const el = document.createElementNS(SVG_NS, tag);
+                if (attrs) {
+                    const keys = Object.keys(attrs);
+                    for (let i = 0; i < keys.length; i++) {
+                        const k = keys[i];
+                        const v = attrs[k];
+                        if (v !== undefined && v !== null && !Number.isNaN(v)) {
+                            el.setAttribute(k, String(v));
+                        }
+                    }
+                }
+                return el;
+            }
+
+            function showError(err) {
+                const el = document.getElementById("errorBanner");
+                if (el) {
+                    el.style.display = "block";
+                    el.textContent = "Lỗi: " + (err && err.message ? err.message : String(err));
+                }
+                console.error(err);
+            }
+
+            function showToast(msg) {
+                const el = document.getElementById("toastBadge");
+                if (!el) return;
+                el.textContent = msg;
+                el.style.display = "inline-block";
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    el.style.display = "none";
+                }, 2400);
+            }
+
+            /**
+             * Tạo mảng 88 nốt Piano (MIDI 21 = A0 .. MIDI 108 = C8)
+             */
+            function buildNotes(noteMode, accidental) {
+                const table = accidental === "sharp" ? PC_SHARP : PC_FLAT;
+                const notes = [];
+                for (let midi = 21; midi <= 108; midi++) {
+                    const pc = midi % 12;
+                    const octave = Math.floor(midi / 12) - 1;
+                    const info = table[pc];
+                    if (noteMode === "natural" && info.isBlack) continue;
+
+                    const diatonic = octave * 7 + LETTERS.indexOf(info.letter);
+                    const freq = 440 * Math.pow(2, (midi - 69) / 12);
+                    const label = info.letter + info.acc + octave;
+                    const vietAcc = info.acc === "♯" ? " thăng" : (info.acc === "♭" ? " giáng" : "");
+                    const vietName = VIET_NAMES[info.letter] + vietAcc + " " + octave;
+
+                    notes.push({
+                        midi: midi,
+                        keyNum: midi - 20,
+                        octave: octave,
+                        letter: info.letter,
+                        acc: info.acc,
+                        isBlack: info.isBlack,
+                        isC: info.letter === "C" && !info.isBlack,
+                        isMiddleC: midi === 60,
+                        diatonic: diatonic,
+                        freq: freq,
+                        label: label,
+                        vietName: vietName
+                    });
+                }
+                return notes;
+            }
+
+            function getMaxLedgerForPreset(preset) {
+                if (preset === "all" || preset === "splitC4") return Infinity;
+                return Number(preset);
+            }
+
+            /**
+             * Công thức chính xác số dòng kẻ phụ cần dùng cho 1 offset
+             */
+            function getLedgerNeeded(offset) {
+                if (offset > CORE_SPAN) return Math.floor((offset - CORE_SPAN) / 2);
+                if (offset < 0) return Math.floor((-offset) / 2);
+                return 0;
+            }
+
+            /**
+             * Lọc danh sách nốt hiển thị trên từng khuôn nhạc
+             */
+            function getVisibleNotesForStaff(allNotes, cfg) {
+                if (state.preset === "splitC4") {
+                    if (cfg.key === "bass") {
+                        return allNotes.filter(n => n.midi <= 60); // A0 .. C4
+                    }
+                    return allNotes.filter(n => n.midi >= 60); // C4 .. C8
+                }
+                if (state.filterMode === "linesOnly" || state.preset === "all") {
+                    return allNotes;
+                }
+                const maxLedger = getMaxLedgerForPreset(state.preset);
+                return allNotes.filter(n => {
+                    const offset = n.diatonic - cfg.line1Diatonic;
+                    return getLedgerNeeded(offset) <= maxLedger;
+                });
+            }
+
+            function describePosition(offset, cfg) {
+                if (offset >= 0 && offset <= CORE_SPAN) {
+                    if (offset % 2 === 0) {
+                        const lineNum = offset / 2 + 1;
+                        return "Dòng chính " + lineNum + " (" + cfg.lineNames[lineNum - 1] + ")";
+                    }
+                    return "Khe chính " + ((offset + 1) / 2);
+                }
+                if (offset < 0) {
+                    if (offset === -1) return "Khe dưới dòng 1";
+                    if (offset % 2 === 0) return "Dòng phụ " + (offset / 2);
+                    return "Khe phụ -" + ((-offset - 1) / 2);
+                }
+                const d = offset - CORE_SPAN;
+                if (d === 1) return "Khe trên dòng 5";
+                if (d % 2 === 0) return "Dòng phụ +" + (d / 2);
+                return "Khe phụ +" + ((d - 1) / 2);
+            }
+
+            /**
+             * =====================================================================
+             * 3. ÂM THANH PIANO TỔNG HỢP (WEB AUDIO API)
+             * =====================================================================
+             */
+            function playPianoTone(freq) {
+                try {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) return;
+                    if (!audioCtx) audioCtx = new AudioCtx();
+                    if (audioCtx.state === "suspended") audioCtx.resume();
+
+                    const now = audioCtx.currentTime;
+                    const filter = audioCtx.createBiquadFilter();
+                    filter.type = "lowpass";
+                    filter.frequency.setValueAtTime(Math.min(freq * 6, 7000), now);
+                    filter.frequency.exponentialRampToValueAtTime(Math.max(freq * 1.4, 320), now + 1.1);
+
+                    const master = audioCtx.createGain();
+                    master.gain.setValueAtTime(0.001, now);
+                    master.gain.linearRampToValueAtTime(0.26, now + 0.012);
+                    master.gain.exponentialRampToValueAtTime(0.08, now + 0.34);
+                    master.gain.exponentialRampToValueAtTime(0.0008, now + 1.5);
+
+                    const osc1 = audioCtx.createOscillator();
+                    osc1.type = "triangle";
+                    osc1.frequency.setValueAtTime(freq, now);
+
+                    const osc2 = audioCtx.createOscillator();
+                    osc2.type = "sine";
+                    osc2.frequency.setValueAtTime(freq * 2, now);
+                    const g2 = audioCtx.createGain();
+                    g2.gain.setValueAtTime(0.22, now);
+
+                    const osc3 = audioCtx.createOscillator();
+                    osc3.type = "sine";
+                    osc3.frequency.setValueAtTime(freq * 3, now);
+                    const g3 = audioCtx.createGain();
+                    g3.gain.setValueAtTime(0.06, now);
+
+                    osc1.connect(filter);
+                    osc2.connect(g2);
+                    g2.connect(filter);
+                    osc3.connect(g3);
+                    g3.connect(filter);
+
+                    filter.connect(master);
+                    master.connect(audioCtx.destination);
+
+                    osc1.start(now);
+                    osc2.start(now);
+                    osc3.start(now);
+                    osc1.stop(now + 1.55);
+                    osc2.stop(now + 1.55);
+                    osc3.stop(now + 1.55);
+                } catch (e) {
+                    console.warn("Web Audio error:", e);
+                }
+            }
+
+            /**
+             * =====================================================================
+             * 4. VẼ KHÓA SOL & KHÓA FA BẰNG VECTOR <path> NỘI TUYẾN
+             * =====================================================================
+             */
+            function drawTrebleClef(parent, cx, yG4) {
+                const scale = LINE_GAP / 18;
+                const g = svgEl("g", {
+                    transform: "translate(" + cx + ", " + yG4 + ") scale(" + scale.toFixed(3) + ")"
+                });
+                g.appendChild(svgEl("path", {
+                    d: "M 3 -52 C 9 -52, 12 -43, 10 -33 C 7 -22, -4 -12, -11 -2 C -17 8, -15 21, -4 25 C 6 29, 17 22, 17 11 C 17 1, 9 -6, 0 -6 C -8 -6, -13 0, -12 8 C -11 14, -5 17, -1 16 C -4 14, -5 9, -3 5 C -1 1, 4 0, 8 5 C 11 9, 9 18, 1 20 C -7 21, -12 15, -10 6 C -8 -3, 4 -13, 11 -23 C 16 -32, 15 -48, 7 -55 C 1 -60, -6 -54, -5 -44 L 5 39 C 6 47, 2 52, -5 52 C -11 52, -15 47, -12 41 C -10 37, -4 37, -3 42 C -2 45, -5 48, -8 48 C -4 50, 1 48, 1 40 L -7 -41 C -8 -48, -2 -52, 3 -52 Z",
+                    fill: "#0f172a",
+                    stroke: "#0f172a",
+                    "stroke-width": 0.4,
+                    "stroke-linejoin": "round"
+                }));
+                parent.appendChild(g);
+            }
+
+            function drawBassClef(parent, cx, yF3) {
+                const scale = LINE_GAP / 20;
+                const g = svgEl("g", {
+                    transform: "translate(" + cx + ", " + yF3 + ") scale(" + scale.toFixed(3) + ")"
+                });
+                g.appendChild(svgEl("path", {
+                    d: "M -13 -1 C -13 -12, -4 -20, 6 -20 C 18 -20, 24 -10, 24 3 C 24 20, 8 34, -15 44 L -16 40.5 C 2 31, 14 18, 14 1 C 14 -9, 9 -14, 2 -14 C -4 -14, -8 -9, -8 -4 C -4 -6, 2 -4, 2 1 C 2 6, -4 9, -9 8 C -12 7, -14 3, -13 -1 Z",
+                    fill: "#0f172a"
+                }));
+                g.appendChild(svgEl("circle", { cx: 31, cy: -10, r: 3.3, fill: "#0f172a" }));
+                g.appendChild(svgEl("circle", { cx: 31, cy: 10, r: 3.3, fill: "#0f172a" }));
+                parent.appendChild(g);
+            }
+
+            function drawBadge(parent, x, y, text, bg, fg, w, h, fontSize) {
+                const g = svgEl("g", { "pointer-events": "none" });
+                g.appendChild(svgEl("rect", {
+                    x: x - w / 2,
+                    y: y - h / 2,
+                    width: w,
+                    height: h,
+                    rx: 3.5,
+                    ry: 3.5,
+                    fill: bg
+                }));
+                const t = svgEl("text", {
+                    x: x,
+                    y: y,
+                    fill: fg,
+                    "font-family": FONT_STACK,
+                    "font-size": fontSize || 8.5,
+                    "font-weight": 800,
+                    "text-anchor": "middle",
+                    "dominant-baseline": "central",
+                    dy: "0.03em"
+                });
+                t.textContent = text;
+                g.appendChild(t);
+                parent.appendChild(g);
+            }
+
+            /**
+             * =====================================================================
+             * 5. LỚP OVERLAY TẠM THỜI KHI RÊ CHUỘT (XEM ĐỦ CHỒNG DÒNG KẺ PHỤ)
+             * =====================================================================
+             */
+            function clearHoverOverlays() {
+                const keys = Object.keys(hoverOverlayLayers);
+                for (let i = 0; i < keys.length; i++) {
+                    if (hoverOverlayLayers[keys[i]]) hoverOverlayLayers[keys[i]].innerHTML = "";
+                }
+            }
+
+            function showHoverOverlay(note, cfg, cx, yForOffset, ledHalf) {
+                if (!state.hoverReveal) return;
+                const layer = hoverOverlayLayers[cfg.key];
+                if (!layer) return;
+                layer.innerHTML = "";
+
+                const offset = note.diatonic - cfg.line1Diatonic;
+                if (offset >= -1 && offset <= CORE_SPAN + 1) return;
+
+                const isAbove = offset > CORE_SPAN;
+                const color = isAbove ? "#15803d" : "#7e22ce";
+                const bg = isAbove ? "#dcfce7" : "#f3e8ff";
+
+                if (isAbove) {
+                    const topLed = offset % 2 === 0 ? offset : offset - 1;
+                    for (let off = CORE_SPAN + 2; off <= topLed; off += 2) {
+                        const ly = yForOffset(off);
+                        layer.appendChild(svgEl("line", {
+                            x1: cx - ledHalf - 2,
+                            y1: ly,
+                            x2: cx + ledHalf + 2,
+                            y2: ly,
+                            stroke: color,
+                            "stroke-width": off === offset ? 2.1 : 1.3,
+                            "stroke-linecap": "round"
+                        }));
+                    }
+                    const lbl = describePosition(offset, cfg);
+                    drawBadge(layer, cx, yForOffset(offset) - 18, lbl, bg, color, lbl.length * 5.2 + 12, 15, 8.8);
+                } else {
+                    const botLed = offset % 2 === 0 ? offset : offset + 1;
+                    for (let off = -2; off >= botLed; off -= 2) {
+                        const ly = yForOffset(off);
+                        layer.appendChild(svgEl("line", {
+                            x1: cx - ledHalf - 2,
+                            y1: ly,
+                            x2: cx + ledHalf + 2,
+                            y2: ly,
+                            stroke: color,
+                            "stroke-width": off === offset ? 2.1 : 1.3,
+                            "stroke-linecap": "round"
+                        }));
+                    }
+                    const lbl = describePosition(offset, cfg);
+                    drawBadge(layer, cx, yForOffset(offset) + 18, lbl, bg, color, lbl.length * 5.2 + 12, 15, 8.8);
+                }
+            }
+
+            /**
+             * =====================================================================
+             * 6. CẬP NHẬT THANH TRẠNG THÁI
+             * =====================================================================
+             */
+            function updateNoteStatus(note, activeStaffName) {
+                const wrap = document.getElementById("statusNote");
+                const pill = document.getElementById("noteBadgePill");
+                const text = document.getElementById("noteDetailText");
+                if (!wrap || !pill || !text || !note) return;
+
+                wrap.style.display = "inline-flex";
+                pill.textContent = note.label;
+                pill.style.backgroundColor = note.isMiddleC ? "#d97706" : (note.isC ? "#0369a1" : (note.isBlack ? "#1e4f54" : "#0f766e"));
+
+                const offT = note.diatonic - STAFF_CONFIGS[0].line1Diatonic;
+                const offB = note.diatonic - STAFF_CONFIGS[1].line1Diatonic;
+                const posInfo = activeStaffName === "Khóa Sol"
+                    ? describePosition(offT, STAFF_CONFIGS[0]) + " (Sol)"
+                    : activeStaffName === "Khóa Fa"
+                        ? describePosition(offB, STAFF_CONFIGS[1]) + " (Fa)"
+                        : "Sol: " + describePosition(offT, STAFF_CONFIGS[0]) + " • Fa: " + describePosition(offB, STAFF_CONFIGS[1]);
+
+                text.textContent = note.vietName + " • #" + note.keyNum + "/88 • " + note.freq.toFixed(2) + " Hz • " + posInfo;
+            }
+
+            /**
+             * =====================================================================
+             * 7. TÍNH TOÁN BOUNDING BOX ĐỘNG & VẼ 2 KHUÔN NHẠC THU GỌN
+             * =====================================================================
+             */
+            function renderAll() {
+                try {
+                    const holder = document.getElementById("svgHolder");
+                    if (!holder) return;
+                    holder.innerHTML = "";
+                    hoverOverlayLayers = {};
+
+                    const allNotes = buildNotes(state.noteMode, state.accidental);
+                    const maxLedgerCap = getMaxLedgerForPreset(state.preset);
+
+                    // Bố cục ngang gọn gàng, đảm bảo 0% chồng chéo
+                    const outerPadX = 16;
+                    const outerPadY = 16;
+                    const clefAreaW = 54;
+                    const leftNumColX = outerPadX + clefAreaW + 18;
+                    const barX = leftNumColX + 22;
+                    const startNoteX = barX + 30;
+                    const stepX = state.noteMode === "all" ? 26 : 30;
+
+                    // Chuẩn bị dữ liệu cho từng khuôn nhạc & tính chính xác chiều cao động
+                    let maxNotesCount = 0;
+                    const staffLayouts = STAFF_CONFIGS.map(cfg => {
+                        const notes = getVisibleNotesForStaff(allNotes, cfg);
+                        if (notes.length > maxNotesCount) maxNotesCount = notes.length;
+
+                        // Tính biên dọc CHẶT theo các nốt ĐANG HIỂN THỊ (luôn bao gồm [0..8] cho 5 dòng chính)
+                        let minOff = 0;
+                        let maxOff = CORE_SPAN;
+                        for (let i = 0; i < notes.length; i++) {
+                            const off = notes[i].diatonic - cfg.line1Diatonic;
+                            if (off < minOff) minOff = off;
+                            if (off > maxOff) maxOff = off;
+                        }
+
+                        // Chừa biên nhỏ đủ để khóa nhạc và nhãn số sát nốt không bị cắt
+                        const topPadPx = Math.max(24, cfg.key === "treble" ? 26 : 20);
+                        const botPadPx = Math.max(22, cfg.key === "treble" ? 26 : 20);
+                        const heightPx = (maxOff - minOff) * STEP + topPadPx + botPadPx;
+
+                        return {
+                            cfg,
+                            notes,
+                            minOff,
+                            maxOff,
+                            topPadPx,
+                            botPadPx,
+                            heightPx
+                        };
+                    });
+
+                    const rightEdgeOfNotes = startNoteX + Math.max(0, maxNotesCount - 1) * stepX + 34;
+                    const rightNumColX = rightEdgeOfNotes + 22;
+                    baseVbWidth = Math.ceil(rightNumColX + outerPadX + 14);
+                    baseVbHeight = Math.ceil(
+                        outerPadY * 2 +
+                        staffLayouts[0].heightPx +
+                        state.staffGap +
+                        staffLayouts[1].heightPx
+                    );
+
+                    const svg = svgEl("svg", {
+                        id: "master-staves-svg",
+                        xmlns: SVG_NS,
+                        viewBox: "0 0 " + baseVbWidth + " " + baseVbHeight,
+                        width: Math.round(baseVbWidth * state.zoom),
+                        height: Math.round(baseVbHeight * state.zoom),
+                        role: "img",
+                        "aria-label": "Khuôn nhạc Piano 2 khuôn (Khóa Sol & Khóa Fa)"
+                    });
+                    svg.style.display = "block";
+
+                    svg.appendChild(svgEl("rect", {
+                        x: 0,
+                        y: 0,
+                        width: baseVbWidth,
+                        height: baseVbHeight,
+                        fill: "#ffffff"
+                    }));
+
+                    let currentTopY = outerPadY;
+                    const summaryParts = [];
+
+                    for (let sIdx = 0; sIdx < staffLayouts.length; sIdx++) {
+                        const layout = staffLayouts[sIdx];
+                        const { cfg, notes, minOff, maxOff, topPadPx, heightPx } = layout;
+                        const yForOffset = (off) => currentTopY + topPadPx + (maxOff - off) * STEP;
+
+                        const staffGroup = svgEl("g", { class: "staff-" + cfg.key });
+                        const guideLayer   = svgEl("g", { class: "layer-guides" });
+                        const mainLayer    = svgEl("g", { class: "layer-main" });
+                        const ledgerLayer  = svgEl("g", { class: "layer-ledgers" });
+                        const clefLayer    = svgEl("g", { class: "layer-clef" });
+                        const labelLayer   = svgEl("g", { class: "layer-labels" });
+                        const noteLayer    = svgEl("g", { class: "layer-notes" });
+                        const hoverOverlay = svgEl("g", { class: "layer-hover-overlay", "pointer-events": "none" });
+                        hoverOverlayLayers[cfg.key] = hoverOverlay;
+
+                        // Tìm danh sách bậc dòng phụ thực tế nằm trong khung nhìn của khuôn
+                        const visUpLedgers = [];
+                        const visDownLedgers = [];
+                        const upperBoundOff = Number.isFinite(maxLedgerCap)
+                            ? Math.min(maxOff, CORE_SPAN + maxLedgerCap * 2)
+                            : maxOff;
+                        const lowerBoundOff = Number.isFinite(maxLedgerCap)
+                            ? Math.max(minOff, -maxLedgerCap * 2)
+                            : minOff;
+
+                        for (let off = CORE_SPAN + 2; off <= upperBoundOff; off += 2) visUpLedgers.push(off);
+                        for (let off = -2; off >= lowerBoundOff; off -= 2) visDownLedgers.push(off);
+
+                        // Đường gióng ngang nét đứt mờ cho dòng kẻ phụ
+                        if (state.showGuides) {
+                            for (let i = 0; i < visUpLedgers.length; i++) {
+                                const ly = yForOffset(visUpLedgers[i]);
+                                guideLayer.appendChild(svgEl("line", {
+                                    x1: barX,
+                                    y1: ly,
+                                    x2: rightEdgeOfNotes,
+                                    y2: ly,
+                                    stroke: "#15803d",
+                                    "stroke-width": 0.85,
+                                    "stroke-dasharray": "4 5",
+                                    opacity: "0.28"
+                                }));
+                            }
+                            for (let i = 0; i < visDownLedgers.length; i++) {
+                                const ly = yForOffset(visDownLedgers[i]);
+                                guideLayer.appendChild(svgEl("line", {
+                                    x1: barX,
+                                    y1: ly,
+                                    x2: rightEdgeOfNotes,
+                                    y2: ly,
+                                    stroke: "#7e22ce",
+                                    "stroke-width": 0.85,
+                                    "stroke-dasharray": "4 5",
+                                    opacity: "0.28"
+                                }));
+                            }
+                        }
+
+                        // 5 dòng kẻ chính (1–5 từ dưới lên)
+                        const yLine1 = yForOffset(0);
+                        const yLine5 = yForOffset(CORE_SPAN);
+                        for (let i = 0; i < 5; i++) {
+                            const off = i * 2;
+                            const ly = yForOffset(off);
+                            mainLayer.appendChild(svgEl("line", {
+                                x1: barX,
+                                y1: ly,
+                                x2: rightEdgeOfNotes,
+                                y2: ly,
+                                stroke: "#1e293b",
+                                "stroke-width": 1.35
+                            }));
+                            if (state.showMainNums) {
+                                drawBadge(labelLayer, leftNumColX, ly, String(i + 1), "#1e293b", "#ffffff", 18, 13, 8.2);
+                                drawBadge(labelLayer, rightNumColX, ly, String(i + 1), "#1e293b", "#ffffff", 18, 13, 8.2);
+                            }
+                        }
+
+                        // Vạch dọc bo tròn & khóa nhạc vector chuẩn xác
+                        clefLayer.appendChild(svgEl("rect", {
+                            x: barX - 3,
+                            y: yLine5 - 12,
+                            width: 6,
+                            height: (yLine1 - yLine5) + 24,
+                            rx: 3,
+                            ry: 3,
+                            fill: "#94a3b8",
+                            opacity: "0.75"
+                        }));
+
+                        const clefX = outerPadX + clefAreaW / 2;
+                        if (cfg.key === "treble") {
+                            drawTrebleClef(clefLayer, clefX, yForOffset(cfg.clefAnchorOffset));
+                        } else {
+                            drawBassClef(clefLayer, clefX - 4, yForOffset(cfg.clefAnchorOffset));
+                        }
+
+                        // Cột đánh số dòng kẻ phụ (±) hai bên khuôn
+                        if (state.showLedgerNums) {
+                            for (let i = 0; i < visUpLedgers.length; i++) {
+                                const off = visUpLedgers[i];
+                                const ly = yForOffset(off);
+                                const idx = (off - CORE_SPAN) / 2;
+                                const lbl = "+" + idx;
+                                drawBadge(labelLayer, leftNumColX, ly, lbl, "#dcfce7", "#15803d", lbl.length >= 3 ? 25 : 21, 12.5, 8);
+                            }
+                            for (let i = 0; i < visDownLedgers.length; i++) {
+                                const off = visDownLedgers[i];
+                                const ly = yForOffset(off);
+                                const idx = -off / 2;
+                                const lbl = "-" + idx;
+                                drawBadge(labelLayer, leftNumColX, ly, lbl, "#f3e8ff", "#7e22ce", lbl.length >= 3 ? 25 : 21, 12.5, 8);
+                            }
+                        }
+
+                        // Lưu vị trí nốt ngoài cùng theo mỗi bậc dòng kẻ phụ để gắn nhãn "Số sát nốt" không chồng lấn
+                        const outerNoteByLedger = {};
+
+                        // Vẽ dòng kẻ phụ & từng nốt nhạc
+                        for (let i = 0; i < notes.length; i++) {
+                            const note = notes[i];
+                            const offset = note.diatonic - cfg.line1Diatonic;
+                            const cx = startNoteX + i * stepX;
+                            const cy = yForOffset(offset);
+                            const isChr = note.isBlack;
+                            const halfW = isChr ? 14.5 : 11;
+                            const ledHalf = halfW + 4.5;
+
+                            // Vẽ dòng kẻ phụ
+                            const isAbove = offset >= CORE_SPAN + 2;
+                            const isBelow = offset <= -2;
+                            const allowForStyle = state.ledgerStyle !== "c_only" || note.isC;
+
+                            if (allowForStyle && (isAbove || isBelow)) {
+                                if (isAbove) {
+                                    const capOff = Number.isFinite(maxLedgerCap)
+                                        ? Math.min(offset, CORE_SPAN + maxLedgerCap * 2)
+                                        : offset;
+                                    if (state.ledgerStyle === "stacked") {
+                                        for (let off = CORE_SPAN + 2; off <= capOff; off += 2) {
+                                            ledgerLayer.appendChild(svgEl("line", {
+                                                x1: cx - ledHalf,
+                                                y1: yForOffset(off),
+                                                x2: cx + ledHalf,
+                                                y2: yForOffset(off),
+                                                stroke: "#15803d",
+                                                "stroke-width": 1.25,
+                                                "stroke-linecap": "round"
+                                            }));
+                                        }
+                                    } else if (offset % 2 === 0 && offset <= capOff) {
+                                        ledgerLayer.appendChild(svgEl("line", {
+                                            x1: cx - ledHalf,
+                                            y1: cy,
+                                            x2: cx + ledHalf,
+                                            y2: cy,
+                                            stroke: "#15803d",
+                                            "stroke-width": 1.35,
+                                            "stroke-linecap": "round"
+                                        }));
+                                    }
+                                    if (offset % 2 === 0 && offset <= capOff) {
+                                        outerNoteByLedger[offset] = { cx, cy, isAbove: true, ledHalf, label: "+" + ((offset - CORE_SPAN) / 2) };
+                                    }
+                                } else {
+                                    const capOff = Number.isFinite(maxLedgerCap)
+                                        ? Math.max(offset, -maxLedgerCap * 2)
+                                        : offset;
+                                    if (state.ledgerStyle === "stacked") {
+                                        for (let off = -2; off >= capOff; off -= 2) {
+                                            ledgerLayer.appendChild(svgEl("line", {
+                                                x1: cx - ledHalf,
+                                                y1: yForOffset(off),
+                                                x2: cx + ledHalf,
+                                                y2: yForOffset(off),
+                                                stroke: "#7e22ce",
+                                                "stroke-width": 1.25,
+                                                "stroke-linecap": "round"
+                                            }));
+                                        }
+                                    } else if (offset % 2 === 0 && offset >= capOff) {
+                                        ledgerLayer.appendChild(svgEl("line", {
+                                            x1: cx - ledHalf,
+                                            y1: cy,
+                                            x2: cx + ledHalf,
+                                            y2: cy,
+                                            stroke: "#7e22ce",
+                                            "stroke-width": 1.35,
+                                            "stroke-linecap": "round"
+                                        }));
+                                    }
+                                    if (offset % 2 === 0 && offset >= capOff && !outerNoteByLedger[offset]) {
+                                        outerNoteByLedger[offset] = { cx, cy, isAbove: false, ledHalf, label: String(offset / 2) };
+                                    }
+                                }
+                            }
+
+                            // Màu sắc badge nốt nhạc
+                            let fillCol = "#0f766e";
+                            let strokeCol = "#115e59";
+                            if (note.isMiddleC) {
+                                fillCol = "#d97706";
+                                strokeCol = "#92400e";
+                            } else if (note.isC) {
+                                fillCol = "#0369a1";
+                                strokeCol = "#075985";
+                            } else if (note.isBlack) {
+                                fillCol = "#1e4f54";
+                                strokeCol = "#133538";
+                            }
+
+                            const gNote = svgEl("g", {
+                                class: "note-node" + (state.selectedMidi === note.midi ? " is-linked" : ""),
+                                "data-midi": note.midi
+                            });
+
+                            if (isChr) {
+                                gNote.appendChild(svgEl("rect", {
+                                    class: "linked-ring",
+                                    x: cx - 17,
+                                    y: cy - 13.5,
+                                    width: 34,
+                                    height: 27,
+                                    rx: 13.5,
+                                    fill: "none",
+                                    stroke: "#f59e0b",
+                                    "stroke-width": 2.2,
+                                    opacity: state.selectedMidi === note.midi ? "1" : "0"
+                                }));
+                                gNote.appendChild(svgEl("rect", {
+                                    class: "note-shape",
+                                    x: cx - 14.5,
+                                    y: cy - 11,
+                                    width: 29,
+                                    height: 22,
+                                    rx: 11,
+                                    fill: fillCol,
+                                    stroke: strokeCol,
+                                    "stroke-width": 1.1
+                                }));
+                            } else {
+                                gNote.appendChild(svgEl("circle", {
+                                    class: "linked-ring",
+                                    cx: cx,
+                                    cy: cy,
+                                    r: 13.5,
+                                    fill: "none",
+                                    stroke: "#f59e0b",
+                                    "stroke-width": 2.2,
+                                    opacity: state.selectedMidi === note.midi ? "1" : "0"
+                                }));
+                                gNote.appendChild(svgEl("circle", {
+                                    class: "note-shape",
+                                    cx: cx,
+                                    cy: cy,
+                                    r: 11,
+                                    fill: fillCol,
+                                    stroke: strokeCol,
+                                    "stroke-width": note.isC ? 1.5 : 1.0
+                                }));
+                            }
+
+                            const tNote = svgEl("text", {
+                                class: "note-text",
+                                x: cx,
+                                y: cy,
+                                fill: "#ffffff",
+                                "font-family": FONT_STACK,
+                                "font-size": isChr ? 7.8 : 8.6,
+                                "font-weight": 800,
+                                "text-anchor": "middle",
+                                "dominant-baseline": "central",
+                                dy: "0.03em",
+                                "pointer-events": "none"
+                            });
+                            tNote.textContent = note.label;
+                            gNote.appendChild(tNote);
+
+                            const titleTip = svgEl("title");
+                            titleTip.textContent = note.label + " (" + note.vietName + ") • " + describePosition(offset, cfg);
+                            gNote.appendChild(titleTip);
+
+                            // Tương tác rê chuột & nhấn nghe piano + làm sáng nốt cùng cao độ ở khuôn đối diện
+                            gNote.addEventListener("mouseenter", () => {
+                                updateNoteStatus(note, cfg.shortName);
+                                showHoverOverlay(note, cfg, cx, yForOffset, ledHalf);
+                                const linked = svg.querySelectorAll('.note-node[data-midi="' + note.midi + '"]');
+                                for (let k = 0; k < linked.length; k++) linked[k].classList.add("is-linked");
+                            });
+                            gNote.addEventListener("mouseleave", () => {
+                                clearHoverOverlays();
+                                if (state.selectedMidi !== note.midi) {
+                                    const linked = svg.querySelectorAll('.note-node[data-midi="' + note.midi + '"]');
+                                    for (let k = 0; k < linked.length; k++) linked[k].classList.remove("is-linked");
+                                }
+                            });
+                            gNote.addEventListener("click", () => {
+                                state.selectedMidi = note.midi;
+                                playPianoTone(note.freq);
+                                updateNoteStatus(note, cfg.shortName);
+                                showHoverOverlay(note, cfg, cx, yForOffset, ledHalf);
+
+                                const oldSel = svg.querySelectorAll(".note-node.is-linked");
+                                for (let k = 0; k < oldSel.length; k++) oldSel[k].classList.remove("is-linked");
+
+                                const matches = svg.querySelectorAll('.note-node[data-midi="' + note.midi + '"]');
+                                for (let k = 0; k < matches.length; k++) {
+                                    matches[k].classList.add("is-linked");
+                                    matches[k].classList.add("is-playing");
+                                }
+                                setTimeout(() => {
+                                    for (let k = 0; k < matches.length; k++) matches[k].classList.remove("is-playing");
+                                }, 380);
+                            });
+
+                            noteLayer.appendChild(gNote);
+                        }
+
+                        // Nhãn "Số sát nốt" đặt gọn ở phía ngoài đường chéo
+                        if (state.showInlineNums) {
+                            const keys = Object.keys(outerNoteByLedger);
+                            for (let i = 0; i < keys.length; i++) {
+                                const info = outerNoteByLedger[keys[i]];
+                                const lx = info.isAbove ? info.cx + info.ledHalf + 9 : info.cx - info.ledHalf - 9;
+                                const color = info.isAbove ? "#15803d" : "#7e22ce";
+                                const txt = svgEl("text", {
+                                    x: lx,
+                                    y: info.cy,
+                                    fill: color,
+                                    "font-family": FONT_STACK,
+                                    "font-size": 8,
+                                    "font-weight": 800,
+                                    "text-anchor": "middle",
+                                    "dominant-baseline": "central",
+                                    "pointer-events": "none"
+                                });
+                                txt.textContent = info.label;
+                                labelLayer.appendChild(txt);
+                            }
+                        }
+
+                        staffGroup.appendChild(guideLayer);
+                        staffGroup.appendChild(mainLayer);
+                        staffGroup.appendChild(ledgerLayer);
+                        staffGroup.appendChild(clefLayer);
+                        staffGroup.appendChild(labelLayer);
+                        staffGroup.appendChild(noteLayer);
+                        staffGroup.appendChild(hoverOverlay);
+                        svg.appendChild(staffGroup);
+
+                        // Chuẩn bị tóm tắt trạng thái cho khuôn nhạc này
+                        if (notes.length > 0) {
+                            const firstN = notes[0].label;
+                            const lastN = notes[notes.length - 1].label;
+                            const downText = visDownLedgers.length > 0 ? "-" + visDownLedgers.length : "0";
+                            const upText = visUpLedgers.length > 0 ? "+" + visUpLedgers.length : "0";
+                            summaryParts.push("<strong>" + cfg.shortName + ":</strong> " + firstN + " → " + lastN + " (" + notes.length + " nốt, dòng phụ " + downText + "…" + upText + ")");
+                        }
+
+                        currentTopY += heightPx + state.staffGap;
+                    }
+
+                    currentSvgEl = svg;
+                    holder.appendChild(svg);
+
+                    const sumEl = document.getElementById("statusSummary");
+                    if (sumEl) sumEl.innerHTML = summaryParts.join(" &nbsp;•&nbsp; ");
+
+                    updateScrollAlignment();
+                } catch (err) {
+                    showError(err);
+                }
+            }
+
+            /**
+             * =====================================================================
+             * 8. CƠ CHẾ THU PHÓNG (ZOOM) & CĂN GIỮA KHUÔN NHẠC GỌN
+             * =====================================================================
+             */
+            function updateScrollAlignment() {
+                const area = document.getElementById("scrollArea");
+                if (!area || !currentSvgEl) return;
+                const svgW = baseVbWidth * state.zoom;
+                const svgH = baseVbHeight * state.zoom;
+                const overflows = svgW > area.clientWidth - 12 || svgH > area.clientHeight - 12;
+                area.classList.toggle("align-top-left", overflows);
+            }
+
+            function syncZoomUI() {
+                const pct = Math.round(state.zoom * 100);
+                document.getElementById("zoomSlider").value = String(Math.min(300, Math.max(20, pct)));
+                document.getElementById("btnZoomPct").textContent = pct + "%";
+                document.getElementById("btnFitWidth").classList.toggle("active-amber", state.activeZoomPreset === "fitWidth");
+                document.getElementById("btnFitPage").classList.toggle("active-amber", state.activeZoomPreset === "fitPage");
+                document.getElementById("btnZoom100").classList.toggle("active-amber", state.activeZoomPreset === "100");
+            }
+
+            function applyZoom(newZoom, anchorClientX, anchorClientY, presetName) {
+                if (!currentSvgEl) return;
+                const clamped = Math.min(3.0, Math.max(0.15, newZoom));
+                const area = document.getElementById("scrollArea");
+
+                if (area && anchorClientX !== undefined) {
+                    const rect = area.getBoundingClientRect();
+                    const relX = anchorClientX - rect.left;
+                    const relY = anchorClientY - rect.top;
+                    const docX = (area.scrollLeft + relX) / state.zoom;
+                    const docY = (area.scrollTop + relY) / state.zoom;
+                    state.zoom = clamped;
+                    state.activeZoomPreset = presetName || null;
+                    currentSvgEl.setAttribute("width", String(Math.round(baseVbWidth * state.zoom)));
+                    currentSvgEl.setAttribute("height", String(Math.round(baseVbHeight * state.zoom)));
+                    area.scrollLeft = Math.max(0, docX * state.zoom - relX);
+                    area.scrollTop = Math.max(0, docY * state.zoom - relY);
+                } else {
+                    state.zoom = clamped;
+                    state.activeZoomPreset = presetName || (Math.abs(clamped - 1) < 0.01 ? "100" : null);
+                    currentSvgEl.setAttribute("width", String(Math.round(baseVbWidth * state.zoom)));
+                    currentSvgEl.setAttribute("height", String(Math.round(baseVbHeight * state.zoom)));
+                }
+                updateScrollAlignment();
+                syncZoomUI();
+            }
+
+            function fitWidth() {
+                const area = document.getElementById("scrollArea");
+                if (!area || !baseVbWidth) return;
+                applyZoom((area.clientWidth - 20) / baseVbWidth, undefined, undefined, "fitWidth");
+            }
+
+            function fitPage() {
+                const area = document.getElementById("scrollArea");
+                if (!area || !baseVbWidth || !baseVbHeight) return;
+                const availW = Math.max(200, area.clientWidth - 24);
+                const availH = Math.max(200, area.clientHeight - 24);
+                applyZoom(Math.min(availW / baseVbWidth, availH / baseVbHeight), undefined, undefined, "fitPage");
+            }
+
+            /**
+             * =====================================================================
+             * 9. XUẤT ẢNH PNG 2X ĐÚNG TRẠNG THÁI THU GỌN
+             * =====================================================================
+             */
+            function exportPng() {
+                if (!currentSvgEl) return;
+                try {
+                    showToast("Đang xuất ảnh PNG 2×...");
+                    const clone = currentSvgEl.cloneNode(true);
+                    clone.setAttribute("width", String(baseVbWidth));
+                    clone.setAttribute("height", String(baseVbHeight));
+                    const overlays = clone.querySelectorAll(".layer-hover-overlay");
+                    for (let i = 0; i < overlays.length; i++) overlays[i].innerHTML = "";
+
+                    const svgStr = new XMLSerializer().serializeToString(clone);
+                    const blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+                    const url = URL.createObjectURL(blob);
+                    const filename = "khuon-nhac-piano-" + state.preset + ".png";
+
+                    const img = new Image();
+                    img.onload = () => {
+                        URL.revokeObjectURL(url);
+                        const scale = 2;
+                        const canvas = document.createElement("canvas");
+                        canvas.width = baseVbWidth * scale;
+                        canvas.height = baseVbHeight * scale;
+                        const ctx = canvas.getContext("2d");
+                        ctx.scale(scale, scale);
+                        ctx.fillStyle = "#ffffff";
+                        ctx.fillRect(0, 0, baseVbWidth, baseVbHeight);
+                        ctx.drawImage(img, 0, 0, baseVbWidth, baseVbHeight);
+
+                        const link = document.createElement("a");
+                        link.download = filename;
+                        link.href = canvas.toDataURL("image/png");
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+                        showToast("Đã tải " + filename);
+                    };
+                    img.onerror = () => {
+                        URL.revokeObjectURL(url);
+                        showToast("Không thể xuất PNG trên trình duyệt này.");
+                    };
+                    img.src = url;
+                } catch (err) {
+                    console.error(err);
+                    showToast("Lỗi khi xuất ảnh PNG.");
+                }
+            }
+
+            /**
+             * =====================================================================
+             * 10. ĐỒNG BỘ NÚT ĐIỀU KHIỂN & GẮN SỰ KIỆN
+             * =====================================================================
+             */
+            function syncControls() {
+                document.getElementById("btnModeAll").className = "btn" + (state.noteMode === "all" ? " active-teal" : "");
+                document.getElementById("btnModeNat").className = "btn" + (state.noteMode === "natural" ? " active-teal" : "");
+
+                const isNat = state.noteMode === "natural";
+                const bSharp = document.getElementById("btnSharp");
+                const bFlat = document.getElementById("btnFlat");
+                bSharp.disabled = isNat;
+                bFlat.disabled = isNat;
+                bSharp.className = "btn" + (state.accidental === "sharp" ? " active-dark" : "");
+                bFlat.className = "btn" + (state.accidental === "flat" ? " active-dark" : "");
+
+                document.getElementById("btnFilterHide").className = "btn" + (state.filterMode === "hide" ? " active-teal" : "");
+                document.getElementById("btnFilterLines").className = "btn" + (state.filterMode === "linesOnly" ? " active-teal" : "");
+
+                const pBtns = document.querySelectorAll("#presetGroup button[data-preset]");
+                for (let i = 0; i < pBtns.length; i++) {
+                    pBtns[i].className = "btn" + (pBtns[i].getAttribute("data-preset") === state.preset ? " active-teal" : "");
+                }
+
+                const sBtns = document.querySelectorAll("button[data-style]");
+                for (let i = 0; i < sBtns.length; i++) {
+                    sBtns[i].className = "btn" + (sBtns[i].getAttribute("data-style") === state.ledgerStyle ? " active-dark" : "");
+                }
+
+                document.getElementById("staffGapSlider").value = String(state.staffGap);
+                document.getElementById("staffGapVal").textContent = state.staffGap + "px";
+
+                document.getElementById("btnToggleMain").className = "btn toggle-chip" + (state.showMainNums ? " on-main" : "");
+                document.getElementById("btnToggleLedgerNums").className = "btn toggle-chip" + (state.showLedgerNums ? " on-ledger" : "");
+                document.getElementById("btnToggleInlineNums").className = "btn toggle-chip" + (state.showInlineNums ? " on-inline" : "");
+                document.getElementById("btnToggleGuide").className = "btn toggle-chip" + (state.showGuides ? " on-guide" : "");
+                document.getElementById("btnToggleHover").className = "btn toggle-chip" + (state.hoverReveal ? " on-hover" : "");
+
+                syncZoomUI();
+            }
+
+            function bindEvents() {
+                document.getElementById("btnModeAll").addEventListener("click", () => { state.noteMode = "all"; syncControls(); renderAll(); });
+                document.getElementById("btnModeNat").addEventListener("click", () => { state.noteMode = "natural"; syncControls(); renderAll(); });
+                document.getElementById("btnSharp").addEventListener("click", () => { state.accidental = "sharp"; syncControls(); renderAll(); });
+                document.getElementById("btnFlat").addEventListener("click", () => { state.accidental = "flat"; syncControls(); renderAll(); });
+
+                document.getElementById("btnFilterHide").addEventListener("click", () => {
+                    state.filterMode = "hide";
+                    syncControls();
+                    renderAll();
+                    fitPage();
+                });
+                document.getElementById("btnFilterLines").addEventListener("click", () => {
+                    state.filterMode = "linesOnly";
+                    syncControls();
+                    renderAll();
+                    fitPage();
+                });
+
+                const pBtns = document.querySelectorAll("#presetGroup button[data-preset]");
+                for (let i = 0; i < pBtns.length; i++) {
+                    pBtns[i].addEventListener("click", (e) => {
+                        state.preset = e.currentTarget.getAttribute("data-preset");
+                        syncControls();
+                        renderAll();
+                        fitPage();
+                    });
+                }
+
+                document.getElementById("staffGapSlider").addEventListener("input", (e) => {
+                    state.staffGap = Number(e.target.value);
+                    document.getElementById("staffGapVal").textContent = state.staffGap + "px";
+                    renderAll();
+                });
+
+                const sBtns = document.querySelectorAll("button[data-style]");
+                for (let i = 0; i < sBtns.length; i++) {
+                    sBtns[i].addEventListener("click", (e) => {
+                        state.ledgerStyle = e.currentTarget.getAttribute("data-style");
+                        syncControls();
+                        renderAll();
+                    });
+                }
+
+                document.getElementById("btnToggleMain").addEventListener("click", () => { state.showMainNums = !state.showMainNums; syncControls(); renderAll(); });
+                document.getElementById("btnToggleLedgerNums").addEventListener("click", () => { state.showLedgerNums = !state.showLedgerNums; syncControls(); renderAll(); });
+                document.getElementById("btnToggleInlineNums").addEventListener("click", () => { state.showInlineNums = !state.showInlineNums; syncControls(); renderAll(); });
+                document.getElementById("btnToggleGuide").addEventListener("click", () => { state.showGuides = !state.showGuides; syncControls(); renderAll(); });
+                document.getElementById("btnToggleHover").addEventListener("click", () => {
+                    state.hoverReveal = !state.hoverReveal;
+                    if (!state.hoverReveal) clearHoverOverlays();
+                    syncControls();
+                });
+
+                // Thu phóng
+                document.getElementById("btnZoomOut").addEventListener("click", () => applyZoom(state.zoom - 0.15));
+                document.getElementById("btnZoomIn").addEventListener("click", () => applyZoom(state.zoom + 0.15));
+                document.getElementById("btnZoomPct").addEventListener("click", () => applyZoom(1.0, undefined, undefined, "100"));
+                document.getElementById("btnZoom100").addEventListener("click", () => applyZoom(1.0, undefined, undefined, "100"));
+                document.getElementById("btnFitWidth").addEventListener("click", fitWidth);
+                document.getElementById("btnFitPage").addEventListener("click", fitPage);
+                document.getElementById("zoomSlider").addEventListener("input", (e) => applyZoom(Number(e.target.value) / 100));
+                document.getElementById("btnExportPng").addEventListener("click", exportPng);
+
+                // Ctrl/Cmd + cuộn chuột zoom tại con trỏ
+                const area = document.getElementById("scrollArea");
+                area.addEventListener("wheel", (e) => {
+                    if (e.ctrlKey || e.metaKey) {
+                        e.preventDefault();
+                        applyZoom(state.zoom * (e.deltaY < 0 ? 1.12 : 0.89), e.clientX, e.clientY);
+                    }
+                }, { passive: false });
+
+                // Pinch-to-zoom 2 ngón tay
+                let pinchDist = null;
+                let pinchZoom = 1;
+                const getDist = (a, b) => Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY);
+                area.addEventListener("touchstart", (e) => {
+                    if (e.touches.length === 2) {
+                        pinchDist = getDist(e.touches[0], e.touches[1]);
+                        pinchZoom = state.zoom;
+                    }
+                }, { passive: true });
+                area.addEventListener("touchmove", (e) => {
+                    if (e.touches.length === 2 && pinchDist) {
+                        e.preventDefault();
+                        const curr = getDist(e.touches[0], e.touches[1]);
+                        const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+                        const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+                        applyZoom(pinchZoom * (curr / pinchDist), midX, midY);
+                    }
+                }, { passive: false });
+                area.addEventListener("touchend", () => { pinchDist = null; });
+
+                // Phím tắt bàn phím
+                document.addEventListener("keydown", (e) => {
+                    const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+                    if (tag === "input" || tag === "textarea" || tag === "select") return;
+                    if (e.key === "+" || e.key === "=") { e.preventDefault(); applyZoom(state.zoom + 0.15); }
+                    else if (e.key === "-" || e.key === "_") { e.preventDefault(); applyZoom(state.zoom - 0.15); }
+                    else if (e.key === "0") { e.preventDefault(); applyZoom(1.0, undefined, undefined, "100"); }
+                });
+            }
+
+            function init() {
+                try {
+                    bindEvents();
+                    syncControls();
+                    renderAll();
+                    // Tự động căn vừa trang khi mở để thấy ngay 2 khuôn nhạc sát nhau
+                    requestAnimationFrame(() => fitPage());
+                } catch (err) {
+                    showError(err);
+                }
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>
