@@ -1537,6 +1537,7 @@
                 </div>
                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                     <span style="font-size:11px;color:#9a3412;">Chấm trắng góc trên = màu đặt thủ công</span>
+                    <button type="button" id="btnOpenMasteryModal" class="opt-btn" style="padding:3px 9px;font-size:11px;background:#ffffff;border-color:#ea580c;color:#c2410c;">⚙ Tiêu chuẩn thành thạo</button>
                     <button type="button" id="btnClearOverrides" class="opt-btn" style="padding:3px 8px;font-size:11px;border-color:#fdba74;color:#9a3412;">Xóa màu thủ công</button>
                 </div>
             </div>
@@ -1710,13 +1711,17 @@
                     <!-- Khối riêng cho Tab Ôn nốt chưa thuộc / phản xạ kém -->
                     <div id="weakScopeControls" class="hidden" style="display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--border);padding-top:10px;">
                         <div class="field-row">
-                            <span class="field-label">Nhóm nốt muốn ôn tập (tính cả màu đặt thủ công trên bản đồ nhiệt)</span>
+                            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                                <span class="field-label">Nhóm nốt muốn ôn tập (tính cả màu đặt thủ công)</span>
+                                <button type="button" id="btnOpenMasteryModalWeak" class="opt-btn" style="padding:3px 9px;font-size:11px;border-color:#ea580c;color:#c2410c;background:#fff7ed;">⚙ Sửa tiêu chuẩn thành thạo</button>
+                            </div>
                             <div class="pill-row">
                                 <button type="button" id="btnWeakRed" class="opt-btn selected-red">🔴 Hay nhầm / Chưa thuộc (<span id="cntWeakRed">0</span>)</button>
                                 <button type="button" id="btnWeakAmber" class="opt-btn selected-amber">🟠 Phản xạ chậm / Đang quen (<span id="cntWeakAmber">0</span>)</button>
                                 <button type="button" id="btnWeakGray" class="opt-btn">⚪ Chưa từng luyện (<span id="cntWeakGray">0</span>)</button>
                             </div>
                         </div>
+                        <div id="weakRuleSummaryBar" style="font-size:11px;color:#475569;background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:6px 9px;"></div>
                         <div class="preview-box red-theme">
                             <span style="font-size:11.5px;font-weight:800;color:#991b1b;">🎯 Danh sách nốt cần củng cố (ưu tiên nốt sai nhiều &amp; chậm nhất)</span>
                             <div id="weakPreviewSvgWrap" class="preview-svg-wrap"></div>
@@ -1886,6 +1891,18 @@
                             <button type="button" class="opt-btn" data-bpm="75" style="padding:3px 8px;font-size:11px;">75 (Vừa)</button>
                             <button type="button" class="opt-btn" data-bpm="95" style="padding:3px 8px;font-size:11px;">95 (Nhanh)</button>
                             <button type="button" class="opt-btn" data-bpm="120" style="padding:3px 8px;font-size:11px;">120 (Allegro)</button>
+                        </div>
+                    </div>
+
+                    <div class="field-row">
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                            <span class="field-label">Âm thanh bộ gõ Metronome vật lý</span>
+                            <button type="button" id="btnPreviewMetroKit" class="opt-btn" style="padding:3px 9px;font-size:11px;background:#eef2ff;border-color:#a5b4fc;color:#3730a3;">🔊 Nghe thử 4 phách</button>
+                        </div>
+                        <div class="pill-row" id="rhythmKitGroup">
+                            <button type="button" class="opt-btn selected-indigo" data-mkit="wittner">🪵 Metronome cơ (Wittner gỗ)</button>
+                            <button type="button" class="opt-btn" data-mkit="woodblock">🪘 Khối gỗ (Woodblock)</button>
+                            <button type="button" class="opt-btn" data-mkit="rimstick">🥁 Dùi trống (Rim Click)</button>
                         </div>
                     </div>
 
@@ -2066,6 +2083,89 @@
     </div>
 
     <!-- =====================================================================
+         MODAL CẤU HÌNH TIÊU CHUẨN ĐỘ THÀNH THẠO
+         ===================================================================== -->
+    <div id="masteryModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="masteryModalTitle">
+        <div class="modal-box" style="max-width:520px;">
+            <div class="modal-head">
+                <span id="masteryModalTitle">⚙ Tiêu chuẩn Lên bậc &amp; Hạ bậc thành thạo</span>
+                <button type="button" id="btnCloseMasteryModal" class="btn icon-btn" style="border:none;font-size:16px;">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="field-row">
+                    <span class="field-label">Mức mẫu nhanh (Preset)</span>
+                    <div class="pill-row">
+                        <button type="button" class="opt-btn" data-mpreset="relaxed">Cơ bản</button>
+                        <button type="button" class="opt-btn selected" data-mpreset="strict">Chuẩn chặt (Mặc định)</button>
+                        <button type="button" class="opt-btn" data-mpreset="pro">Khắt khe (Thị tấu nhanh)</button>
+                    </div>
+                </div>
+
+                <!-- KHỐI 1: TIÊU CHUẨN LÊN THÀNH THẠO -->
+                <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:11px;padding:10px 11px;display:flex;flex-direction:column;gap:8px;">
+                    <div style="font-size:11.5px;font-weight:800;color:#15803d;">🟢 Tiêu chuẩn lên Thành thạo (Xanh lá)</div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;">
+                        <div class="field-row">
+                            <span class="field-label">Xét N lần gần nhất (0 = tất cả)</span>
+                            <input type="number" id="inpMasteryWindow" class="input-full" min="0" max="20" value="8">
+                        </div>
+                        <div class="field-row">
+                            <span class="field-label">Số lần tối thiểu để Xanh</span>
+                            <input type="number" id="inpMasteryMinAtt" class="input-full" min="1" max="15" value="4">
+                        </div>
+                        <div class="field-row">
+                            <span class="field-label">Chuỗi đúng liên tiếp ≥</span>
+                            <input type="number" id="inpMasteryMinStreak" class="input-full" min="0" max="10" value="3">
+                        </div>
+                        <div class="field-row">
+                            <span class="field-label">Phản xạ TB tối đa (giây)</span>
+                            <input type="number" id="inpMasteryMaxSec" class="input-full" min="0.5" max="5.0" step="0.1" value="1.5">
+                        </div>
+                        <div class="field-row">
+                            <span class="field-label">Đúng tối thiểu để Xanh (%)</span>
+                            <input type="number" id="inpMasteryMinAcc" class="input-full" min="60" max="100" step="5" value="90">
+                        </div>
+                        <div class="field-row">
+                            <span class="field-label">Đúng tối thiểu để Vàng (%)</span>
+                            <input type="number" id="inpMasteryAmberAcc" class="input-full" min="20" max="90" step="5" value="70">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KHỐI 2: TIÊU CHUẨN HẠ BẬC KHỎI THÀNH THẠO -->
+                <div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:11px;padding:10px 11px;display:flex;flex-direction:column;gap:8px;">
+                    <div style="font-size:11.5px;font-weight:800;color:#c2410c;">🔻 Tiêu chuẩn hạ bậc khỏi Thành thạo (chạm 1 trong các ngưỡng sẽ hạ bậc)</div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:end;">
+                        <div class="field-row">
+                            <span class="field-label">Sai liên tiếp ≥ (0=tắt)</span>
+                            <input type="number" id="inpDemoteConsecWrong" class="input-full" min="0" max="5" value="2">
+                        </div>
+                        <div class="field-row">
+                            <span class="field-label">Đúng tụt dưới % (0=tắt)</span>
+                            <input type="number" id="inpDemoteMinAcc" class="input-full" min="0" max="100" step="5" value="75">
+                        </div>
+                        <div class="field-row">
+                            <span class="field-label">TB chậm quá (s) (0=tắt)</span>
+                            <input type="number" id="inpDemoteMaxSec" class="input-full" min="0" max="8.0" step="0.1" value="2.2">
+                        </div>
+                    </div>
+                    <label class="check-row" style="margin-top:2px;">
+                        <input type="checkbox" id="chkDemoteClearManual" checked>
+                        <span>Tự gỡ màu <strong>Xanh đặt thủ công</strong> khi nốt chạm tiêu chuẩn hạ bậc</span>
+                    </label>
+                </div>
+
+                <div id="masteryLivePreview" style="background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:9px 11px;font-size:11.5px;line-height:1.5;color:#334155;"></div>
+
+                <div style="display:flex;gap:8px;justify-content:flex-end;">
+                    <button type="button" id="btnResetMasteryDefault" class="opt-btn">Về mặc định</button>
+                    <button type="button" id="btnSaveMasteryRules" class="btn-start-big" style="padding:8px 18px;font-size:12.5px;">✓ Lưu &amp; Áp dụng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
          MODAL ĐỒNG BỘ ĐÁM MÂY FIREBASE
          ===================================================================== -->
     <div id="cloudAuthModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cloudModalTitle">
@@ -2239,6 +2339,21 @@
                 durationOk: 0, durationTotal: 0
             };
 
+            const MASTERY_PRESETS = {
+                relaxed: {
+                    windowSize: 6, minAttempts: 3, minStreak: 2, minAccuracy: 85, amberMinAccuracy: 65, maxAvgMs: 2000,
+                    demoteConsecWrong: 3, demoteMinAcc: 70, demoteMaxAvgMs: 2800, demoteClearManual: false
+                },
+                strict: {
+                    windowSize: 8, minAttempts: 4, minStreak: 3, minAccuracy: 90, amberMinAccuracy: 70, maxAvgMs: 1500,
+                    demoteConsecWrong: 2, demoteMinAcc: 75, demoteMaxAvgMs: 2200, demoteClearManual: true
+                },
+                pro: {
+                    windowSize: 10, minAttempts: 6, minStreak: 5, minAccuracy: 95, amberMinAccuracy: 75, maxAvgMs: 1100,
+                    demoteConsecWrong: 1, demoteMinAcc: 85, demoteMaxAvgMs: 1600, demoteClearManual: true
+                }
+            };
+
             let testPrefs = {
                 practiceArea: "pitch",       // "pitch" | "rhythm"
                 scopeTab: "manual",          // "manual" | "random" | "weak"
@@ -2258,12 +2373,15 @@
                 weighted: true,
                 hintMode: "auto",            // "auto" | "manual" | "off"
                 handsFree: true,
+                // Tiêu chuẩn Lên bậc & Hạ bậc thành thạo
+                masteryRules: Object.assign({}, MASTERY_PRESETS.strict),
                 // Cài đặt Luyện Nhịp Phách
                 rhythmMode: "tap",           // "tap" | "sight"
                 rhythmClef: "treble",        // "treble" | "bass" | "both"
                 timeSig: "4/4",
                 rhythmBars: 2,
                 bpm: 75,
+                metronomeKit: "wittner",     // "wittner" | "woodblock" | "rimstick"
                 rhythmTol: "standard",
                 rhythmSubdiv: false,
                 rhythmGapClick: false,
@@ -2314,6 +2432,27 @@
                 toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
             }
 
+            function sanitizeMasteryRules(r) {
+                const src = Object.assign({}, r || {});
+                // Tương thích ngược từ bản cũ dùng demoteOnMiss
+                if (src.demoteConsecWrong === undefined && typeof src.demoteOnMiss === "boolean") {
+                    src.demoteConsecWrong = src.demoteOnMiss ? 1 : 2;
+                    src.demoteClearManual = src.demoteOnMiss;
+                }
+                const base = Object.assign({}, MASTERY_PRESETS.strict, src);
+                base.windowSize = Math.max(0, Math.min(20, Math.round(Number(base.windowSize) || 0)));
+                base.minAttempts = Math.max(1, Math.min(15, Math.round(Number(base.minAttempts) || 4)));
+                base.minStreak = Math.max(0, Math.min(10, Math.round(Number(base.minStreak) || 0)));
+                base.minAccuracy = Math.max(50, Math.min(100, Math.round(Number(base.minAccuracy) || 90)));
+                base.amberMinAccuracy = Math.max(20, Math.min(base.minAccuracy - 5, Math.round(Number(base.amberMinAccuracy) || 70)));
+                base.maxAvgMs = Math.max(400, Math.min(6000, Math.round(Number(base.maxAvgMs) || 1500)));
+                base.demoteConsecWrong = Math.max(0, Math.min(5, Math.round(Number(base.demoteConsecWrong) || 0)));
+                base.demoteMinAcc = Math.max(0, Math.min(100, Math.round(Number(base.demoteMinAcc) || 0)));
+                base.demoteMaxAvgMs = Math.max(0, Math.min(8000, Math.round(Number(base.demoteMaxAvgMs) || 0)));
+                base.demoteClearManual = Boolean(base.demoteClearManual);
+                return base;
+            }
+
             function mergePrefs(raw) {
                 if (!raw || typeof raw !== "object") return;
                 // Tương thích ngược với autoHint cũ
@@ -2322,10 +2461,13 @@
                 }
                 const nextWeak = Object.assign({}, testPrefs.weakFilters, raw.weakFilters || {});
                 const nextSyms = Object.assign({}, testPrefs.rhythmSymbols, raw.rhythmSymbols || {});
+                const nextRules = sanitizeMasteryRules(Object.assign({}, testPrefs.masteryRules, raw.masteryRules || {}));
                 testPrefs = Object.assign({}, testPrefs, raw);
                 testPrefs.weakFilters = nextWeak;
                 testPrefs.rhythmSymbols = nextSyms;
+                testPrefs.masteryRules = nextRules;
                 if (!Array.isArray(testPrefs.customNotes)) testPrefs.customNotes = [];
+                if (!["wittner", "woodblock", "rimstick"].includes(testPrefs.metronomeKit)) testPrefs.metronomeKit = "wittner";
             }
 
             function loadLocalData() {
@@ -2450,28 +2592,120 @@
                 return "Khe phụ +" + ((d - 1) / 2);
             }
 
-            function getHeatmapInfo(staffKey, midi) {
+            function formatMasteryRuleSummary(rules = testPrefs.masteryRules) {
+                const r = sanitizeMasteryRules(rules);
+                const winTxt = r.windowSize > 0 ? (r.windowSize + " lần gần nhất") : "tất cả";
+                const demParts = [];
+                if (r.demoteConsecWrong > 0) demParts.push("sai liên tiếp ≥" + r.demoteConsecWrong);
+                if (r.demoteMinAcc > 0) demParts.push("đúng <" + r.demoteMinAcc + "%");
+                if (r.demoteMaxAvgMs > 0) demParts.push("TB >" + (r.demoteMaxAvgMs / 1000).toFixed(1) + "s");
+                const demTxt = demParts.length ? demParts.join(" hoặc ") : "không tự hạ bậc";
+                return "Lên Xanh (" + winTxt + "): ≥" + r.minAttempts + " lần • Chuỗi ≥" + r.minStreak +
+                    " • Đúng ≥" + r.minAccuracy + "% • TB ≤" + (r.maxAvgMs / 1000).toFixed(1) + "s" +
+                    " | Hạ bậc: " + demTxt;
+            }
+
+            function computeNoteMetrics(st, rules) {
+                let evalAttempts = 0, evalCorrect = 0, evalTotalMs = 0, usedWindow = false;
+                if (st && st.attempts) {
+                    if (rules.windowSize > 0 && Array.isArray(st.recent) && st.recent.length > 0) {
+                        const slice = st.recent.slice(-rules.windowSize);
+                        evalAttempts = slice.length;
+                        for (let i = 0; i < slice.length; i++) {
+                            if (slice[i][0]) evalCorrect++;
+                            evalTotalMs += slice[i][1];
+                        }
+                        usedWindow = true;
+                    } else {
+                        evalAttempts = st.attempts;
+                        evalCorrect = st.correct;
+                        evalTotalMs = st.totalTimeMs;
+                    }
+                }
+                const acc = evalAttempts ? (evalCorrect / evalAttempts) : 0;
+                const avgMs = evalAttempts ? (evalTotalMs / evalAttempts) : 0;
+                const streak = st ? (st.streak || 0) : 0;
+                let wrongStreak = 0;
+                if (st) {
+                    if (typeof st.wrongStreak === "number") {
+                        wrongStreak = st.wrongStreak;
+                    } else if (Array.isArray(st.recent) && st.recent.length) {
+                        for (let i = st.recent.length - 1; i >= 0; i--) {
+                            if (st.recent[i][0] === 0) wrongStreak++;
+                            else break;
+                        }
+                    }
+                }
+                return { evalAttempts, evalCorrect, acc, accPct: acc * 100, avgMs, streak, wrongStreak, usedWindow };
+            }
+
+            function getDemotionReason(m, rules) {
+                if (rules.demoteConsecWrong > 0 && m.wrongStreak >= rules.demoteConsecWrong) {
+                    return "Hạ bậc: Sai liên tiếp " + m.wrongStreak + "/" + rules.demoteConsecWrong;
+                }
+                if (rules.demoteMinAcc > 0 && m.accPct < rules.demoteMinAcc) {
+                    return "Hạ bậc: Đúng " + Math.round(m.accPct) + "% < " + rules.demoteMinAcc + "%";
+                }
+                if (rules.demoteMaxAvgMs > 0 && m.avgMs > rules.demoteMaxAvgMs) {
+                    return "Hạ bậc: Chậm " + (m.avgMs / 1000).toFixed(2) + "s > " + (rules.demoteMaxAvgMs / 1000).toFixed(1) + "s";
+                }
+                return "";
+            }
+
+            function passesPromotion(st, m, rules) {
+                return Boolean(st && st.attempts >= rules.minAttempts &&
+                    m.streak >= rules.minStreak &&
+                    m.accPct >= rules.minAccuracy &&
+                    m.avgMs <= rules.maxAvgMs);
+            }
+
+            function getHeatmapInfo(staffKey, midi, customRules = null) {
                 const key = staffKey + "_" + midi;
                 const st = pianoStats[key] || null;
-                const acc = st && st.attempts ? (st.correct / st.attempts) : 0;
-                const avgMs = st && st.attempts ? (st.totalTimeMs / st.attempts) : 0;
+                const rules = sanitizeMasteryRules(customRules || testPrefs.masteryRules);
+                const m = computeNoteMetrics(st, rules);
 
                 const manual = pianoOverrides[key];
                 if (manual && HEATMAP_COLORS[manual]) {
                     const c = HEATMAP_COLORS[manual];
-                    return { status: c.status, color: c.color, stroke: c.stroke, label: c.label, isManual: true, st, acc, avgMs };
+                    return Object.assign({ isManual: true, st, reason: "Đặt thủ công" }, c, m);
                 }
 
                 if (!st || !st.attempts) {
-                    return Object.assign({ isManual: false, st: null, acc: 0, avgMs: 0 }, HEATMAP_COLORS.gray);
+                    return Object.assign({ isManual: false, st: null, reason: "Chưa luyện" }, HEATMAP_COLORS.gray, m);
                 }
-                if (acc >= 0.85 && avgMs < 1800) {
-                    return Object.assign({ isManual: false, st, acc, avgMs }, HEATMAP_COLORS.green);
+
+                // Nếu nốt đã đạt Thành thạo trước đó -> chỉ bị hạ bậc khi chạm Tiêu chuẩn hạ bậc
+                if (st.mastered === true) {
+                    const demoteReason = getDemotionReason(m, rules);
+                    if (!demoteReason) {
+                        const warn = (m.wrongStreak > 0 && rules.demoteConsecWrong > 0)
+                            ? ("Giữ Xanh · sai " + m.wrongStreak + "/" + rules.demoteConsecWrong)
+                            : "Đạt chuẩn";
+                        return Object.assign({ isManual: false, st, reason: warn }, HEATMAP_COLORS.green, m);
+                    }
+                    if (m.accPct >= rules.amberMinAccuracy) {
+                        return Object.assign({ isManual: false, st, reason: demoteReason }, HEATMAP_COLORS.amber, m);
+                    }
+                    return Object.assign({ isManual: false, st, reason: demoteReason }, HEATMAP_COLORS.red, m);
                 }
-                if (acc >= 0.65) {
-                    return Object.assign({ isManual: false, st, acc, avgMs }, HEATMAP_COLORS.amber);
+
+                // Nếu chưa Thành thạo -> phải vượt qua toàn bộ Tiêu chuẩn lên Thành thạo
+                if (passesPromotion(st, m, rules)) {
+                    return Object.assign({ isManual: false, st, reason: "Đạt chuẩn" }, HEATMAP_COLORS.green, m);
                 }
-                return Object.assign({ isManual: false, st, acc, avgMs }, HEATMAP_COLORS.red);
+
+                let reason = "";
+                if (m.accPct < rules.amberMinAccuracy) reason = "Đúng " + Math.round(m.accPct) + "% < " + rules.amberMinAccuracy + "%";
+                else if (st.attempts < rules.minAttempts) reason = "Mới " + st.attempts + "/" + rules.minAttempts + " lần";
+                else if (m.streak < rules.minStreak) reason = "Chuỗi đúng " + m.streak + "/" + rules.minStreak;
+                else if (m.accPct < rules.minAccuracy) reason = "Đúng " + Math.round(m.accPct) + "% < " + rules.minAccuracy + "%";
+                else if (m.avgMs > rules.maxAvgMs) reason = "TB " + (m.avgMs / 1000).toFixed(2) + "s > " + (rules.maxAvgMs / 1000).toFixed(1) + "s";
+
+                if (m.accPct >= rules.amberMinAccuracy) {
+                    return Object.assign({ isManual: false, st, reason }, HEATMAP_COLORS.amber, m);
+                }
+                return Object.assign({ isManual: false, st, reason }, HEATMAP_COLORS.red, m);
             }
 
             function setManualHeatmapColor(staffKey, midi, colorKey) {
@@ -2485,33 +2719,34 @@
                 renderStaves();
             }
 
-            function getWeakNotesSummary(clefFilter = "both", keysFilter = "all", ledgerLimit = "3", accMode = "sharp") {
+            function getWeakNotesSummary(clefFilter = "both", keysFilter = "all", ledgerLimit = "3", accMode = "sharp", customRules = null) {
                 const clefs = clefFilter === "both" ? ["treble", "bass"] : [clefFilter];
                 const cap = ledgerLimit === "all" ? Infinity : Number(ledgerLimit);
                 const notes = buildPianoNotes(keysFilter, accMode === "flat" ? "flat" : "sharp");
-                const red = [], amber = [], gray = [];
+                const green = [], red = [], amber = [], gray = [];
 
                 clefs.forEach(sk => {
                     const staff = STAFF_BY_KEY[sk];
                     notes.forEach(n => {
                         const rel = n.diatonicIndex - staff.baseLine1;
                         if (getLedgerNeeded(rel) > cap) return;
-                        const hm = getHeatmapInfo(sk, n.midi);
+                        const hm = getHeatmapInfo(sk, n.midi, customRules);
                         const item = { staffKey: sk, note: n, hm };
-                        if (hm.status === "red") red.push(item);
+                        if (hm.status === "green") green.push(item);
+                        else if (hm.status === "red") red.push(item);
                         else if (hm.status === "amber") amber.push(item);
-                        else if (hm.status === "gray") gray.push(item);
+                        else gray.push(item);
                     });
                 });
 
                 const scoreWeak = (x) => {
                     const st = x.hm.st;
                     if (!st || !st.attempts) return x.hm.isManual ? 10 : 0;
-                    return (st.wrong / st.attempts) * 5 + (st.totalTimeMs / st.attempts) / 1000;
+                    return (1 - x.hm.acc) * 6 + (x.hm.avgMs / 1000);
                 };
                 red.sort((a, b) => scoreWeak(b) - scoreWeak(a));
                 amber.sort((a, b) => scoreWeak(b) - scoreWeak(a));
-                return { red, amber, gray };
+                return { green, red, amber, gray };
             }
 
             function updateWeakQuickBadge() {
@@ -2523,7 +2758,7 @@
             }
 
             // =================================================================
-            // 3. ÂM THANH PIANO ĐIỆN & METRONOME (WEB AUDIO API)
+            // 3. ÂM THANH PIANO ĐIỆN & BỘ GÕ METRONOME VẬT LÝ (MODAL SYNTHESIS)
             // =================================================================
             function ensureAudioCtx() {
                 const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -2562,105 +2797,198 @@
                 } catch (_) {}
             }
 
-let metroNoiseBuf = null;
-function getMetroNoiseBuffer(ctx) {
-    if (metroNoiseBuf && metroNoiseBuf.sampleRate === ctx.sampleRate) return metroNoiseBuf;
-    const len = Math.floor(ctx.sampleRate * 0.02);
-    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-    const ch = buf.getChannelData(0);
-    for (let i = 0; i < len; i++) {
-        ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.22));
-    }
-    metroNoiseBuf = buf;
-    return buf;
-}
+            // Tổng hợp mẫu AudioBuffer vật lý (mô phỏng dao động hộp gỗ / mõ gỗ / dùi trống thực tế)
+            const percBufferCache = new Map();
 
-function playMetronomeClick(kind = "beat", whenSec = null) {
-    try {
-        const ctx = ensureAudioCtx();
-        if (!ctx) return;
-        const now = whenSec !== null ? Math.max(ctx.currentTime, whenSec) : ctx.currentTime;
+            function buildPhysicalPercBuffer(ctx, spec) {
+                const sr = ctx.sampleRate;
+                const dur = spec.duration || 0.085;
+                const len = Math.floor(sr * dur);
+                const buf = ctx.createBuffer(1, len, sr);
+                const out = buf.getChannelData(0);
 
-        // Phách 1 (accent) cao & giòn; phách thường trầm ấm; subdivision nhỏ & gọn
-        const isAccent = kind === "accent";
-        const isSub = kind === "sub";
-        const bodyFreq = isAccent ? 1560 : (isSub ? 820 : 1040);
-        const snapFreq = isAccent ? 3800 : (isSub ? 2400 : 3000);
-        const amp = isAccent ? 0.42 : (isSub ? 0.14 : 0.28);
-        const decay = isAccent ? 0.032 : (isSub ? 0.018 : 0.024);
+                // PRNG cố định để mỗi tiếng gõ đanh và đồng nhất tuyệt đối
+                let seed = spec.seed || 1337;
+                const nextRand = () => {
+                    seed = (seed * 1664525 + 1013904223) >>> 0;
+                    return (seed / 2147483648) - 1;
+                };
 
-        // 1. Tiếng "cạch" gõ tức thì (noise lọc bandpass 12ms)
-        const noise = ctx.createBufferSource();
-        noise.buffer = getMetroNoiseBuffer(ctx);
-        const nFilter = ctx.createBiquadFilter();
-        nFilter.type = "bandpass";
-        nFilter.frequency.setValueAtTime(snapFreq, now);
-        nFilter.Q.setValueAtTime(2.2, now);
-        const nGain = ctx.createGain();
-        nGain.gain.setValueAtTime(amp * 0.9, now);
-        nGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.012);
-        noise.connect(nFilter);
-        nFilter.connect(nGain);
-        nGain.connect(ctx.destination);
-        noise.start(now);
-        noise.stop(now + 0.015);
+                // Bộ lọc lowpass 1-pole đơn giản cho tiếng va chạm dùi gỗ ban đầu
+                let prevNoise = 0;
+                const alpha = spec.impactLp || 0.45;
+                let maxAbs = 0.001;
 
-        // 2. Thân tiếng gỗ cộng hưởng cố định cao độ, dứt gọn trong 24-32ms
-        const osc = ctx.createOscillator();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(bodyFreq, now);
+                for (let i = 0; i < len; i++) {
+                    const t = i / sr;
+                    let s = 0;
 
-        const bp = ctx.createBiquadFilter();
-        bp.type = "bandpass";
-        bp.frequency.setValueAtTime(bodyFreq, now);
-        bp.Q.setValueAtTime(3.0, now);
+                    // 1. Xung va chạm cơ học dùi/ngựa gỗ (0..3ms, rất sắc & khô)
+                    if (t < 0.008) {
+                        const raw = nextRand();
+                        prevNoise = prevNoise + alpha * (raw - prevNoise);
+                        const clickEnv = Math.exp(-t / (spec.impactDecay || 0.0011));
+                        const knock = Math.sin(2 * Math.PI * (spec.knockFreq || 2600) * t) * Math.exp(-t / 0.0007);
+                        s += (prevNoise * (spec.impactGain || 0.9) + knock * (spec.knockGain || 0.45)) * clickEnv;
+                    }
 
-        const gain = ctx.createGain();
-        gain.gain.setValueAtTime(0.0008, now);
-        gain.gain.linearRampToValueAtTime(amp, now + 0.0012);
-        gain.gain.exponentialRampToValueAtTime(0.0008, now + decay);
+                    // 2. Các mode cộng hưởng gỗ phi điều hòa (inharmonic wood modes)
+                    for (let m = 0; m < spec.modes.length; m++) {
+                        const md = spec.modes[m];
+                        // Attack siêu ngắn 0.4ms giúp tránh tiếng "tách" kỹ thuật số nhưng giữ độ nảy vật lý
+                        const atk = t < 0.0004 ? (t / 0.0004) : 1;
+                        const env = atk * Math.exp(-t / md.decay);
+                        s += md.amp * env * Math.sin(2 * Math.PI * md.freq * t + (md.phase || 0));
+                    }
 
-        osc.connect(bp);
-        bp.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + decay + 0.008);
-    } catch (_) {}
-}
+                    // 3. Độ nén mềm nhẹ (soft saturation) tạo độ dày như thu micro gần
+                    s = Math.tanh(s * (spec.drive || 1.35));
+                    out[i] = s;
+                    const a = Math.abs(s);
+                    if (a > maxAbs) maxAbs = a;
+                }
 
-function playWoodTap(whenSec = null, durSec = 0.14) {
-    try {
-        const ctx = ensureAudioCtx();
-        if (!ctx) return;
-        const now = whenSec !== null ? Math.max(ctx.currentTime, whenSec) : ctx.currentTime;
+                // Chuẩn hóa biên độ theo mức gain mục tiêu
+                const norm = (spec.gain || 0.85) / maxAbs;
+                for (let i = 0; i < len; i++) out[i] *= norm;
+                return buf;
+            }
 
-        // Tiếng gõ phách (clave trầm hơn metronome để không bị lẫn khi gõ)
-        const osc = ctx.createOscillator();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(640, now);
-        const osc2 = ctx.createOscillator();
-        osc2.type = "triangle";
-        osc2.frequency.setValueAtTime(1280, now);
+            function getPercBuffer(ctx, cacheKey) {
+                const fullKey = ctx.sampleRate + ":" + cacheKey;
+                if (percBufferCache.has(fullKey)) return percBufferCache.get(fullKey);
 
-        const g2 = ctx.createGain();
-        g2.gain.setValueAtTime(0.25, now);
+                const SPECS = {
+                    // 1. METRONOME CƠ HỌC GỖ WITTNER (phách 1 có chuông đồng nhỏ + tiếng ngựa gỗ khô)
+                    "wittner:accent": {
+                        duration: 0.14, seed: 101, gain: 0.92, drive: 1.4,
+                        impactGain: 1.0, impactDecay: 0.0009, impactLp: 0.65, knockFreq: 3400, knockGain: 0.55,
+                        modes: [
+                            { freq: 940,  amp: 0.55, decay: 0.011 },
+                            { freq: 2290, amp: 0.42, decay: 0.006 },
+                            { freq: 4180, amp: 0.25, decay: 0.003 },
+                            // Tiếng chuông đồng nhỏ đặc trưng phách 1 của Wittner Taktell
+                            { freq: 2940, amp: 0.28, decay: 0.052, phase: 0.4 },
+                            { freq: 5820, amp: 0.11, decay: 0.026, phase: 1.1 }
+                        ]
+                    },
+                    "wittner:beat": {
+                        duration: 0.06, seed: 202, gain: 0.82, drive: 1.45,
+                        impactGain: 1.05, impactDecay: 0.00095, impactLp: 0.55, knockFreq: 2800, knockGain: 0.5,
+                        modes: [
+                            { freq: 780,  amp: 0.62, decay: 0.0115 },
+                            { freq: 1870, amp: 0.44, decay: 0.0062 },
+                            { freq: 3560, amp: 0.26, decay: 0.0032 }
+                        ]
+                    },
+                    "wittner:sub": {
+                        duration: 0.045, seed: 303, gain: 0.44, drive: 1.25,
+                        impactGain: 0.85, impactDecay: 0.00075, impactLp: 0.6, knockFreq: 3600, knockGain: 0.4,
+                        modes: [
+                            { freq: 1410, amp: 0.52, decay: 0.007 },
+                            { freq: 3120, amp: 0.30, decay: 0.0035 }
+                        ]
+                    },
 
-        const gain = ctx.createGain();
-        const rel = Math.max(0.045, Math.min(0.18, durSec * 0.45));
-        gain.gain.setValueAtTime(0.0008, now);
-        gain.gain.linearRampToValueAtTime(0.32, now + 0.0015);
-        gain.gain.exponentialRampToValueAtTime(0.0008, now + rel);
+                    // 2. KHỐI GỖ / MÕ GỖ (WOODBLOCK RỖNG CỐC - CỘC)
+                    "woodblock:accent": {
+                        duration: 0.095, seed: 404, gain: 0.90, drive: 1.35,
+                        impactGain: 0.85, impactDecay: 0.0010, impactLp: 0.58, knockFreq: 3100, knockGain: 0.45,
+                        modes: [
+                            { freq: 1120, amp: 0.90, decay: 0.022 },
+                            { freq: 2990, amp: 0.34, decay: 0.009 },
+                            { freq: 5120, amp: 0.14, decay: 0.0035 }
+                        ]
+                    },
+                    "woodblock:beat": {
+                        duration: 0.095, seed: 505, gain: 0.80, drive: 1.35,
+                        impactGain: 0.85, impactDecay: 0.0011, impactLp: 0.48, knockFreq: 2400, knockGain: 0.42,
+                        modes: [
+                            { freq: 765,  amp: 0.92, decay: 0.024 },
+                            { freq: 2070, amp: 0.36, decay: 0.010 },
+                            { freq: 3820, amp: 0.15, decay: 0.0038 }
+                        ]
+                    },
+                    "woodblock:sub": {
+                        duration: 0.05, seed: 606, gain: 0.42, drive: 1.2,
+                        impactGain: 0.75, impactDecay: 0.0008, impactLp: 0.55, knockFreq: 3500, knockGain: 0.35,
+                        modes: [
+                            { freq: 1620, amp: 0.65, decay: 0.009 },
+                            { freq: 3740, amp: 0.22, decay: 0.004 }
+                        ]
+                    },
 
-        osc.connect(gain);
-        osc2.connect(g2);
-        g2.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc2.start(now);
-        osc.stop(now + rel + 0.01);
-        osc2.stop(now + rel + 0.01);
-    } catch (_) {}
-}
+                    // 3. DÙI TRỐNG / RIM CLICK (GÕ VÀNH TRỐNG & ĐẬP DÙI GỖ HICKORY)
+                    "rimstick:accent": {
+                        duration: 0.085, seed: 707, gain: 0.94, drive: 1.65,
+                        impactGain: 1.35, impactDecay: 0.0014, impactLp: 0.72, knockFreq: 3900, knockGain: 0.65,
+                        modes: [
+                            { freq: 340,  amp: 0.35, decay: 0.014 },
+                            { freq: 980,  amp: 0.58, decay: 0.012 },
+                            { freq: 2380, amp: 0.52, decay: 0.0075 },
+                            { freq: 4720, amp: 0.28, decay: 0.0038 }
+                        ]
+                    },
+                    "rimstick:beat": {
+                        duration: 0.065, seed: 808, gain: 0.80, drive: 1.5,
+                        impactGain: 1.15, impactDecay: 0.0010, impactLp: 0.68, knockFreq: 3400, knockGain: 0.55,
+                        modes: [
+                            { freq: 1320, amp: 0.64, decay: 0.010 },
+                            { freq: 3140, amp: 0.46, decay: 0.0055 },
+                            { freq: 5420, amp: 0.22, decay: 0.003 }
+                        ]
+                    },
+                    "rimstick:sub": {
+                        duration: 0.045, seed: 909, gain: 0.42, drive: 1.3,
+                        impactGain: 0.9, impactDecay: 0.0008, impactLp: 0.65, knockFreq: 4000, knockGain: 0.4,
+                        modes: [
+                            { freq: 1860, amp: 0.55, decay: 0.0065 },
+                            { freq: 3980, amp: 0.26, decay: 0.003 }
+                        ]
+                    },
+
+                    // 4. TIẾNG GÕ PHÁCH NGƯỜI CHƠI (CLAVE / CAJON WOOD TAP TRẦM ẤM, TÁCH BẠCH VỚI METRONOME)
+                    "tap:wood": {
+                        duration: 0.11, seed: 1111, gain: 0.86, drive: 1.3,
+                        impactGain: 0.85, impactDecay: 0.0013, impactLp: 0.42, knockFreq: 1900, knockGain: 0.42,
+                        modes: [
+                            { freq: 245,  amp: 0.42, decay: 0.016 },
+                            { freq: 585,  amp: 0.85, decay: 0.026 },
+                            { freq: 1620, amp: 0.34, decay: 0.010 },
+                            { freq: 3180, amp: 0.12, decay: 0.004 }
+                        ]
+                    }
+                };
+
+                const buf = buildPhysicalPercBuffer(ctx, SPECS[cacheKey] || SPECS["wittner:beat"]);
+                percBufferCache.set(fullKey, buf);
+                return buf;
+            }
+
+            function playMetronomeClick(kind = "beat", whenSec = null) {
+                try {
+                    const ctx = ensureAudioCtx();
+                    if (!ctx) return;
+                    const now = whenSec !== null ? Math.max(ctx.currentTime, whenSec) : ctx.currentTime;
+                    const kit = testPrefs.metronomeKit || "wittner";
+                    const src = ctx.createBufferSource();
+                    src.buffer = getPercBuffer(ctx, kit + ":" + kind);
+                    src.connect(ctx.destination);
+                    src.start(now);
+                } catch (_) {}
+            }
+
+            function playWoodTap(whenSec = null) {
+                try {
+                    const ctx = ensureAudioCtx();
+                    if (!ctx) return;
+                    const now = whenSec !== null ? Math.max(ctx.currentTime, whenSec) : ctx.currentTime;
+                    const src = ctx.createBufferSource();
+                    src.buffer = getPercBuffer(ctx, "tap:wood");
+                    src.connect(ctx.destination);
+                    src.start(now);
+                } catch (_) {}
+            }
 
             // =================================================================
             // 4. VẼ KHÓA SOL, KHÓA FA & BADGE SVG
@@ -2790,9 +3118,12 @@ function playWoodTap(whenSec = null, durSec = 0.14) {
                     const hm = getHeatmapInfo(staff.key, note.midi);
                     pill.style.background = hm.color;
                     const statStr = hm.st
-                        ? "Đúng " + hm.st.correct + "/" + hm.st.attempts + " (" + Math.round(hm.acc * 100) + "%) • TB " + (hm.avgMs / 1000).toFixed(2) + "s"
+                        ? (hm.usedWindow ? ("Gần đây " + hm.evalCorrect + "/" + hm.evalAttempts) : ("Tổng " + hm.st.correct + "/" + hm.st.attempts)) +
+                          " (" + Math.round(hm.acc * 100) + "%) • Chuỗi " + hm.streak + " • TB " + (hm.avgMs / 1000).toFixed(2) + "s"
                         : "Chưa có thống kê";
-                    const tag = hm.isManual ? " [Thủ công: " + hm.label + "]" : " [" + hm.label + "]";
+                    const tag = hm.isManual
+                        ? " [Thủ công: " + hm.label + "]"
+                        : " [" + hm.label + (hm.reason && hm.reason !== "Chưa luyện" && hm.reason !== "Đạt chuẩn" ? " · " + hm.reason : "") + "]";
                     detail.textContent = staff.name + " · " + note.vietName + " | " + statStr + tag;
                 } else {
                     pill.style.background = note.isMiddleC ? "#d97706" : (note.isBlack ? "#1e293b" : "#0d9488");
@@ -3973,18 +4304,46 @@ function playWoodTap(whenSec = null, durSec = 0.14) {
                 recordStat(staffKey, midi, isCorrect, reactionMs) {
                     const key = staffKey + "_" + midi;
                     if (!pianoStats[key]) {
-                        pianoStats[key] = { correct: 0, wrong: 0, streak: 0, totalTimeMs: 0, attempts: 0, lastReviewedAt: 0 };
+                        pianoStats[key] = { correct: 0, wrong: 0, streak: 0, wrongStreak: 0, mastered: false, totalTimeMs: 0, attempts: 0, lastReviewedAt: 0, recent: [] };
                     }
                     const st = pianoStats[key];
+                    const rules = sanitizeMasteryRules(testPrefs.masteryRules);
+                    // Khởi tạo trạng thái mastered cho dữ liệu cũ nếu chưa có
+                    if (typeof st.mastered !== "boolean") {
+                        st.mastered = passesPromotion(st, computeNoteMetrics(st, rules), rules);
+                    }
+
+                    const clampedMs = Math.round(Math.min(10000, Math.max(100, reactionMs)));
                     st.attempts += 1;
-                    st.totalTimeMs += Math.min(10000, Math.max(100, reactionMs));
+                    st.totalTimeMs += clampedMs;
                     st.lastReviewedAt = Date.now();
+                    if (!Array.isArray(st.recent)) st.recent = [];
+                    st.recent.push([isCorrect ? 1 : 0, clampedMs]);
+                    if (st.recent.length > 20) st.recent.splice(0, st.recent.length - 20);
+
                     if (isCorrect) {
                         st.correct += 1;
-                        st.streak += 1;
+                        st.streak = (st.streak || 0) + 1;
+                        st.wrongStreak = 0;
                     } else {
                         st.wrong += 1;
                         st.streak = 0;
+                        st.wrongStreak = (st.wrongStreak || 0) + 1;
+                    }
+
+                    // Đánh giá chuyển trạng thái Lên bậc / Hạ bậc theo tiêu chuẩn đã cấu hình
+                    const m = computeNoteMetrics(st, rules);
+                    const demoteReason = getDemotionReason(m, rules);
+                    if (st.mastered) {
+                        if (demoteReason) st.mastered = false;
+                    } else if (passesPromotion(st, m, rules)) {
+                        st.mastered = true;
+                    }
+
+                    // Nếu nốt được tô Xanh thủ công và chạm tiêu chuẩn hạ bậc -> tự gỡ khi bật tùy chọn
+                    if (pianoOverrides[key] === "green" && rules.demoteClearManual && demoteReason) {
+                        delete pianoOverrides[key];
+                        st.mastered = false;
                     }
                     saveLocalData(true);
                 },
@@ -5507,6 +5866,9 @@ function playWoodTap(whenSec = null, durSec = 0.14) {
 
                 document.getElementById("chkWeighted").checked = testPrefs.weighted;
                 document.getElementById("chkHandsFree").checked = testPrefs.handsFree;
+
+                const weakRuleEl = document.getElementById("weakRuleSummaryBar");
+                if (weakRuleEl) weakRuleEl.textContent = "⚙ " + formatMasteryRuleSummary(testPrefs.masteryRules);
             }
 
             function syncRhythmSetupUI() {
@@ -5523,6 +5885,7 @@ function playWoodTap(whenSec = null, durSec = 0.14) {
 
                 document.getElementById("rhythmBpmSlider").value = String(testPrefs.bpm);
                 document.getElementById("rhythmBpmDisplay").textContent = testPrefs.bpm + " BPM";
+                document.querySelectorAll("button[data-mkit]").forEach(b => b.classList.toggle("selected-indigo", b.getAttribute("data-mkit") === testPrefs.metronomeKit));
                 document.querySelectorAll("button[data-rtol]").forEach(b => b.classList.toggle("selected-indigo", b.getAttribute("data-rtol") === testPrefs.rhythmTol));
                 document.getElementById("chkRhythmSubdiv").checked = testPrefs.rhythmSubdiv;
                 document.getElementById("chkRhythmGap").checked = testPrefs.rhythmGapClick;
@@ -5797,11 +6160,128 @@ function playWoodTap(whenSec = null, durSec = 0.14) {
                 }));
                 document.getElementById("rhythmBpmSlider").addEventListener("input", e => { testPrefs.bpm = Number(e.target.value); syncRhythmSetupUI(); });
                 document.querySelectorAll("button[data-bpm]").forEach(b => b.addEventListener("click", () => { testPrefs.bpm = Number(b.getAttribute("data-bpm")); syncRhythmSetupUI(); }));
+                document.querySelectorAll("button[data-mkit]").forEach(b => b.addEventListener("click", () => {
+                    testPrefs.metronomeKit = b.getAttribute("data-mkit");
+                    syncRhythmSetupUI();
+                    saveLocalData(true);
+                    playMetronomeClick("accent");
+                }));
+                document.getElementById("btnPreviewMetroKit").addEventListener("click", () => {
+                    const ctx = ensureAudioCtx();
+                    if (!ctx) return;
+                    const beatSec = 60 / Math.max(40, Math.min(160, Number(testPrefs.bpm) || 75));
+                    const t0 = ctx.currentTime + 0.04;
+                    playMetronomeClick("accent", t0);
+                    playMetronomeClick("beat", t0 + beatSec);
+                    playMetronomeClick("beat", t0 + beatSec * 2);
+                    playMetronomeClick("beat", t0 + beatSec * 3);
+                });
                 document.querySelectorAll("button[data-rtol]").forEach(b => b.addEventListener("click", () => { testPrefs.rhythmTol = b.getAttribute("data-rtol"); syncRhythmSetupUI(); }));
                 document.getElementById("chkRhythmSubdiv").addEventListener("change", e => { testPrefs.rhythmSubdiv = e.target.checked; });
                 document.getElementById("chkRhythmGap").addEventListener("change", e => { testPrefs.rhythmGapClick = e.target.checked; });
                 document.getElementById("chkRhythmDuration").addEventListener("change", e => { testPrefs.rhythmDuration = e.target.checked; });
                 document.getElementById("btnStartRhythm").addEventListener("click", () => RhythmEngine.enterActiveScreen());
+
+                // Modal cấu hình Tiêu chuẩn Lên bậc & Hạ bậc thành thạo
+                const readMasteryModalDraft = () => sanitizeMasteryRules({
+                    windowSize: Number(document.getElementById("inpMasteryWindow").value),
+                    minAttempts: Number(document.getElementById("inpMasteryMinAtt").value),
+                    minStreak: Number(document.getElementById("inpMasteryMinStreak").value),
+                    maxAvgMs: Math.round(Number(document.getElementById("inpMasteryMaxSec").value) * 1000),
+                    minAccuracy: Number(document.getElementById("inpMasteryMinAcc").value),
+                    amberMinAccuracy: Number(document.getElementById("inpMasteryAmberAcc").value),
+                    demoteConsecWrong: Number(document.getElementById("inpDemoteConsecWrong").value),
+                    demoteMinAcc: Number(document.getElementById("inpDemoteMinAcc").value),
+                    demoteMaxAvgMs: Math.round(Number(document.getElementById("inpDemoteMaxSec").value) * 1000),
+                    demoteClearManual: document.getElementById("chkDemoteClearManual").checked
+                });
+
+                const writeMasteryModalInputs = (r) => {
+                    const s = sanitizeMasteryRules(r);
+                    document.getElementById("inpMasteryWindow").value = String(s.windowSize);
+                    document.getElementById("inpMasteryMinAtt").value = String(s.minAttempts);
+                    document.getElementById("inpMasteryMinStreak").value = String(s.minStreak);
+                    document.getElementById("inpMasteryMaxSec").value = (s.maxAvgMs / 1000).toFixed(1);
+                    document.getElementById("inpMasteryMinAcc").value = String(s.minAccuracy);
+                    document.getElementById("inpMasteryAmberAcc").value = String(s.amberMinAccuracy);
+                    document.getElementById("inpDemoteConsecWrong").value = String(s.demoteConsecWrong);
+                    document.getElementById("inpDemoteMinAcc").value = String(s.demoteMinAcc);
+                    document.getElementById("inpDemoteMaxSec").value = (s.demoteMaxAvgMs / 1000).toFixed(1);
+                    document.getElementById("chkDemoteClearManual").checked = s.demoteClearManual;
+                    updateMasteryLivePreview(s);
+                };
+
+                const updateMasteryLivePreview = (draftRules) => {
+                    const el = document.getElementById("masteryLivePreview");
+                    if (!el) return;
+                    const sum = getWeakNotesSummary("both", "all", "3", state.accidental, draftRules);
+                    el.innerHTML =
+                        '<div style="font-weight:800;color:#0f172a;margin-bottom:3px;">Xem trước phân loại trên 2 khuôn (±3 dòng phụ):</div>' +
+                        '<div>🟢 Thành thạo: <strong>' + sum.green.length + '</strong> &nbsp;•&nbsp; ' +
+                        '🟠 Chậm/Quen: <strong>' + sum.amber.length + '</strong> &nbsp;•&nbsp; ' +
+                        '🔴 Hay nhầm: <strong>' + sum.red.length + '</strong> &nbsp;•&nbsp; ' +
+                        '⚪ Chưa luyện: <strong>' + sum.gray.length + '</strong></div>' +
+                        '<div style="font-size:11px;color:#64748b;margin-top:3px;">' + formatMasteryRuleSummary(draftRules) + '</div>';
+                    document.querySelectorAll("button[data-mpreset]").forEach(b => {
+                        const p = MASTERY_PRESETS[b.getAttribute("data-mpreset")];
+                        const match = p && p.windowSize === draftRules.windowSize && p.minAttempts === draftRules.minAttempts &&
+                            p.minStreak === draftRules.minStreak && p.minAccuracy === draftRules.minAccuracy &&
+                            p.maxAvgMs === draftRules.maxAvgMs && p.demoteConsecWrong === draftRules.demoteConsecWrong &&
+                            p.demoteMinAcc === draftRules.demoteMinAcc && p.demoteMaxAvgMs === draftRules.demoteMaxAvgMs &&
+                            p.demoteClearManual === draftRules.demoteClearManual;
+                        b.classList.toggle("selected", Boolean(match));
+                    });
+                };
+
+                const openMasteryModal = () => {
+                    writeMasteryModalInputs(testPrefs.masteryRules);
+                    document.getElementById("masteryModal").classList.remove("hidden");
+                };
+
+                document.getElementById("btnOpenMasteryModal").addEventListener("click", openMasteryModal);
+                document.getElementById("btnOpenMasteryModalWeak").addEventListener("click", openMasteryModal);
+                document.getElementById("btnCloseMasteryModal").addEventListener("click", () => document.getElementById("masteryModal").classList.add("hidden"));
+                document.getElementById("masteryModal").addEventListener("click", e => {
+                    if (e.target.id === "masteryModal") document.getElementById("masteryModal").classList.add("hidden");
+                });
+
+                ["inpMasteryWindow", "inpMasteryMinAtt", "inpMasteryMinStreak", "inpMasteryMaxSec", "inpMasteryMinAcc", "inpMasteryAmberAcc",
+                 "inpDemoteConsecWrong", "inpDemoteMinAcc", "inpDemoteMaxSec", "chkDemoteClearManual"].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.addEventListener("input", () => updateMasteryLivePreview(readMasteryModalDraft()));
+                    if (el) el.addEventListener("change", () => updateMasteryLivePreview(readMasteryModalDraft()));
+                });
+
+                document.querySelectorAll("button[data-mpreset]").forEach(b => b.addEventListener("click", () => {
+                    const p = MASTERY_PRESETS[b.getAttribute("data-mpreset")];
+                    if (p) writeMasteryModalInputs(p);
+                }));
+
+                document.getElementById("btnResetMasteryDefault").addEventListener("click", () => {
+                    writeMasteryModalInputs(MASTERY_PRESETS.strict);
+                });
+
+                document.getElementById("btnSaveMasteryRules").addEventListener("click", () => {
+                    const rules = readMasteryModalDraft();
+                    testPrefs.masteryRules = rules;
+                    // Cập nhật lại cờ mastered của các nốt đã luyện theo tiêu chuẩn mới
+                    Object.keys(pianoStats).forEach(k => {
+                        const st = pianoStats[k];
+                        if (!st || !st.attempts) return;
+                        const m = computeNoteMetrics(st, rules);
+                        if (st.mastered) {
+                            if (getDemotionReason(m, rules)) st.mastered = false;
+                        } else if (passesPromotion(st, m, rules)) {
+                            st.mastered = true;
+                        }
+                    });
+                    saveLocalData(true);
+                    syncTestSetupUI();
+                    renderStaves();
+                    updateSetupPoolSummary();
+                    document.getElementById("masteryModal").classList.add("hidden");
+                    showToast("Đã cập nhật tiêu chuẩn Lên bậc & Hạ bậc & đồng bộ Cloud!");
+                });
 
                 // Rhythm Active HUD & Tap Pad
                 document.getElementById("btnRhythmListen").addEventListener("click", () => RhythmEngine.startPlayback(true));
