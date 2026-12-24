@@ -349,6 +349,85 @@
             font-weight: 800;
         }
 
+        /* Thống kê truy cập thời gian thực (Online / Hôm nay / Tổng) */
+        .live-stats-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 2px 9px;
+            height: 22px;
+            border-radius: 8px;
+            background: rgba(236, 253, 245, 0.88);
+            border: 1px solid rgba(167, 243, 208, 0.9);
+            font-size: 11px;
+            font-weight: 500;
+            color: #334155;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .live-stats-pill strong {
+            color: #0f172a;
+            font-weight: 800;
+        }
+
+        .live-stats-online {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: #047857;
+            font-weight: 700;
+        }
+
+        .live-stats-online strong {
+            color: #047857;
+        }
+
+        .live-dot-wrap {
+            position: relative;
+            display: inline-flex;
+            width: 8px;
+            height: 8px;
+            flex-shrink: 0;
+        }
+
+        .live-dot-ping {
+            position: absolute;
+            inset: 0;
+            border-radius: 999px;
+            background: #34d399;
+            opacity: 0.75;
+            animation: livePing 1.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+
+        .live-dot-core {
+            position: relative;
+            display: inline-flex;
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: #10b981;
+        }
+
+        @keyframes livePing {
+            75%, 100% {
+                transform: scale(2);
+                opacity: 0;
+            }
+        }
+
+        .live-stats-sep {
+            color: #cbd5e1;
+            user-select: none;
+        }
+
+        @media (max-width: 640px) {
+            .live-stats-total-wrap,
+            .live-stats-sep-total {
+                display: none;
+            }
+        }
+
         .heatmap-bar {
             background: #fff7ed;
             border-top: 1px solid #fed7aa;
@@ -1546,7 +1625,7 @@
                 <div class="status-info">
                     <span id="summaryText">Đang khởi tạo...</span>
                 </div>
-                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto;">
                     <span id="activeNoteWrap" style="display:none;align-items:center;gap:6px;flex-wrap:wrap;">
                         <span id="activeNotePill" class="note-pill">C4</span>
                         <span id="activeNoteDetail" style="color:#0f172a;font-weight:700;"></span>
@@ -1558,6 +1637,20 @@
                             <button type="button" class="qc-dot" data-qc="auto" style="background:#ffffff;color:#0f172a" title="Về màu tự động theo thống kê">↺</button>
                         </span>
                     </span>
+                    <div id="live-stats-pill" class="live-stats-pill" title="Thống kê truy cập thời gian thực">
+                        <span class="live-stats-online">
+                            <span class="live-dot-wrap">
+                                <span class="live-dot-ping"></span>
+                                <span class="live-dot-core"></span>
+                            </span>
+                            <span>Online:</span>
+                            <strong id="stat-online">1</strong>
+                        </span>
+                        <span class="live-stats-sep">|</span>
+                        <span title="Lượt ghé thăm trong ngày hôm nay">Hôm nay: <strong id="stat-today">—</strong></span>
+                        <span class="live-stats-sep live-stats-sep-total">|</span>
+                        <span class="live-stats-total-wrap" title="Tổng lượt ghé thăm từ trước đến nay">Tổng: <strong id="stat-total">—</strong></span>
+                    </div>
                 </div>
             </div>
         </header>
@@ -6450,7 +6543,10 @@
             getFirestore,
             doc,
             setDoc,
-            onSnapshot
+            deleteDoc,
+            collection,
+            onSnapshot,
+            runTransaction
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const firebaseConfig = {
@@ -6465,6 +6561,128 @@
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
+
+        // =====================================================================
+        // THỐNG KÊ TRUY CẬP THỜI GIAN THỰC (ONLINE / HÔM NAY / TỔNG)
+        // =====================================================================
+        function getLocalDateKey() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, "0");
+            const d = String(now.getDate()).padStart(2, "0");
+            return `${y}-${m}-${d}`;
+        }
+
+        function formatStatNum(n) {
+            return Number(n || 0).toLocaleString("vi-VN");
+        }
+
+        function initLiveVisitorStats() {
+            const onlineEl = document.getElementById("stat-online");
+            const todayEl = document.getElementById("stat-today");
+            const totalEl = document.getElementById("stat-total");
+            const pillEl = document.getElementById("live-stats-pill");
+            if (!onlineEl || !todayEl || !totalEl) return;
+
+            const todayKey = getLocalDateKey();
+            const visitsRef = doc(db, "public_stats", "visits");
+            const presenceCol = collection(db, "public_presence");
+
+            // 1. Tạo mã phiên duy nhất cho tab trình duyệt hiện tại
+            let sid = "";
+            try { sid = sessionStorage.getItem("miravu_piano_presence_sid") || ""; } catch (_) {}
+            if (!sid) {
+                sid = (crypto.randomUUID ? crypto.randomUUID() : ("s_" + Math.random().toString(36).slice(2) + Date.now().toString(36)));
+                try { sessionStorage.setItem("miravu_piano_presence_sid", sid); } catch (_) {}
+            }
+            const myPresenceRef = doc(db, "public_presence", sid);
+
+            // 2. Cộng 1 lượt ghé thăm (mỗi phiên duyệt web 1 lần trong ngày)
+            const visitFlagKey = `miravu_piano_visit_counted_${todayKey}`;
+            let alreadyCounted = false;
+            try { alreadyCounted = sessionStorage.getItem(visitFlagKey) === "1"; } catch (_) {}
+
+            if (!alreadyCounted) {
+                runTransaction(db, async (tx) => {
+                    const snap = await tx.get(visitsRef);
+                    const data = snap.exists() ? snap.data() : {};
+                    const prevTotal = Number(data.total) || 0;
+                    const prevToday = data.todayDate === todayKey ? (Number(data.todayCount) || 0) : 0;
+                    tx.set(visitsRef, {
+                        total: prevTotal + 1,
+                        todayDate: todayKey,
+                        todayCount: prevToday + 1,
+                        updatedAt: Date.now()
+                    }, { merge: true });
+                }).then(() => {
+                    try { sessionStorage.setItem(visitFlagKey, "1"); } catch (_) {}
+                }).catch((err) => {
+                    if (err && err.code === "permission-denied" && pillEl) {
+                        pillEl.title = "Cần mở Firestore Rules cho public_stats và public_presence để hiển thị số lượt truy cập.";
+                    }
+                });
+            }
+
+            // 3. Lắng nghe realtime Tổng lượt & Lượt hôm nay
+            onSnapshot(visitsRef, (snap) => {
+                if (!snap.exists()) {
+                    todayEl.textContent = "1";
+                    totalEl.textContent = "1";
+                    return;
+                }
+                const d = snap.data() || {};
+                const curTodayKey = getLocalDateKey();
+                const todayVal = d.todayDate === curTodayKey ? (Number(d.todayCount) || 0) : 0;
+                const totalVal = Number(d.total) || 0;
+                todayEl.textContent = formatStatNum(todayVal);
+                totalEl.textContent = formatStatNum(totalVal);
+            }, (err) => {
+                if (err && err.code === "permission-denied" && pillEl) {
+                    pillEl.title = "Cần mở Firestore Rules cho public_stats và public_presence.";
+                }
+            });
+
+            // 4. Gửi nhịp tim (heartbeat) 45 giây/lần để đếm người đang online
+            const sendHeartbeat = () => {
+                setDoc(myPresenceRef, { lastSeen: Date.now() }).catch(() => {});
+            };
+            sendHeartbeat();
+            const heartbeatTimer = setInterval(sendHeartbeat, 45000);
+
+            // 5. Đếm những người có lastSeen trong vòng 2 phút gần nhất
+            let latestPresenceDocs = [];
+            const updateOnlineCount = () => {
+                const now = Date.now();
+                let active = 0;
+                for (const d of latestPresenceDocs) {
+                    if (now - Number(d.lastSeen || 0) < 120000) active++;
+                }
+                onlineEl.textContent = formatStatNum(Math.max(1, active));
+            };
+
+            onSnapshot(presenceCol, (snap) => {
+                latestPresenceDocs = [];
+                snap.forEach((docSnap) => {
+                    latestPresenceDocs.push(docSnap.data() || {});
+                });
+                updateOnlineCount();
+            }, () => {
+                onlineEl.textContent = "1";
+            });
+
+            const refreshTimer = setInterval(updateOnlineCount, 30000);
+
+            // 6. Xóa dấu vết online khi người dùng đóng tab
+            const cleanupPresence = () => {
+                clearInterval(heartbeatTimer);
+                clearInterval(refreshTimer);
+                deleteDoc(myPresenceRef).catch(() => {});
+            };
+            window.addEventListener("pagehide", cleanupPresence);
+            window.addEventListener("beforeunload", cleanupPresence);
+        }
+
+        initLiveVisitorStats();
 
         let currentUser = null;
         let unsubscribeSnapshot = null;
