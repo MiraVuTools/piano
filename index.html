@@ -2562,47 +2562,105 @@
                 } catch (_) {}
             }
 
-            function playMetronomeClick(kind = "beat", whenSec = null) {
-                try {
-                    const ctx = ensureAudioCtx();
-                    if (!ctx) return;
-                    const now = whenSec !== null ? Math.max(ctx.currentTime, whenSec) : ctx.currentTime;
-                    const osc = ctx.createOscillator();
-                    const gain = ctx.createGain();
-                    const freq = kind === "accent" ? 1320 : (kind === "sub" ? 660 : 940);
-                    const amp = kind === "accent" ? 0.34 : (kind === "sub" ? 0.12 : 0.22);
-                    osc.type = "triangle";
-                    osc.frequency.setValueAtTime(freq, now);
-                    osc.frequency.exponentialRampToValueAtTime(freq * 0.55, now + 0.045);
-                    gain.gain.setValueAtTime(0.001, now);
-                    gain.gain.linearRampToValueAtTime(amp, now + 0.003);
-                    gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.055);
-                    osc.connect(gain);
-                    gain.connect(ctx.destination);
-                    osc.start(now);
-                    osc.stop(now + 0.06);
-                } catch (_) {}
-            }
+let metroNoiseBuf = null;
+function getMetroNoiseBuffer(ctx) {
+    if (metroNoiseBuf && metroNoiseBuf.sampleRate === ctx.sampleRate) return metroNoiseBuf;
+    const len = Math.floor(ctx.sampleRate * 0.02);
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const ch = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) {
+        ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.22));
+    }
+    metroNoiseBuf = buf;
+    return buf;
+}
 
-            function playWoodTap(whenSec = null, durSec = 0.14) {
-                try {
-                    const ctx = ensureAudioCtx();
-                    if (!ctx) return;
-                    const now = whenSec !== null ? Math.max(ctx.currentTime, whenSec) : ctx.currentTime;
-                    const osc = ctx.createOscillator();
-                    const gain = ctx.createGain();
-                    osc.type = "sine";
-                    osc.frequency.setValueAtTime(520, now);
-                    osc.frequency.exponentialRampToValueAtTime(280, now + Math.min(0.08, durSec));
-                    gain.gain.setValueAtTime(0.001, now);
-                    gain.gain.linearRampToValueAtTime(0.28, now + 0.006);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + Math.max(0.09, Math.min(0.6, durSec)));
-                    osc.connect(gain);
-                    gain.connect(ctx.destination);
-                    osc.start(now);
-                    osc.stop(now + Math.max(0.1, Math.min(0.65, durSec)));
-                } catch (_) {}
-            }
+function playMetronomeClick(kind = "beat", whenSec = null) {
+    try {
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const now = whenSec !== null ? Math.max(ctx.currentTime, whenSec) : ctx.currentTime;
+
+        // Phách 1 (accent) cao & giòn; phách thường trầm ấm; subdivision nhỏ & gọn
+        const isAccent = kind === "accent";
+        const isSub = kind === "sub";
+        const bodyFreq = isAccent ? 1560 : (isSub ? 820 : 1040);
+        const snapFreq = isAccent ? 3800 : (isSub ? 2400 : 3000);
+        const amp = isAccent ? 0.42 : (isSub ? 0.14 : 0.28);
+        const decay = isAccent ? 0.032 : (isSub ? 0.018 : 0.024);
+
+        // 1. Tiếng "cạch" gõ tức thì (noise lọc bandpass 12ms)
+        const noise = ctx.createBufferSource();
+        noise.buffer = getMetroNoiseBuffer(ctx);
+        const nFilter = ctx.createBiquadFilter();
+        nFilter.type = "bandpass";
+        nFilter.frequency.setValueAtTime(snapFreq, now);
+        nFilter.Q.setValueAtTime(2.2, now);
+        const nGain = ctx.createGain();
+        nGain.gain.setValueAtTime(amp * 0.9, now);
+        nGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.012);
+        noise.connect(nFilter);
+        nFilter.connect(nGain);
+        nGain.connect(ctx.destination);
+        noise.start(now);
+        noise.stop(now + 0.015);
+
+        // 2. Thân tiếng gỗ cộng hưởng cố định cao độ, dứt gọn trong 24-32ms
+        const osc = ctx.createOscillator();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(bodyFreq, now);
+
+        const bp = ctx.createBiquadFilter();
+        bp.type = "bandpass";
+        bp.frequency.setValueAtTime(bodyFreq, now);
+        bp.Q.setValueAtTime(3.0, now);
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.0008, now);
+        gain.gain.linearRampToValueAtTime(amp, now + 0.0012);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + decay);
+
+        osc.connect(bp);
+        bp.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + decay + 0.008);
+    } catch (_) {}
+}
+
+function playWoodTap(whenSec = null, durSec = 0.14) {
+    try {
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const now = whenSec !== null ? Math.max(ctx.currentTime, whenSec) : ctx.currentTime;
+
+        // Tiếng gõ phách (clave trầm hơn metronome để không bị lẫn khi gõ)
+        const osc = ctx.createOscillator();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(640, now);
+        const osc2 = ctx.createOscillator();
+        osc2.type = "triangle";
+        osc2.frequency.setValueAtTime(1280, now);
+
+        const g2 = ctx.createGain();
+        g2.gain.setValueAtTime(0.25, now);
+
+        const gain = ctx.createGain();
+        const rel = Math.max(0.045, Math.min(0.18, durSec * 0.45));
+        gain.gain.setValueAtTime(0.0008, now);
+        gain.gain.linearRampToValueAtTime(0.32, now + 0.0015);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + rel);
+
+        osc.connect(gain);
+        osc2.connect(g2);
+        g2.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc2.start(now);
+        osc.stop(now + rel + 0.01);
+        osc2.stop(now + rel + 0.01);
+    } catch (_) {}
+}
 
             // =================================================================
             // 4. VẼ KHÓA SOL, KHÓA FA & BADGE SVG
