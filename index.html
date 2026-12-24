@@ -241,6 +241,34 @@
             color: #047857;
         }
 
+        button.btn.midi-main-btn {
+            background: #f8fafc;
+            border: 1px solid var(--border-strong);
+            color: #334155;
+            height: 28px;
+            padding: 0 10px;
+            border-radius: 8px;
+        }
+
+        button.btn.midi-main-btn.connected {
+            background: #ecfdf5;
+            border-color: #4ade80;
+            color: #15803d;
+        }
+
+        .midi-dot-sm {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #94a3b8;
+            display: inline-block;
+        }
+
+        button.btn.midi-main-btn.connected .midi-dot-sm {
+            background: #22c55e;
+            box-shadow: 0 0 6px #22c55e;
+        }
+
         button.btn.chip {
             background: #f8fafc;
             border: 1px solid var(--border-strong);
@@ -664,6 +692,133 @@
             line-height: 1.45;
         }
 
+        /* Custom Note Picker */
+        .submode-bar {
+            display: inline-flex;
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 3px;
+            gap: 3px;
+            width: fit-content;
+        }
+
+        .picker-box {
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .picker-quick-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .picker-oct-btn {
+            border: 1px solid var(--border-strong);
+            background: #ffffff;
+            color: #334155;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .picker-oct-btn.all-on {
+            background: #0d9488;
+            border-color: #0f766e;
+            color: #ffffff;
+        }
+
+        .picker-svg-wrap {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 8px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* MIDI Diagnostics Modal */
+        .midi-diag-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+
+        .midi-diag-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 7px 8px;
+            text-align: center;
+            font-size: 11px;
+        }
+
+        .midi-diag-card .d-lbl { color: #64748b; font-weight: 700; }
+        .midi-diag-card .d-val { font-weight: 800; margin-top: 2px; color: #0f172a; }
+        .midi-diag-card .d-val.ok { color: #15803d; }
+        .midi-diag-card .d-val.bad { color: #dc2626; }
+
+        .midi-monitor {
+            background: #0f172a;
+            color: #94a3b8;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            text-align: center;
+            transition: background-color 0.12s ease, color 0.12s ease;
+        }
+
+        .midi-monitor.flash {
+            background: #065f46;
+            color: #ecfdf5;
+        }
+
+        .midi-port-list {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            max-height: 120px;
+            overflow-y: auto;
+        }
+
+        .midi-port-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 6px 9px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: #f8fafc;
+            font-size: 11.5px;
+        }
+
+        .midi-tips {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 10px;
+            padding: 9px 11px;
+            font-size: 11px;
+            color: #78350f;
+            line-height: 1.5;
+        }
+
+        .midi-tips ul {
+            margin: 4px 0 0;
+            padding-left: 16px;
+        }
+
         .check-row {
             display: flex;
             align-items: center;
@@ -1065,6 +1220,10 @@
                 <div class="toolbar-row">
                     <button type="button" id="btnOpenTest" class="btn test-cta">⚡ Ôn tập / Test</button>
                     <button type="button" id="btnHeatmap" class="btn heatmap-btn" title="Xem bản đồ nhiệt độ thành thạo trực tiếp trên 2 khuôn nhạc">🔥 Độ thành thạo</button>
+                    <button type="button" id="btnMidiMain" class="btn midi-main-btn midi-pill-sync" title="Kết nối &amp; chẩn đoán đàn piano MIDI">
+                        <span class="midi-dot-sm"></span>
+                        <span class="midi-label">🎹 Kết nối MIDI</span>
+                    </button>
                     <button type="button" id="btnCloudSync" class="btn cloud-btn" title="Đăng nhập &amp; đồng bộ tiến độ giữa Tab S7+, PC, điện thoại">☁ <span id="cloudSyncLabel">Đồng bộ</span></button>
 
                     <div class="btn-group" role="group" aria-label="Chế độ phân bố nốt">
@@ -1195,8 +1354,17 @@
                         <button type="button" id="tabScopeRandom" class="scope-tab-btn">🎲 Phạm vi ngẫu nhiên (Xem trước)</button>
                     </div>
 
-                    <!-- Bộ lọc chung cho cả 2 tab -->
-                    <div class="field-row">
+                    <!-- Chế độ con của Phạm vi tùy chỉnh -->
+                    <div id="manualSubModeRow" class="field-row">
+                        <span class="field-label">Cách chọn phạm vi</span>
+                        <div class="submode-bar">
+                            <button type="button" class="opt-btn selected-dark" data-msub="filter">📐 Theo bộ lọc</button>
+                            <button type="button" class="opt-btn" data-msub="picker">🎯 Tự chấm nốt trên 2 khuôn</button>
+                        </div>
+                    </div>
+
+                    <!-- Bộ lọc chung -->
+                    <div class="field-row" id="setupClefRow">
                         <span class="field-label">Khuôn nhạc (Khóa)</span>
                         <div class="pill-row" id="setupClefGroup">
                             <button type="button" class="opt-btn selected" data-tclef="treble">Khóa Sol</button>
@@ -1234,6 +1402,24 @@
                             <button type="button" class="opt-btn" data-tledger="6">±6</button>
                             <button type="button" class="opt-btn" data-tledger="all">Đủ</button>
                         </div>
+                    </div>
+
+                    <!-- Khối riêng cho Chế độ Tự chấm nốt trên 2 khuôn (Custom Note Picker) -->
+                    <div id="customPickerControls" class="picker-box hidden">
+                        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;">
+                            <span style="font-size:11.5px;font-weight:800;color:#0f172a;">🎯 Chạm trực tiếp vào nốt để chọn / bỏ chọn</span>
+                            <span id="pickerCountSummary" style="font-size:11.5px;font-weight:800;color:#0f766e;">Đã chọn 0 nốt</span>
+                        </div>
+                        <div class="picker-quick-bar">
+                            <span style="font-size:11px;font-weight:700;color:#475569;">Quãng 8:</span>
+                            <div id="pickerOctaveBtns" class="pill-row"></div>
+                        </div>
+                        <div class="picker-quick-bar">
+                            <button type="button" id="btnPickLedgersOnly" class="opt-btn" style="font-size:11px;padding:4px 8px;">Chỉ chọn các nốt dòng kẻ phụ</button>
+                            <button type="button" id="btnPickAllVisible" class="opt-btn" style="font-size:11px;padding:4px 8px;">Chọn tất cả đang hiện</button>
+                            <button type="button" id="btnPickClearAll" class="opt-btn" style="font-size:11px;padding:4px 8px;color:#b91c1c;border-color:#fecaca;">Bỏ chọn hết</button>
+                        </div>
+                        <div id="customPickerSvgWrap" class="picker-svg-wrap"></div>
                     </div>
 
                     <!-- Khối riêng cho Tab Phạm vi ngẫu nhiên -->
@@ -1314,17 +1500,20 @@
                     </div>
 
                     <div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--border);padding-top:10px;">
+                        <div class="field-row">
+                            <span class="field-label">Chế độ gợi ý</span>
+                            <div class="pill-row" id="setupHintModeGroup">
+                                <button type="button" class="opt-btn selected" data-thint="auto">💡 Bật gợi ý (Tự động khi bí)</button>
+                                <button type="button" class="opt-btn" data-thint="off">🔒 Tắt hẳn gợi ý (Kiểm tra nghiêm ngặt)</button>
+                            </div>
+                        </div>
                         <label class="check-row">
                             <input type="checkbox" id="chkWeighted" checked>
                             <span>Ưu tiên nốt hay nhầm / phản xạ chậm (Weighted Random)</span>
                         </label>
                         <label class="check-row">
-                            <input type="checkbox" id="chkAutoHint" checked>
-                            <span>Tự động gợi ý khi bí (sau 4s hoặc sai 2 lần)</span>
-                        </label>
-                        <label class="check-row">
                             <input type="checkbox" id="chkHandsFree" checked>
-                            <span>Rảnh tay trên đàn MIDI (<strong>A0</strong>: Gợi ý • <strong>C8</strong>: Bắt đầu lại)</span>
+                            <span id="handsFreeLabel">Rảnh tay trên đàn MIDI (<strong>A0</strong>: Gợi ý • <strong>C8</strong>: Bắt đầu lại)</span>
                         </label>
                     </div>
                 </div>
@@ -1447,6 +1636,65 @@
     </div>
 
     <!-- =====================================================================
+         MODAL CHẨN ĐOÁN & KẾT NỐI MIDI (TAB S7+ / ANDROID / PC)
+         ===================================================================== -->
+    <div id="midiModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="midiModalTitle">
+        <div class="modal-box" style="max-width:460px;">
+            <div class="modal-head">
+                <span id="midiModalTitle">🎹 Kết nối &amp; Chẩn đoán MIDI</span>
+                <button type="button" id="btnCloseMidiModal" class="btn icon-btn" style="border:none;font-size:16px;">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="midi-diag-grid">
+                    <div class="midi-diag-card">
+                        <div class="d-lbl">Môi trường</div>
+                        <div id="diagHttps" class="d-val">—</div>
+                    </div>
+                    <div class="midi-diag-card">
+                        <div class="d-lbl">Web MIDI API</div>
+                        <div id="diagApi" class="d-val">—</div>
+                    </div>
+                    <div class="midi-diag-card">
+                        <div class="d-lbl">Quyền MIDI</div>
+                        <div id="diagPerm" class="d-val">—</div>
+                    </div>
+                </div>
+
+                <div class="field-row">
+                    <span class="field-label">Cổng nhận tín hiệu</span>
+                    <select id="midiPortSelect" class="input-full" style="height:34px;font-size:12px;">
+                        <option value="all">Tất cả cổng MIDI (Khuyên dùng)</option>
+                    </select>
+                </div>
+
+                <div class="field-row">
+                    <span class="field-label">Danh sách thiết bị MIDI phát hiện</span>
+                    <div id="midiPortList" class="midi-port-list">
+                        <div class="midi-port-item" style="color:#64748b;">Chưa phát hiện thiết bị MIDI nào.</div>
+                    </div>
+                </div>
+
+                <div class="field-row">
+                    <span class="field-label">Bộ theo dõi tín hiệu trực tiếp (Live Monitor)</span>
+                    <div id="midiLiveMonitor" class="midi-monitor">Hãy bấm thử 1 phím trên đàn piano để kiểm tra...</div>
+                </div>
+
+                <button type="button" id="btnMidiRescan" class="btn-full primary">🔄 Quét lại &amp; Kết nối lại cổng MIDI</button>
+
+                <div class="midi-tips">
+                    <strong>Mẹo sửa lỗi MIDI trên Galaxy Tab S7+ / Android:</strong>
+                    <ul>
+                        <li>Mở link <code>https://...github.io</code> bằng <strong>Google Chrome</strong> (không dùng Samsung Internet, Zalo hay Safari).</li>
+                        <li><strong>Bật nguồn đàn piano trước</strong>, sau đó mới cắm cáp USB-B → USB-C / OTG vào Tab S7+.</li>
+                        <li>Khi Android hiện thông báo USB trên thanh trạng thái, chạm vào và chọn chế độ <strong>MIDI</strong>.</li>
+                        <li>Đóng hẳn các app piano khác đang chạy nền (Simply Piano, Flowkey...) để tránh bị chiếm cổng USB-MIDI.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
          PHẦN SCRIPT CHÍNH (KHUÔN NHẠC, TEST ENGINE, MIDI, AUDIO, STATS)
          ===================================================================== -->
     <script>
@@ -1522,23 +1770,25 @@
             // Thống kê luyện tập & Tùy chọn Test (lưu localStorage + đồng bộ Firebase)
             let pianoStats = {};
             let testPrefs = {
-                scopeTab: "manual",     // "manual" | "random"
-                clef: "treble",         // "treble" | "bass" | "both"
-                keys: "natural",        // "natural" | "all"
-                accidental: "sharp",    // "sharp" | "flat" | "mix"
-                ledgerLimit: "3",       // "0".."6" | "all"
+                scopeTab: "manual",      // "manual" | "random"
+                manualSubMode: "filter", // "filter" | "picker"
+                customNotes: [],         // ["treble_60", "bass_48", ...]
+                clef: "treble",          // "treble" | "bass" | "both"
+                keys: "natural",         // "natural" | "all"
+                accidental: "sharp",     // "sharp" | "flat" | "mix"
+                ledgerLimit: "3",        // "0".."6" | "all"
                 randCount: 8,
                 randPattern: "contiguous", // "contiguous" | "scattered"
-                mode: "single",         // "single" | "sequence" | "twohands"
-                seqLen: 6,              // 4 | 6 | 8
-                octaveMode: "strict",   // "strict" | "any"
-                sessionLen: "20",       // "10"|"20"|"30"|"50"|"endless"
+                mode: "single",          // "single" | "sequence" | "twohands"
+                seqLen: 6,               // 4 | 6 | 8
+                octaveMode: "strict",    // "strict" | "any"
+                sessionLen: "20",        // "10"|"20"|"30"|"50"|"endless"
                 weighted: true,
-                autoHint: true,
+                hintMode: "auto",        // "auto" | "off"
                 handsFree: true
             };
 
-            let randomScopeNotes = []; // Mảng { staffKey, note } đã random để xem trước & test
+            let randomScopeNotes = [];
             let svgElRef = null;
             let baseW = 1000;
             let baseH = 500;
@@ -1577,7 +1827,14 @@
                 } catch (_) { pianoStats = {}; }
                 try {
                     const p = localStorage.getItem(STORAGE_PREFS);
-                    if (p) testPrefs = Object.assign({}, testPrefs, JSON.parse(p) || {});
+                    if (p) {
+                        const parsed = JSON.parse(p) || {};
+                        if (parsed.autoHint !== undefined && !parsed.hintMode) {
+                            parsed.hintMode = parsed.autoHint ? "auto" : "off";
+                        }
+                        testPrefs = Object.assign({}, testPrefs, parsed);
+                        if (!Array.isArray(testPrefs.customNotes)) testPrefs.customNotes = [];
+                    }
                 } catch (_) {}
             }
 
@@ -1598,9 +1855,19 @@
                 getPrefs: () => testPrefs,
                 applyRemote: (remoteStats, remotePrefs) => {
                     if (remoteStats && typeof remoteStats === "object") pianoStats = remoteStats;
-                    if (remotePrefs && typeof remotePrefs === "object") testPrefs = Object.assign({}, testPrefs, remotePrefs);
+                    if (remotePrefs && typeof remotePrefs === "object") {
+                        if (remotePrefs.autoHint !== undefined && !remotePrefs.hintMode) {
+                            remotePrefs.hintMode = remotePrefs.autoHint ? "auto" : "off";
+                        }
+                        testPrefs = Object.assign({}, testPrefs, remotePrefs);
+                        if (!Array.isArray(testPrefs.customNotes)) testPrefs.customNotes = [];
+                    }
                     saveLocalData(false);
                     syncTestSetupUI();
+                    if (testPrefs.scopeTab === "manual" && testPrefs.manualSubMode === "picker") {
+                        renderCustomNotePicker();
+                    }
+                    updateSetupPoolSummary();
                     renderStaves();
                 },
                 resetLocal: (clearUid = false) => {
@@ -1643,8 +1910,12 @@
                 const freq = 440 * Math.pow(2, (midi - 69) / 12);
                 const label = info.letter + info.acc + octave;
                 const vietAcc = info.acc === "♯" ? " thăng" : (info.acc === "♭" ? " giáng" : "");
-                const vietName = VIET_NAMES[info.letter] + vietAcc + " " + octave;
-                return { midi, octave, letter: info.letter, acc: info.acc, isBlack: info.isBlack, diatonicIndex, freq, label, vietName };
+                const vietName = VIET_NAMES[info.letter] + vietAcc + " " + octave + (midi === 60 ? " · Đô giữa" : "");
+                return {
+                    midi, octave, letter: info.letter, acc: info.acc, isBlack: info.isBlack,
+                    isC: info.letter === "C" && !info.isBlack, isMiddleC: midi === 60,
+                    diatonicIndex, freq, label, vietName
+                };
             }
 
             function getLedgerNeeded(rel) {
@@ -2143,51 +2414,157 @@
             }
 
             // =================================================================
-            // 7. WEB MIDI API (KẾT NỐI ĐÀN PIANO TRÊN TAB S7+ / PC)
+            // 7. WEB MIDI API (NÂNG CẤP CHO TAB S7+, ANDROID CHROME & PC)
             // =================================================================
             const MidiEngine = {
                 access: null,
                 connectedName: "",
+                selectedPortId: "all",
                 heldNotes: new Set(),
+                monitorTimer: null,
+                rescanTimers: [],
 
                 updateUI() {
-                    const pills = document.querySelectorAll(".midi-pill");
+                    const pills = document.querySelectorAll(".midi-pill, .midi-pill-sync");
                     pills.forEach(p => {
                         p.classList.toggle("connected", Boolean(this.connectedName));
                         const lbl = p.querySelector(".midi-label");
-                        if (lbl) lbl.textContent = this.connectedName ? "🎹 " + this.connectedName : "🎹 Kết nối MIDI";
+                        if (lbl) lbl.textContent = this.connectedName ? ("🎹 " + this.connectedName) : "🎹 Kết nối MIDI";
                     });
+                    this.renderDiagnostics();
                 },
 
-                async connect() {
-                    if (!navigator.requestMIDIAccess) {
-                        showToast("Trình duyệt chưa hỗ trợ Web MIDI. Hãy mở bằng Chrome trên Tab S7+ hoặc PC!");
+                async checkPermissionStatus() {
+                    const permEl = document.getElementById("diagPerm");
+                    if (!permEl) return "unknown";
+                    if (!navigator.permissions || !navigator.permissions.query) {
+                        permEl.textContent = this.access ? "Đã cấp" : "Chưa rõ";
+                        permEl.className = "d-val" + (this.access ? " ok" : "");
+                        return "unknown";
+                    }
+                    try {
+                        const res = await navigator.permissions.query({ name: "midi" });
+                        const map = { granted: ["Đã cấp", "ok"], prompt: ["Chờ cấp quyền", ""], denied: ["Bị từ chối", "bad"] };
+                        const [txt, cls] = map[res.state] || [res.state, ""];
+                        permEl.textContent = txt;
+                        permEl.className = "d-val" + (cls ? " " + cls : "");
+                        return res.state;
+                    } catch (_) {
+                        permEl.textContent = this.access ? "Đã cấp" : "Chờ cấp quyền";
+                        permEl.className = "d-val" + (this.access ? " ok" : "");
+                        return "unknown";
+                    }
+                },
+
+                renderDiagnostics() {
+                    const hEl = document.getElementById("diagHttps");
+                    const aEl = document.getElementById("diagApi");
+                    const listEl = document.getElementById("midiPortList");
+                    const selEl = document.getElementById("midiPortSelect");
+                    if (hEl) {
+                        const ok = window.isSecureContext;
+                        hEl.textContent = ok ? "HTTPS OK" : "Không an toàn";
+                        hEl.className = "d-val " + (ok ? "ok" : "bad");
+                    }
+                    if (aEl) {
+                        const ok = typeof navigator.requestMIDIAccess === "function";
+                        aEl.textContent = ok ? "Hỗ trợ" : "Không hỗ trợ";
+                        aEl.className = "d-val " + (ok ? "ok" : "bad");
+                    }
+                    this.checkPermissionStatus();
+
+                    if (!listEl || !selEl) return;
+                    const inputs = this.access ? Array.from(this.access.inputs.values()) : [];
+                    const prevSel = this.selectedPortId;
+                    selEl.innerHTML = '<option value="all">Tất cả cổng MIDI (Khuyên dùng)</option>';
+
+                    if (!inputs.length) {
+                        listEl.innerHTML = '<div class="midi-port-item" style="color:#64748b;">Chưa phát hiện thiết bị MIDI nào. Hãy cắm cáp OTG/USB-C, bật đàn rồi bấm Quét lại.</div>';
+                        return;
+                    }
+
+                    listEl.innerHTML = "";
+                    inputs.forEach(inp => {
+                        const opt = document.createElement("option");
+                        opt.value = inp.id;
+                        opt.textContent = (inp.name || "Thiết bị MIDI") + (inp.manufacturer ? (" — " + inp.manufacturer) : "");
+                        selEl.appendChild(opt);
+
+                        const row = document.createElement("div");
+                        row.className = "midi-port-item";
+                        const isConn = inp.state === "connected";
+                        row.innerHTML =
+                            '<div><strong>' + (inp.name || "Thiết bị MIDI") + '</strong>' +
+                            (inp.manufacturer ? (' <span style="color:#64748b">(' + inp.manufacturer + ')</span>') : '') + '</div>' +
+                            '<span style="font-weight:800;color:' + (isConn ? '#15803d' : '#dc2626') + ';">' + inp.state + ' / ' + inp.connection + '</span>';
+                        listEl.appendChild(row);
+                    });
+                    selEl.value = inputs.some(i => i.id === prevSel) ? prevSel : "all";
+                    this.selectedPortId = selEl.value;
+                },
+
+                openModal() {
+                    document.getElementById("midiModal").classList.remove("hidden");
+                    this.renderDiagnostics();
+                },
+
+                async connect(openDiagOnFail = true, silent = false) {
+                    if (!window.isSecureContext) {
+                        if (!silent) showToast("Web MIDI yêu cầu chạy trên HTTPS hoặc localhost!");
+                        if (openDiagOnFail) this.openModal();
+                        return;
+                    }
+                    if (typeof navigator.requestMIDIAccess !== "function") {
+                        if (!silent) showToast("Trình duyệt không hỗ trợ Web MIDI. Hãy mở bằng Google Chrome!");
+                        if (openDiagOnFail) this.openModal();
                         return;
                     }
                     try {
-                        this.access = await navigator.requestMIDIAccess();
-                        this.bindInputs();
+                        try {
+                            this.access = await navigator.requestMIDIAccess({ sysex: false });
+                        } catch (_) {
+                            this.access = await navigator.requestMIDIAccess();
+                        }
                         this.access.onstatechange = () => this.bindInputs();
+                        await this.bindInputs();
+
+                        // Quét lại sau 350ms & 1200ms để khắc phục độ trễ nhận USB-MIDI trên Android Chrome / Tab S7+
+                        this.rescanTimers.forEach(t => clearTimeout(t));
+                        this.rescanTimers = [
+                            setTimeout(() => this.bindInputs(), 350),
+                            setTimeout(() => this.bindInputs(), 1200)
+                        ];
+
                         if (this.connectedName) {
-                            showToast("Đã kết nối MIDI: " + this.connectedName);
-                            TestEngine.onMidiConnected(true);
-                        } else {
-                            showToast("Đã cấp quyền MIDI nhưng chưa thấy đàn. Hãy cắm cáp OTG/USB-C rồi bật đàn!");
+                            if (!silent) showToast("Đã kết nối MIDI: " + this.connectedName);
+                        } else if (!silent) {
+                            showToast("Chưa thấy đàn MIDI — mở bảng chẩn đoán để kiểm tra.");
+                            if (openDiagOnFail) this.openModal();
                         }
                     } catch (err) {
-                        showToast("Không thể kết nối MIDI: " + (err.message || "Chưa cấp quyền"));
+                        if (!silent) showToast("Không thể kết nối MIDI: " + (err && err.message ? err.message : "Chưa cấp quyền"));
+                        if (openDiagOnFail) this.openModal();
                     }
                 },
 
-                bindInputs() {
+                async bindInputs() {
                     if (!this.access) return;
                     let foundName = "";
-                    this.access.inputs.forEach(input => {
+                    const inputs = Array.from(this.access.inputs.values());
+                    for (let i = 0; i < inputs.length; i++) {
+                        const input = inputs[i];
                         if (input.state === "connected") {
-                            if (!foundName) foundName = input.name || "Thiết bị MIDI";
-                            input.onmidimessage = e => this.handleMessage(e);
+                            try {
+                                if (input.connection !== "open") await input.open();
+                            } catch (e) {
+                                console.warn("Không thể mở cổng MIDI:", input.name, e);
+                            }
+                            input.onmidimessage = e => this.handleMessage(e, input.id);
+                            if (!foundName && (this.selectedPortId === "all" || this.selectedPortId === input.id)) {
+                                foundName = input.name || "Thiết bị MIDI";
+                            }
                         }
-                    });
+                    }
                     const wasConnected = Boolean(this.connectedName);
                     this.connectedName = foundName;
                     this.updateUI();
@@ -2196,21 +2573,218 @@
                     }
                 },
 
-                handleMessage(event) {
-                    const [status, data1, data2] = event.data;
+                handleMessage(event, portId) {
+                    if (!event || !event.data || event.data.length < 2) return;
+                    if (this.selectedPortId !== "all" && portId && portId !== this.selectedPortId) return;
+
+                    const status = event.data[0];
+                    if (status >= 0xf0) return; // Bỏ qua Clock 0xF8, Active Sensing 0xFE...
+
                     const cmd = status & 0xf0;
+                    const ch = (status & 0x0f) + 1;
+                    const data1 = event.data[1];
+                    const data2 = event.data.length > 2 ? event.data[2] : 0;
+
                     if (cmd === 0x90 && data2 > 0) {
                         this.heldNotes.add(data1);
-                        TestEngine.handleInputMidi(data1, true);
+                        this.flashMonitor(data1, data2, ch);
+                        if (document.getElementById("testView").classList.contains("hidden")) {
+                            highlightMainNoteFromMidi(data1);
+                        } else {
+                            TestEngine.handleInputMidi(data1, true);
+                        }
                     } else if (cmd === 0x80 || (cmd === 0x90 && data2 === 0)) {
                         this.heldNotes.delete(data1);
+                    }
+                },
+
+                flashMonitor(midi, velocity, ch) {
+                    const mon = document.getElementById("midiLiveMonitor");
+                    if (!mon) return;
+                    const n = getNoteByMidi(midi, state.accidental === "flat" ? "flat" : "sharp");
+                    mon.textContent = "🎵 " + n.label + " (" + n.vietName + ") • MIDI #" + midi + " • Velocity " + velocity + " • Kênh " + ch;
+                    mon.classList.add("flash");
+                    clearTimeout(this.monitorTimer);
+                    this.monitorTimer = setTimeout(() => mon.classList.remove("flash"), 320);
+                },
+
+                async autoConnectIfGranted() {
+                    if (!window.isSecureContext || typeof navigator.requestMIDIAccess !== "function") return;
+                    if (navigator.permissions && navigator.permissions.query) {
+                        try {
+                            const res = await navigator.permissions.query({ name: "midi" });
+                            if (res.state === "granted") {
+                                this.connect(false, true);
+                            }
+                        } catch (_) {}
                     }
                 }
             };
 
+            function highlightMainNoteFromMidi(midi) {
+                if (!svgElRef) return;
+                state.selectedMidi = midi;
+                const note = getNoteByMidi(midi, state.accidental === "flat" ? "flat" : "sharp");
+                const staff = midi >= 60 ? STAFF_BY_KEY.treble : STAFF_BY_KEY.bass;
+                updateActiveNoteBar(note, staff);
+                svgElRef.querySelectorAll(".note-node.is-linked").forEach(el => el.classList.remove("is-linked"));
+                const matches = svgElRef.querySelectorAll('.note-node[data-midi="' + midi + '"]');
+                matches.forEach(el => { el.classList.add("is-linked"); el.classList.add("is-playing"); });
+                setTimeout(() => matches.forEach(el => el.classList.remove("is-playing")), 360);
+            }
+
             // =================================================================
-            // 8. TEST ENGINE (SETUP, RANDOM PREVIEW, ACTIVE FOCUS, SUMMARY)
+            // 8. TEST ENGINE + CUSTOM NOTE PICKER + RANDOM PREVIEW
             // =================================================================
+            function getPickerCandidates() {
+                const cap = testPrefs.ledgerLimit === "all" ? Infinity : Number(testPrefs.ledgerLimit);
+                const accMode = testPrefs.accidental === "flat" ? "flat" : "sharp";
+                const allNotes = buildPianoNotes(testPrefs.keys, accMode);
+                const result = { treble: [], bass: [] };
+                STAVES.forEach(staff => {
+                    allNotes.forEach(n => {
+                        const rel = n.diatonicIndex - staff.baseLine1;
+                        if (getLedgerNeeded(rel) <= cap) {
+                            result[staff.key].push({ staffKey: staff.key, note: n, rel });
+                        }
+                    });
+                });
+                return result;
+            }
+
+            function renderCustomNotePicker() {
+                const wrap = document.getElementById("customPickerSvgWrap");
+                const octWrap = document.getElementById("pickerOctaveBtns");
+                const countEl = document.getElementById("pickerCountSummary");
+                if (!wrap || !octWrap || !countEl) return;
+
+                const cands = getPickerCandidates();
+                const selSet = new Set(testPrefs.customNotes || []);
+
+                const octMap = {};
+                ["treble", "bass"].forEach(sk => {
+                    cands[sk].forEach(it => {
+                        const o = it.note.octave;
+                        if (!octMap[o]) octMap[o] = [];
+                        octMap[o].push(sk + "_" + it.note.midi);
+                    });
+                });
+                octWrap.innerHTML = "";
+                Object.keys(octMap).map(Number).sort((a, b) => a - b).forEach(oct => {
+                    const keys = octMap[oct];
+                    const allOn = keys.length > 0 && keys.every(k => selSet.has(k));
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = "picker-oct-btn" + (allOn ? " all-on" : "");
+                    btn.textContent = "Q" + oct;
+                    btn.title = (allOn ? "Bỏ chọn" : "Chọn") + " toàn bộ nốt quãng " + oct;
+                    btn.addEventListener("click", () => {
+                        if (allOn) keys.forEach(k => selSet.delete(k));
+                        else keys.forEach(k => selSet.add(k));
+                        testPrefs.customNotes = Array.from(selSet);
+                        saveLocalData(true);
+                        renderCustomNotePicker();
+                        updateSetupPoolSummary();
+                    });
+                    octWrap.appendChild(btn);
+                });
+
+                wrap.innerHTML = "";
+                const ls = 18, hs = 9, dx = 28;
+                const maxLen = Math.max(cands.treble.length, cands.bass.length, 1);
+                const startX = 62;
+                const svgW = Math.max(320, startX + maxLen * dx + 26);
+
+                const layouts = STAVES.map(staff => {
+                    const items = cands[staff.key];
+                    let minRel = 0, maxRel = CORE_SPAN;
+                    items.forEach(it => {
+                        if (it.rel < minRel) minRel = it.rel;
+                        if (it.rel > maxRel) maxRel = it.rel;
+                    });
+                    const topPad = 24, botPad = 22;
+                    return { staff, items, minRel, maxRel, topPad, height: (maxRel - minRel) * hs + topPad + botPad };
+                });
+
+                const gap = 18;
+                const svgH = layouts[0].height + gap + layouts[1].height;
+                const svg = createSvgEl("svg", { xmlns: SVG_NS, viewBox: "0 0 " + svgW + " " + svgH, width: svgW, height: svgH });
+                svg.style.display = "block";
+
+                let curY = 0;
+                layouts.forEach(l => {
+                    const yForRel = rel => curY + l.topPad + (l.maxRel - rel) * hs;
+                    for (let i = 0; i < 5; i++) {
+                        svg.appendChild(createSvgEl("line", { x1: 14, y1: yForRel(i * 2), x2: svgW - 12, y2: yForRel(i * 2), stroke: "#334155", "stroke-width": 1.1 }));
+                    }
+                    if (l.staff.key === "treble") drawTrebleClef(svg, 34, yForRel(2), ls);
+                    else drawBassClef(svg, 30, yForRel(6), ls);
+
+                    l.items.forEach((it, idx) => {
+                        const cx = startX + idx * dx;
+                        const cy = yForRel(it.rel);
+                        const key = l.staff.key + "_" + it.note.midi;
+                        const isOn = selSet.has(key);
+
+                        if (it.rel > CORE_SPAN) {
+                            for (let r = CORE_SPAN + 2; r <= it.rel; r += 2) {
+                                svg.appendChild(createSvgEl("line", { x1: cx - 12, y1: yForRel(r), x2: cx + 12, y2: yForRel(r), stroke: isOn ? "#0f172a" : "#94a3b8", "stroke-width": 1.1 }));
+                            }
+                        } else if (it.rel < 0) {
+                            for (let r = -2; r >= it.rel; r -= 2) {
+                                svg.appendChild(createSvgEl("line", { x1: cx - 12, y1: yForRel(r), x2: cx + 12, y2: yForRel(r), stroke: isOn ? "#0f172a" : "#94a3b8", "stroke-width": 1.1 }));
+                            }
+                        }
+
+                        const g = createSvgEl("g", { style: "cursor:pointer" });
+                        if (isOn) {
+                            g.appendChild(createSvgEl("rect", {
+                                x: cx - 13.5, y: cy - 10, width: 27, height: 20, rx: 10,
+                                fill: "none", stroke: "#f59e0b", "stroke-width": 1.8
+                            }));
+                        }
+                        g.appendChild(createSvgEl("rect", {
+                            x: cx - 12, y: cy - 8.5, width: 24, height: 17, rx: 8.5,
+                            fill: isOn ? (it.note.isBlack ? "#0f172a" : "#0d9488") : "#e2e8f0",
+                            stroke: isOn ? (it.note.isBlack ? "#0f172a" : "#0f766e") : "#cbd5e1",
+                            "stroke-width": 1
+                        }));
+                        const t = createSvgEl("text", {
+                            x: cx, y: cy + 3,
+                            fill: isOn ? "#ffffff" : "#64748b",
+                            "font-family": FONT_STACK, "font-size": 8.2, "font-weight": 800,
+                            "text-anchor": "middle", "pointer-events": "none"
+                        });
+                        t.textContent = it.note.label;
+                        g.appendChild(t);
+
+                        g.addEventListener("click", () => {
+                            if (selSet.has(key)) {
+                                selSet.delete(key);
+                            } else {
+                                selSet.add(key);
+                                playPiano(it.note.freq);
+                            }
+                            testPrefs.customNotes = Array.from(selSet);
+                            saveLocalData(true);
+                            renderCustomNotePicker();
+                            updateSetupPoolSummary();
+                        });
+                        svg.appendChild(g);
+                    });
+                    curY += l.height + gap;
+                });
+
+                wrap.appendChild(svg);
+
+                let tCnt = 0, bCnt = 0;
+                (testPrefs.customNotes || []).forEach(k => {
+                    if (k.startsWith("treble_")) tCnt++;
+                    else if (k.startsWith("bass_")) bCnt++;
+                });
+                countEl.textContent = "Đã chọn " + (tCnt + bCnt) + " nốt — Khóa Sol: " + tCnt + " • Khóa Fa: " + bCnt;
+            }
+
             function buildBaseTestPool() {
                 const clefs = (testPrefs.mode === "twohands" || testPrefs.clef === "both")
                     ? ["treble", "bass"]
@@ -2229,6 +2803,21 @@
                         }
                     });
                 });
+                return pool;
+            }
+
+            function buildCustomPickedPool() {
+                const accMode = testPrefs.accidental === "flat" ? "flat" : "sharp";
+                const pool = [];
+                (testPrefs.customNotes || []).forEach(key => {
+                    const parts = String(key).split("_");
+                    if (parts.length !== 2) return;
+                    const staffKey = parts[0];
+                    const midi = Number(parts[1]);
+                    if (!STAFF_BY_KEY[staffKey] || Number.isNaN(midi) || midi < 21 || midi > 108) return;
+                    pool.push({ staffKey, note: getNoteByMidi(midi, accMode) });
+                });
+                pool.sort((a, b) => a.staffKey === b.staffKey ? a.note.midi - b.note.midi : (a.staffKey === "treble" ? -1 : 1));
                 return pool;
             }
 
@@ -2364,12 +2953,15 @@
             }
 
             function getActiveTestPool() {
-                return testPrefs.scopeTab === "random" ? randomScopeNotes : buildBaseTestPool();
+                if (testPrefs.scopeTab === "random") return randomScopeNotes;
+                if (testPrefs.manualSubMode === "picker") return buildCustomPickedPool();
+                return buildBaseTestPool();
             }
 
             function updateSetupPoolSummary() {
                 const pool = getActiveTestPool();
                 const sumEl = document.getElementById("setupPoolSummary");
+                const subEl = document.getElementById("setupPoolSub");
                 const btnStart = document.getElementById("btnStartTest");
                 if (!sumEl || !btnStart) return;
 
@@ -2377,9 +2969,19 @@
                     const b = pool.filter(x => x.staffKey === "bass").length;
                     const t = pool.filter(x => x.staffKey === "treble").length;
                     sumEl.textContent = "Phối hợp 2 tay: " + b + " nốt Khóa Fa + " + t + " nốt Khóa Sol";
+                    if (subEl) {
+                        subEl.textContent = (b === 0 || t === 0)
+                            ? "Cần ít nhất 1 nốt Khóa Fa và 1 nốt Khóa Sol để luyện phối hợp 2 tay."
+                            : "Cắm cáp MIDI vào Tab S7+ hoặc dùng bàn phím ảo ở màn hình tiếp theo.";
+                    }
                     btnStart.disabled = (b === 0 || t === 0);
                 } else {
                     sumEl.textContent = "Tổng cộng " + pool.length + " nốt trong phạm vi bài test";
+                    if (subEl) {
+                        subEl.textContent = pool.length === 0
+                            ? "Hãy chọn ít nhất 1 nốt trên 2 khuôn nhạc để bắt đầu bài test."
+                            : "Cắm cáp MIDI vào Tab S7+ hoặc dùng bàn phím ảo ở màn hình tiếp theo.";
+                    }
                     btnStart.disabled = pool.length === 0;
                 }
             }
@@ -2403,12 +3005,11 @@
                 vkVisible: true,
                 vkOctave: 4,
 
-                // Trạng thái câu hiện tại
-                currentItems: [],   // Mảng các { staffKey, note, hit } (1 cho single, N cho sequence, 2 cho twohands)
+                currentItems: [],
                 seqCursor: 0,
-                errorOverlay: null, // { staffKey, note, msg }
-                recentTwoHandHit: null, // { staffKey, midi, at }
-                sessionMissed: new Map(), // key -> { staffKey, note, misses }
+                errorOverlay: null,
+                recentTwoHandHit: null,
+                sessionMissed: new Map(),
                 totalReactionMs: 0,
                 answeredTotal: 0,
 
@@ -2423,6 +3024,7 @@
                     this.clearTimers();
                     syncTestSetupUI();
                     if (testPrefs.scopeTab === "random" && !randomScopeNotes.length) rollRandomScope();
+                    if (testPrefs.scopeTab === "manual" && testPrefs.manualSubMode === "picker") renderCustomNotePicker();
                     updateSetupPoolSummary();
                 },
 
@@ -2444,12 +3046,16 @@
                 syncActiveHudButtons() {
                     const bA = document.getElementById("btnToggleAudio");
                     const bV = document.getElementById("btnToggleVK");
+                    const bH = document.getElementById("btnTriggerHint");
                     if (bA) {
                         bA.classList.toggle("is-active", this.audioEnabled);
                         bA.textContent = this.audioEnabled ? "🔊 Loa máy" : "🔇 Tắt loa";
                     }
                     if (bV) {
                         bV.classList.toggle("is-active", this.vkVisible);
+                    }
+                    if (bH) {
+                        bH.classList.toggle("hidden", testPrefs.hintMode === "off");
                     }
                     document.getElementById("vkDock").classList.toggle("hidden", !this.vkVisible);
                 },
@@ -2565,14 +3171,19 @@
                     }
 
                     this.updateHud();
-                    this.setFeedback("Nhấn đúng phím đàn cho nốt đang hiển thị", "");
+                    this.setFeedback(
+                        testPrefs.hintMode === "off"
+                            ? "🔒 Chế độ kiểm tra nghiêm ngặt (đã tắt gợi ý) — Nhấn phím đàn để trả lời"
+                            : "Nhấn đúng phím đàn cho nốt đang hiển thị",
+                        ""
+                    );
                     this.renderTestStaff();
                     this.scheduleAutoHints();
                 },
 
                 scheduleAutoHints() {
                     this.clearTimers();
-                    if (!testPrefs.autoHint || !this.active) return;
+                    if (testPrefs.hintMode === "off" || !this.active) return;
                     this.hintTimer1 = setTimeout(() => {
                         if (this.active && this.hintLevel < 1) this.showHint(1);
                     }, 4000);
@@ -2589,6 +3200,7 @@
                 },
 
                 showHint(level) {
+                    if (testPrefs.hintMode === "off") return;
                     const target = this.getCurrentTarget();
                     if (!target) return;
                     this.hintLevel = Math.max(this.hintLevel, level);
@@ -2639,11 +3251,14 @@
                     }
                     if (!this.active) return;
 
-                    // Rảnh tay trên đàn MIDI: A0 (21) = Gợi ý, C8 (108) = Bắt đầu lại (nếu không nằm trong pool)
+                    // Rảnh tay trên đàn MIDI: A0 (21) = Gợi ý (khóa nếu tắt gợi ý), C8 (108) = Bắt đầu lại
                     if (fromMidiDevice && testPrefs.handsFree) {
                         const hasA0 = this.pool.some(x => x.note.midi === 21);
                         const hasC8 = this.pool.some(x => x.note.midi === 108);
-                        if (midi === 21 && !hasA0) { this.showHint(2); return; }
+                        if (midi === 21 && !hasA0) {
+                            if (testPrefs.hintMode !== "off") this.showHint(2);
+                            return;
+                        }
                         if (midi === 108 && !hasC8) { this.start(this.pool); return; }
                     }
 
@@ -2682,7 +3297,6 @@
                             }
                             return;
                         }
-                        // Bấm sai trong chế độ 2 tay
                         const rem = !bassItem.hit && midi < 60 ? bassItem : (!trebItem.hit ? trebItem : bassItem);
                         this.handleWrongPress(midi, rem, reactionMs);
                         return;
@@ -2734,23 +3348,30 @@
                     this.sessionMissed.set(mKey, { staffKey: target.staffKey, note: target.note, misses: (prevM ? prevM.misses : 0) + 1 });
 
                     const pressedNote = getNoteByMidi(pressedMidi, target.note.acc === "♭" ? "flat" : "sharp");
-                    const dir = pressedMidi < target.note.midi ? "↑ Cao hơn" : "↓ Thấp hơn";
 
+                    if (testPrefs.hintMode === "off") {
+                        // Chế độ kiểm tra nghiêm ngặt: không tiết lộ tên nốt đáp án hay hướng cao/thấp
+                        this.errorOverlay = { staffKey: target.staffKey, note: pressedNote, label: "" };
+                        this.setFeedback("❌ Chưa đúng! Hãy đọc lại nốt và bấm lại.", "err");
+                        this.renderTestStaff();
+                        this.updateHud();
+                        return;
+                    }
+
+                    const dir = pressedMidi < target.note.midi ? "↑ Cao hơn" : "↓ Thấp hơn";
                     let msg = "❌ Bạn bấm " + pressedNote.label + " — " + dir;
                     if (testPrefs.octaveMode === "strict" && (pressedMidi % 12) === (target.note.midi % 12)) {
                         const octDiff = Math.abs(target.note.octave - pressedNote.octave);
                         msg = "⚠ Đúng tên nốt " + target.note.letter + target.note.acc + " nhưng sai quãng 8! Bạn bấm " + pressedNote.label + " → cần " + target.note.label + " (" + dir + " " + octDiff + " quãng 8)";
                     }
 
-                    this.errorOverlay = { staffKey: target.staffKey, note: pressedNote, dir };
+                    this.errorOverlay = { staffKey: target.staffKey, note: pressedNote, label: pressedNote.label + " " + dir };
                     this.setFeedback(msg, "err");
                     this.renderTestStaff();
                     this.updateHud();
 
-                    if (testPrefs.autoHint) {
-                        if (this.wrongAttemptsOnCurrent === 2) this.showHint(1);
-                        else if (this.wrongAttemptsOnCurrent >= 3) this.showHint(2);
-                    }
+                    if (this.wrongAttemptsOnCurrent === 2) this.showHint(1);
+                    else if (this.wrongAttemptsOnCurrent >= 3) this.showHint(2);
                 },
 
                 setFeedback(text, type) {
@@ -2794,11 +3415,10 @@
                     const yBaseMap = {};
                     activeStaves.forEach((sk, idx) => {
                         const centerY = idx === 0 ? (staffH / 2 + 10) : (staffH + gap + staffH / 2);
-                        const yLine3 = centerY; // rel = 4
+                        const yLine3 = centerY;
                         const yForRel = rel => yLine3 - (rel - 4) * hs;
                         yBaseMap[sk] = yForRel;
 
-                        // 5 dòng chính
                         for (let i = 0; i < 5; i++) {
                             svg.appendChild(createSvgEl("line", { x1: 28, y1: yForRel(i * 2), x2: svgW - 28, y2: yForRel(i * 2), stroke: "#1e293b", "stroke-width": 1.5 }));
                         }
@@ -2819,7 +3439,6 @@
                         const rel = note.diatonicIndex - staff.baseLine1;
                         const cy = yForRel(rel);
 
-                        // Dòng kẻ phụ
                         if (rel > CORE_SPAN) {
                             for (let r = CORE_SPAN + 2; r <= rel; r += 2) {
                                 parent.appendChild(createSvgEl("line", { x1: cx - 19, y1: yForRel(r), x2: cx + 19, y2: yForRel(r), stroke: fillCol === "#dc2626" ? "#dc2626" : "#1e293b", "stroke-width": 1.6 }));
@@ -2830,7 +3449,6 @@
                             }
                         }
 
-                        // Con trỏ sáng cho chế độ chuỗi
                         if (isActiveCursor) {
                             parent.appendChild(createSvgEl("rect", {
                                 x: cx - 26, y: cy - 22, width: 52, height: 44, rx: 10,
@@ -2838,7 +3456,6 @@
                             }));
                         }
 
-                        // Dấu hóa ♯ / ♭ bên trái nốt
                         if (note.acc) {
                             const accTxt = createSvgEl("text", {
                                 x: cx - 22, y: cy + 7, fill: fillCol,
@@ -2848,7 +3465,6 @@
                             parent.appendChild(accTxt);
                         }
 
-                        // Đầu nốt hình bầu dục nghiêng chuẩn nhạc lý
                         const ell = createSvgEl("ellipse", {
                             cx, cy, rx: 12.5, ry: 9.2,
                             transform: "rotate(-18 " + cx + " " + cy + ")",
@@ -2864,7 +3480,6 @@
                         }
                     };
 
-                    // Vẽ các nốt đề bài
                     if (testPrefs.mode === "sequence") {
                         const startX = 148;
                         const stepX = 82;
@@ -2881,10 +3496,9 @@
                         });
                     }
 
-                    // Vẽ nốt bấm sai màu đỏ ngay cạnh nốt đề bài
                     if (this.errorOverlay && yBaseMap[this.errorOverlay.staffKey]) {
                         const errX = testPrefs.mode === "sequence" ? (148 + this.seqCursor * 82 + 44) : (svgW / 2 + 64);
-                        drawMusicalNote(svg, this.errorOverlay.staffKey, this.errorOverlay.note, errX, "#dc2626", false, this.errorOverlay.note.label + " " + this.errorOverlay.dir);
+                        drawMusicalNote(svg, this.errorOverlay.staffKey, this.errorOverlay.note, errX, "#dc2626", false, this.errorOverlay.label || "");
                     }
 
                     card.appendChild(svg);
@@ -2948,7 +3562,6 @@
                     piano.style.width = (whiteIdx * whiteWidth) + "px";
                     container.appendChild(piano);
 
-                    // Tự động cuộn giữa vào vùng nốt đang luyện
                     requestAnimationFrame(() => {
                         const midMidi = this.pool.length ? this.pool[Math.floor(this.pool.length / 2)].note.midi : 60;
                         const targetEl = piano.querySelector('[data-midi="' + midMidi + '"]') || piano.querySelector('[data-midi="60"]');
@@ -3048,10 +3661,16 @@
 
             function syncTestSetupUI() {
                 const isRand = testPrefs.scopeTab === "random";
+                const isPicker = !isRand && testPrefs.manualSubMode === "picker";
+
                 document.getElementById("tabScopeManual").classList.toggle("active", !isRand);
                 document.getElementById("tabScopeRandom").classList.toggle("active", isRand);
+                document.getElementById("manualSubModeRow").classList.toggle("hidden", isRand);
+                document.getElementById("setupClefRow").classList.toggle("hidden", isPicker);
+                document.getElementById("customPickerControls").classList.toggle("hidden", !isPicker);
                 document.getElementById("randomScopeControls").classList.toggle("hidden", !isRand);
 
+                document.querySelectorAll("button[data-msub]").forEach(b => b.classList.toggle("selected-dark", b.getAttribute("data-msub") === testPrefs.manualSubMode));
                 document.querySelectorAll("button[data-tclef]").forEach(b => b.classList.toggle("selected", b.getAttribute("data-tclef") === testPrefs.clef));
                 document.querySelectorAll("button[data-tkeys]").forEach(b => b.classList.toggle("selected", b.getAttribute("data-tkeys") === testPrefs.keys));
                 document.getElementById("setupAccRow").classList.toggle("hidden", testPrefs.keys !== "all");
@@ -3067,9 +3686,16 @@
                 document.querySelectorAll("button[data-seqlen]").forEach(b => b.classList.toggle("selected-dark", Number(b.getAttribute("data-seqlen")) === Number(testPrefs.seqLen)));
                 document.querySelectorAll("button[data-toct]").forEach(b => b.classList.toggle("selected", b.getAttribute("data-toct") === testPrefs.octaveMode));
                 document.querySelectorAll("button[data-tlen]").forEach(b => b.classList.toggle("selected", b.getAttribute("data-tlen") === testPrefs.sessionLen));
+                document.querySelectorAll("button[data-thint]").forEach(b => b.classList.toggle("selected", b.getAttribute("data-thint") === testPrefs.hintMode));
+
+                const hfLabel = document.getElementById("handsFreeLabel");
+                if (hfLabel) {
+                    hfLabel.innerHTML = testPrefs.hintMode === "off"
+                        ? 'Rảnh tay trên đàn MIDI (<strong>C8</strong>: Bắt đầu lại — <em>A0 đã khóa vì tắt gợi ý</em>)'
+                        : 'Rảnh tay trên đàn MIDI (<strong>A0</strong>: Gợi ý • <strong>C8</strong>: Bắt đầu lại)';
+                }
 
                 document.getElementById("chkWeighted").checked = testPrefs.weighted;
-                document.getElementById("chkAutoHint").checked = testPrefs.autoHint;
                 document.getElementById("chkHandsFree").checked = testPrefs.handsFree;
             }
 
@@ -3122,19 +3748,71 @@
                 }, { passive: false });
                 area.addEventListener("touchend", () => { startDist = null; });
 
-                // Test Mode Setup events
+                // Test Mode Setup & MIDI Modal events
+                const openAndConnectMidi = () => {
+                    MidiEngine.openModal();
+                    MidiEngine.connect(false, false);
+                };
+                document.getElementById("btnMidiMain").addEventListener("click", openAndConnectMidi);
+                document.getElementById("btnMidiConnectSetup").addEventListener("click", openAndConnectMidi);
+                document.getElementById("btnMidiConnectActive").addEventListener("click", openAndConnectMidi);
+                document.getElementById("btnCloseMidiModal").addEventListener("click", () => document.getElementById("midiModal").classList.add("hidden"));
+                document.getElementById("midiModal").addEventListener("click", e => {
+                    if (e.target.id === "midiModal") document.getElementById("midiModal").classList.add("hidden");
+                });
+                document.getElementById("btnMidiRescan").addEventListener("click", () => MidiEngine.connect(false, false));
+                document.getElementById("midiPortSelect").addEventListener("change", e => {
+                    MidiEngine.selectedPortId = e.target.value;
+                    MidiEngine.bindInputs();
+                });
+
                 document.getElementById("btnExitTest").addEventListener("click", () => TestEngine.exitToMain());
-                document.getElementById("btnMidiConnectSetup").addEventListener("click", () => MidiEngine.connect());
-                document.getElementById("btnMidiConnectActive").addEventListener("click", () => MidiEngine.connect());
 
                 const refreshScope = () => {
                     syncTestSetupUI();
                     if (testPrefs.scopeTab === "random") rollRandomScope();
+                    else if (testPrefs.manualSubMode === "picker") { renderCustomNotePicker(); updateSetupPoolSummary(); }
                     else updateSetupPoolSummary();
                 };
 
                 document.getElementById("tabScopeManual").addEventListener("click", () => { testPrefs.scopeTab = "manual"; refreshScope(); });
                 document.getElementById("tabScopeRandom").addEventListener("click", () => { testPrefs.scopeTab = "random"; refreshScope(); });
+                document.querySelectorAll("button[data-msub]").forEach(b => b.addEventListener("click", () => {
+                    testPrefs.manualSubMode = b.getAttribute("data-msub");
+                    saveLocalData(true);
+                    refreshScope();
+                }));
+
+                // Nút thao tác nhanh của Custom Note Picker
+                document.getElementById("btnPickLedgersOnly").addEventListener("click", () => {
+                    const cands = getPickerCandidates();
+                    const picked = [];
+                    ["treble", "bass"].forEach(sk => {
+                        cands[sk].forEach(it => {
+                            if (it.rel < 0 || it.rel > CORE_SPAN) picked.push(sk + "_" + it.note.midi);
+                        });
+                    });
+                    testPrefs.customNotes = picked;
+                    saveLocalData(true);
+                    renderCustomNotePicker();
+                    updateSetupPoolSummary();
+                });
+                document.getElementById("btnPickAllVisible").addEventListener("click", () => {
+                    const cands = getPickerCandidates();
+                    const picked = [];
+                    ["treble", "bass"].forEach(sk => cands[sk].forEach(it => picked.push(sk + "_" + it.note.midi)));
+                    testPrefs.customNotes = picked;
+                    saveLocalData(true);
+                    renderCustomNotePicker();
+                    updateSetupPoolSummary();
+                });
+                document.getElementById("btnPickClearAll").addEventListener("click", () => {
+                    testPrefs.customNotes = [];
+                    saveLocalData(true);
+                    renderCustomNotePicker();
+                    updateSetupPoolSummary();
+                });
+
                 document.querySelectorAll("button[data-tclef]").forEach(b => b.addEventListener("click", () => { testPrefs.clef = b.getAttribute("data-tclef"); refreshScope(); }));
                 document.querySelectorAll("button[data-tkeys]").forEach(b => b.addEventListener("click", () => { testPrefs.keys = b.getAttribute("data-tkeys"); refreshScope(); }));
                 document.querySelectorAll("button[data-tacc]").forEach(b => b.addEventListener("click", () => { testPrefs.accidental = b.getAttribute("data-tacc"); refreshScope(); }));
@@ -3152,8 +3830,12 @@
                 document.querySelectorAll("button[data-seqlen]").forEach(b => b.addEventListener("click", () => { testPrefs.seqLen = Number(b.getAttribute("data-seqlen")); syncTestSetupUI(); }));
                 document.querySelectorAll("button[data-toct]").forEach(b => b.addEventListener("click", () => { testPrefs.octaveMode = b.getAttribute("data-toct"); syncTestSetupUI(); }));
                 document.querySelectorAll("button[data-tlen]").forEach(b => b.addEventListener("click", () => { testPrefs.sessionLen = b.getAttribute("data-tlen"); syncTestSetupUI(); }));
+                document.querySelectorAll("button[data-thint]").forEach(b => b.addEventListener("click", () => {
+                    testPrefs.hintMode = b.getAttribute("data-thint");
+                    saveLocalData(true);
+                    syncTestSetupUI();
+                }));
                 document.getElementById("chkWeighted").addEventListener("change", e => { testPrefs.weighted = e.target.checked; });
-                document.getElementById("chkAutoHint").addEventListener("change", e => { testPrefs.autoHint = e.target.checked; });
                 document.getElementById("chkHandsFree").addEventListener("change", e => { testPrefs.handsFree = e.target.checked; });
                 document.getElementById("btnStartTest").addEventListener("click", () => TestEngine.start());
 
@@ -3256,6 +3938,7 @@
                 syncTestSetupUI();
                 renderStaves();
                 requestAnimationFrame(fitPage);
+                MidiEngine.autoConnectIfGranted();
             }
 
             if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
@@ -3286,12 +3969,12 @@
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const firebaseConfig = {
-          apiKey: "AIzaSyDTNJk0NmdERIoay110gvXjvrJEHjh9bCQ",
-          authDomain: "miravu-piano.firebaseapp.com",
-          projectId: "miravu-piano",
-          storageBucket: "miravu-piano.firebasestorage.app",
-          messagingSenderId: "441581910472",
-          appId: "1:441581910472:web:83c984606b32db6b31e8fd"
+            apiKey: "AIzaSyDTNJk0NmdERIoay110gvXjvrJEHjh9bCQ",
+            authDomain: "miravu-piano.firebaseapp.com",
+            projectId: "miravu-piano",
+            storageBucket: "miravu-piano.firebasestorage.app",
+            messagingSenderId: "441581910472",
+            appId: "1:441581910472:web:83c984606b32db6b31e8fd"
         };
 
         const app = initializeApp(firebaseConfig);
