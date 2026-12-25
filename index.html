@@ -10026,46 +10026,433 @@
                 }
             }
 
-            async function callGeminiSingleModel(pages, apiKey, modelName, signal) {
+            // =================================================================
+            // 3A. CẮT ẢNH SHEET THÀNH TỪNG HỆ KHUÔN SẮC NÉT (SYSTEM SLICER)
+            // =================================================================
+            function sliceSheetImageIntoSystems(pageObj) {
+                return new Promise((resolve) => {
+                    if (!pageObj || pageObj.mimeType === "application/pdf") {
+                        resolve([{
+                            mimeType: pageObj.mimeType || "application/pdf",
+                            base64: pageObj.base64,
+                            isFullPage: true,
+                            isFirstSystem: true
+                        }]);
+                        return;
+                    }
+                    const img = new Image();
+                    img.onerror = () => resolve([{
+                        mimeType: pageObj.mimeType,
+                        base64: pageObj.base64,
+                        isFullPage: true,
+                        isFirstSystem: true
+                    }]);
+                    img.onload = () => {
+                        try {
+                            const w = img.naturalWidth || img.width;
+                            const h = img.naturalHeight || img.height;
+                            if (w < 80 || h < 80) {
+                                resolve([{ mimeType: pageObj.mimeType, base64: pageObj.base64, isFullPage: true, isFirstSystem: true }]);
+                                return;
+                            }
+                            const srcCanvas = document.createElement("canvas");
+                            srcCanvas.width = w;
+                            srcCanvas.height = h;
+                            const sctx = srcCanvas.getContext("2d");
+                            sctx.fillStyle = "#ffffff";
+                            sctx.fillRect(0, 0, w, h);
+                            sctx.drawImage(img, 0, 0, w, h);
+
+                            const imgData = sctx.getImageData(0, 0, w, h).data;
+                            const xStart = Math.floor(w * 0.03);
+                            const xEnd = Math.ceil(w * 0.97);
+                            const spanW = Math.max(1, xEnd - xStart);
+
+                            // Chiếu mật độ mực theo từng dòng ngang y để tìm đúng 5 dòng kẻ khuôn nhạc
+                            const staffRows = [];
+                            for (let y = 0; y < h; y++) {
+                                let dark = 0;
+                                const rowOff = y * w * 4;
+                                for (let x = xStart; x < xEnd; x++) {
+                                    const p = rowOff + x * 4;
+                                    const lum = (imgData[p] * 77 + imgData[p + 1] * 150 + imgData[p + 2] * 29) >> 8;
+                                    if (lum < 215) dark++;
+                                }
+                                if (dark / spanW > 0.42) staffRows.push(y);
+                            }
+
+                            // Gom dòng kẻ thành từng cụm khuôn nhạc 5 dòng
+                            const mergeGap = Math.max(10, Math.round(h * 0.025));
+                            const clusters = [];
+                            for (let i = 0; i < staffRows.length; i++) {
+                                const y = staffRows[i];
+                                if (!clusters.length || y - clusters[clusters.length - 1][1] > mergeGap) {
+                                    clusters.push([y, y]);
+                                } else {
+                                    clusters[clusters.length - 1][1] = y;
+                                }
+                            }
+
+                            // Gom từng cặp khuôn Sol + Fa thành Hệ khuôn Piano (Grand Staff Systems)
+                            const systems = [];
+                            let ci = 0;
+                            while (ci < clusters.length) {
+                                const s1 = clusters[ci];
+                                const h1 = Math.max(10, s1[1] - s1[0]);
+                                if (ci + 1 < clusters.length) {
+                                    const s2 = clusters[ci + 1];
+                                    const gap = s2[0] - s1[1];
+                                    const nextGap = (ci + 2 < clusters.length) ? (clusters[ci + 2][0] - s2[1]) : 99999;
+                                    if (gap < h1 * 3.4 && gap < nextGap * 0.92) {
+                                        systems.push([s1[0], s2[1]]);
+                                        ci += 2;
+                                        continue;
+                                    }
+                                }
+                                systems.push([s1[0], s1[1]]);
+                                ci++;
+                            }
+
+                            // Hàm xuất vùng cắt phóng to sắc nét + tăng nhẹ độ tương phản cho Vision AI
+                            const exportSlice = (y0, y1, isFirst, isFull) => {
+                                const cy0 = Math.max(0, Math.floor(y0));
+                                const cy1 = Math.min(h, Math.ceil(y1));
+                                const sh = Math.max(24, cy1 - cy0);
+                                const targetW = Math.max(1450, Math.min(2000, w * 2));
+                                const scale = targetW / w;
+                                const outW = Math.round(w * scale);
+                                const outH = Math.round(sh * scale);
+                                const c = document.createElement("canvas");
+                                c.width = outW;
+                                c.height = outH;
+                                const ctx = c.getContext("2d");
+                                ctx.fillStyle = "#ffffff";
+                                ctx.fillRect(0, 0, outW, outH);
+                                ctx.imageSmoothingEnabled = true;
+                                ctx.imageSmoothingQuality = "high";
+                                ctx.drawImage(srcCanvas, 0, cy0, w, sh, 0, 0, outW, outH);
+
+                                // Tăng tương phản nhẹ để dòng kẻ & đầu nốt móc kép thật sắc nét
+                                try {
+                                    const id = ctx.getImageData(0, 0, outW, outH);
+                                    const d = id.data;
+                                    for (let p = 0; p < d.length; p += 4) {
+                                        const g = (d[p] * 77 + d[p + 1] * 150 + d[p + 2] * 29) >> 8;
+                                        // Nền sáng (>235) kéo trắng tinh, nét mực tối (<185) làm đậm nét
+                                        const v = g > 235 ? 255 : (g < 85 ? 0 : Math.max(0, Math.min(255, Math.round((g - 128) * 1.32 + 128))));
+                                        d[p] = v; d[p + 1] = v; d[p + 2] = v;
+                                    }
+                                    ctx.putImageData(id, 0, 0);
+                                } catch (_) {}
+
+                                const url = c.toDataURL("image/jpeg", 0.94);
+                                return {
+                                    mimeType: "image/jpeg",
+                                    base64: url.split(",")[1],
+                                    previewUrl: url,
+                                    width: outW,
+                                    height: outH,
+                                    isFirstSystem: isFirst,
+                                    isFullPage: isFull
+                                };
+                            };
+
+                            if (systems.length < 2 || systems.length > 14) {
+                                resolve([exportSlice(0, h, true, true)]);
+                                return;
+                            }
+
+                            const avgSysH = systems.reduce((s, a) => s + (a[1] - a[0]), 0) / systems.length;
+                            const slices = systems.map((sys, idx) => {
+                                const y0 = idx === 0
+                                    ? 0
+                                    : Math.floor((systems[idx - 1][1] + sys[0]) * 0.5) - 4;
+                                const y1 = idx === systems.length - 1
+                                    ? Math.min(h, Math.ceil(sys[1] + avgSysH * 0.65))
+                                    : Math.ceil((sys[1] + systems[idx + 1][0]) * 0.5) + 4;
+                                return exportSlice(y0, y1, idx === 0, false);
+                            });
+                            resolve(slices);
+                        } catch (_) {
+                            resolve([{ mimeType: pageObj.mimeType, base64: pageObj.base64, isFullPage: true, isFirstSystem: true }]);
+                        }
+                    };
+                    img.src = pageObj.previewUrl || ("data:" + (pageObj.mimeType || "image/jpeg") + ";base64," + pageObj.base64);
+                });
+            }
+
+            // =================================================================
+            // 3B. GIẢI MÃ COMPACT MEASURE TOKEN OMR → SHEET ĐIỆN TỬ CHUẨN 100%
+            // =================================================================
+            function parseCompactDurTicks(durStr) {
+                const raw = String(durStr || "4").trim().toLowerCase();
+                const hasDot = raw.includes(".");
+                const clean = raw.replace(/[^0-9]/g, "");
+                let base = 12;
+                if (clean === "1") base = 48;
+                else if (clean === "2") base = 24;
+                else if (clean === "4") base = 12;
+                else if (clean === "8") base = 6;
+                else if (clean === "16") base = 3;
+                else if (clean === "32") base = 3;
+                else if (clean === "3") base = 16;
+                return hasDot ? Math.round(base * 1.5) : base;
+            }
+
+            function parseCompactPitchToMidi(pitchToken, keyFifths, measAccMap) {
+                const m = String(pitchToken || "").trim().match(/^([A-Ga-g])(##|bb|[#♯b♭n♮])?(\d)$/);
+                if (!m) return null;
+                const letter = m[1].toUpperCase();
+                const accSym = m[2] || "";
+                const oct = Number(m[3]);
+                const keyMap = getKeyAlterMap(keyFifths);
+                const pitchKey = letter + oct;
+
+                let alter;
+                let explicitAcc = undefined;
+                if (accSym === "#" || accSym === "♯") {
+                    alter = 1; explicitAcc = "sharp"; measAccMap.set(pitchKey, 1);
+                } else if (accSym === "b" || accSym === "♭") {
+                    alter = -1; explicitAcc = "flat"; measAccMap.set(pitchKey, -1);
+                } else if (accSym === "n" || accSym === "♮") {
+                    alter = 0; explicitAcc = "natural"; measAccMap.set(pitchKey, 0);
+                } else if (accSym === "##") {
+                    alter = 2; explicitAcc = "sharp"; measAccMap.set(pitchKey, 2);
+                } else if (accSym === "bb") {
+                    alter = -2; explicitAcc = "flat"; measAccMap.set(pitchKey, -2);
+                } else {
+                    // Không ghi dấu hóa -> dùng dấu hóa tạm trong ô nếu có, ngược lại TỰ ĐỘNG áp dụng hóa biểu!
+                    alter = measAccMap.has(pitchKey) ? measAccMap.get(pitchKey) : keyMap[letter];
+                }
+                const midi = (oct + 1) * 12 + LETTER_BASE_PC[letter] + alter;
+                if (midi < 21 || midi > 108) return null;
+                return { midi, explicitAcc };
+            }
+
+            function parseCompactStaffTokens(tokenStr, staffKey, barStartTick, barTicks, keyFifths, clefChangesOut, currentClefRef) {
+                const events = [];
+                const raw = String(tokenStr || "").trim();
+                if (!raw) {
+                    events.push({ startTick: barStartTick, durTicks: barTicks, midi: null, isRest: true });
+                    return events;
+                }
+                const tokens = raw.replace(/,/g, " ").split(/\s+/).filter(Boolean);
+                const measAccMap = new Map();
+                let localTick = 0;
+
+                for (let i = 0; i < tokens.length; i++) {
+                    let tok = tokens[i].trim();
+                    if (!tok || tok === "|") continue;
+
+                    // Chỉ thị đổi khóa giữa ô: @treble, @bass, @treble8va, @treble_8va, @treble8vb
+                    if (tok.startsWith("@")) {
+                        const clRaw = tok.slice(1).toLowerCase().replace(/[^a-z0-9_]/g, "");
+                        let newClef = "";
+                        if (clRaw === "treble8va" || clRaw === "treble_8va" || clRaw === "g8va") newClef = "treble_8va";
+                        else if (clRaw === "treble8vb" || clRaw === "treble_8vb" || clRaw === "g8vb") newClef = "treble_8vb";
+                        else if (clRaw === "treble" || clRaw === "g") newClef = "treble";
+                        else if (clRaw === "bass" || clRaw === "f") newClef = "bass";
+                        if (newClef && newClef !== currentClefRef[staffKey]) {
+                            currentClefRef[staffKey] = newClef;
+                            clefChangesOut.push({ staff: staffKey, tick: barStartTick + Math.min(barTicks - 3, localTick), clef: newClef });
+                        }
+                        continue;
+                    }
+
+                    if (localTick >= barTicks) break;
+
+                    // Tách cờ tie (~) và diễn tấu (.stac, .acc, .ten, .ferm, .marc, .tr)
+                    const tied = tok.includes("~");
+                    tok = tok.replace(/~/g, "");
+                    const arts = [];
+                    const artRules = [
+                        [/\.stac\b/gi, "staccato"], [/\.acc\b/gi, "accent"], [/\.ten\b/gi, "tenuto"],
+                        [/\.ferm\b/gi, "fermata"], [/\.marc\b/gi, "marcato"], [/\.tr\b/gi, "trill"]
+                    ];
+                    artRules.forEach(([re, name]) => {
+                        if (re.test(tok)) { arts.push(name); tok = tok.replace(re, ""); }
+                    });
+
+                    // Dấu lặng: r1, r2, r2., r4, r4., r8, r8., r16 hoặc r/4, rest/16
+                    const restM = tok.match(/^(?:r|rest)\/?(\d+\.?)$/i);
+                    if (restM) {
+                        let dur = parseCompactDurTicks(restM[1]);
+                        if (restM[1] === "1") dur = barTicks;
+                        dur = Math.min(dur, barTicks - localTick);
+                        if (dur >= 3) {
+                            events.push({ startTick: barStartTick + localTick, durTicks: dur, midi: null, isRest: true });
+                            localTick += dur;
+                        }
+                        continue;
+                    }
+
+                    // Nốt đơn hoặc Hợp âm: (G4+Bb4+D5)/2 hoặc Bb4/16 hoặc F#3/8.
+                    const slashIdx = tok.lastIndexOf("/");
+                    const pitchPart = slashIdx >= 0 ? tok.slice(0, slashIdx) : tok;
+                    const durPart = slashIdx >= 0 ? tok.slice(slashIdx + 1) : "4";
+                    let dur = parseCompactDurTicks(durPart);
+                    dur = Math.max(3, Math.min(dur, barTicks - localTick));
+
+                    const cleanPitchPart = pitchPart.replace(/[()\[\]]/g, "");
+                    const pitchItems = cleanPitchPart.split("+").filter(Boolean);
+                    let addedAny = false;
+                    pitchItems.forEach((pt, pIdx) => {
+                        const res = parseCompactPitchToMidi(pt, keyFifths, measAccMap);
+                        if (!res) return;
+                        const ev = {
+                            startTick: barStartTick + localTick,
+                            durTicks: dur,
+                            midi: res.midi,
+                            isRest: false
+                        };
+                        if (res.explicitAcc) ev.accidental = res.explicitAcc;
+                        if (tied) ev.tied = true;
+                        if (arts.length && pIdx === pitchItems.length - 1) ev.articulations = arts.slice();
+                        events.push(ev);
+                        addedAny = true;
+                    });
+                    if (addedAny) localTick += dur;
+                }
+
+                if (!events.length) {
+                    events.push({ startTick: barStartTick, durTicks: barTicks, midi: null, isRest: true });
+                }
+                return events;
+            }
+
+            function assembleCompactBarsToSheet(meta, allBars, modelName) {
+                const C = window.MiraCore;
+                const keyFifths = parseKeyFifths(meta.keySig, meta.keyFifths);
+                const defaultTs = (meta.timeSig && C && C.TIME_SIGS[meta.timeSig]) ? meta.timeSig : "4/4";
+                const treble = [];
+                const bass = [];
+                const measures = [];
+                const clefChanges = [];
+                const dynamics = [];
+                const pedals = [];
+                const currentClefRef = { treble: "treble", bass: "bass" };
+
+                let curTick = 0;
+                let curTs = defaultTs;
+
+                allBars.forEach((b, idx) => {
+                    const num = idx + 1;
+                    const tsCand = b && b.ts ? String(b.ts).trim() : "";
+                    if (tsCand && C && C.TIME_SIGS[tsCand]) curTs = tsCand;
+                    const tsSpec = (C && C.TIME_SIGS[curTs]) || { barTicks: 48 };
+                    const barTicks = tsSpec.barTicks;
+
+                    measures.push({
+                        number: num,
+                        timeSig: curTs,
+                        repeatStart: Boolean(b && b.repStart),
+                        repeatEnd: Boolean(b && b.repEnd),
+                        volta: b && b.volta ? String(b.volta) : ""
+                    });
+
+                    // Hỗ trợ đổi khóa khai báo đầu ô nhịp (rhClef / lhClef)
+                    if (b && b.rhClef && b.rhClef !== currentClefRef.treble) {
+                        const nc = String(b.rhClef).toLowerCase().replace("treble8va", "treble_8va").replace("treble8vb", "treble_8vb");
+                        if (nc === "treble" || nc === "bass" || nc === "treble_8va" || nc === "treble_8vb") {
+                            currentClefRef.treble = nc;
+                            clefChanges.push({ staff: "treble", tick: curTick, clef: nc });
+                        }
+                    }
+                    if (b && b.lhClef && b.lhClef !== currentClefRef.bass) {
+                        const nc = String(b.lhClef).toLowerCase().replace("treble8va", "treble_8va").replace("treble8vb", "treble_8vb");
+                        if (nc === "treble" || nc === "bass" || nc === "treble_8va" || nc === "treble_8vb") {
+                            currentClefRef.bass = nc;
+                            clefChanges.push({ staff: "bass", tick: curTick, clef: nc });
+                        }
+                    }
+
+                    if (b && b.dyn) dynamics.push({ tick: curTick, text: String(b.dyn).trim() });
+                    if (b && (b.hairpin === "cresc" || b.hairpin === "dim")) {
+                        dynamics.push({ tick: curTick, endTick: curTick + Math.max(12, barTicks - 6), hairpin: b.hairpin });
+                    }
+                    if (b && b.ped) pedals.push({ startTick: curTick, endTick: curTick + Math.max(12, barTicks - 4) });
+
+                    const rhEvs = parseCompactStaffTokens(b && b.rh, "treble", curTick, barTicks, keyFifths, clefChanges, currentClefRef);
+                    const lhEvs = parseCompactStaffTokens(b && b.lh, "bass", curTick, barTicks, keyFifths, clefChanges, currentClefRef);
+                    treble.push(...rhEvs);
+                    bass.push(...lhEvs);
+                    curTick += barTicks;
+                });
+
+                return normalizeSheet({
+                    title: meta.title || "Bản nhạc quét AI",
+                    composer: meta.composer || "",
+                    tempoText: meta.tempoText || "",
+                    timeSig: (measures[0] && measures[0].timeSig) || defaultTs,
+                    bpm: meta.bpm || 84,
+                    keyFifths,
+                    keySig: meta.keySig || KEY_FIFTHS_TO_NAME[String(keyFifths)] || "C",
+                    bars: Math.max(1, measures.length),
+                    measures,
+                    clefChanges,
+                    dynamics,
+                    pedals,
+                    symbols: meta.symbols || [],
+                    source: "Gemini AI (" + modelName + ")",
+                    tracks: { treble, bass }
+                });
+            }
+
+            async function callGeminiSystemSlice(slice, apiKey, modelName, signal, ctxMeta) {
                 const validSymIds = (window.MiraSymbolCatalog || []).map(s => s.id).join(", ");
+                const isSlice = !slice.isFullPage;
+                const ctxInfo = ctxMeta
+                    ? `Continuation context from previous system: keyFifths=${ctxMeta.keyFifths}, prevTimeSig="${ctxMeta.lastTimeSig}", prevRhClef="${ctxMeta.lastRhClef}", prevLhClef="${ctxMeta.lastLhClef}", startBarNumber=${ctxMeta.nextBarNum}.`
+                    : "This is the FIRST system (contains title/composer/initial key & time signature).";
+
                 const promptText = [
-                    "You are a master-grade piano sheet music OMR (Optical Music Recognition) engraving transcriber.",
-                    "Transcribe EVERY measure, note, rest, beam group, key signature, time signature change, clef change, dynamic, slur, tie, articulation, and pedal mark from the attached piano sheet page(s).",
-                    "Return STRICT JSON ONLY (no markdown fences, no commentary).",
-                    "Timing grid: 12 ticks = 1 quarter note (whole=48, dotted_half=36, half=24, dotted_quarter=18, quarter=12, dotted_eighth=9, eighth=6, sixteenth=3).",
-                    "CRITICAL ACCURACY RULES:",
-                    "1. Read the EXACT key signature (count every sharp/flat after the clef) as keyFifths (-7 to +7, e.g., 2 flats Bb+Eb = -2; 1 sharp F# = 1; none = 0) and apply those sharps/flats to every affected MIDI pitch!",
-                    "2. Read EVERY measure's exact time signature (support 'C', '4/4', '5/4', '3/4', '2/4', '2/2', '3/8', '6/8', '9/8', '12/8'). When time signature changes mid-piece (e.g. C -> 5/4 -> C -> 3/4 -> 4/4), list every changed bar in 'measures' AND accumulate startTick accurately using each bar's actual duration (4/4=48, 5/4=60, 3/4=36, 6/8=36)!",
-                    "3. Do NOT simplify arpeggios or fast runs! Transcribe EVERY SINGLE beamed 8th note (durTicks=6) and 16th note (durTicks=3) and exact rest (e.g., 16th rest = durTicks:3, quarter rest = 12, whole rest = barTicks).",
-                    "4. Detect mid-piece clef changes in 'clefChanges' (e.g., left hand switching to treble clef, or right hand switching to treble_8va when a tiny '8' appears above the treble clef). MIDI pitches must reflect the true sounding pitch.",
-                    "5. MIDI reference: C4 = 60, D4 = 62, E4 = 64, F4 = 65, G4 = 67, A4 = 69, Bb4 = 70, B4 = 71, C5 = 72; C3 = 48, G2 = 43, Bb3 = 58.",
+                    "You are an expert piano sheet music engraver and OMR (Optical Music Recognition) transcriber.",
+                    isSlice
+                        ? "The attached image is a HIGH-RES CROP of ONE SINGLE piano grand-staff system (usually 2 to 4 measures). Transcribe EVERY SINGLE measure and EVERY SINGLE note/rest in this system with 100% completeness — NEVER leave any measure empty or omit notes!"
+                        : "Transcribe EVERY SINGLE measure and EVERY SINGLE note/rest from the attached piano sheet page(s) in order — NEVER skip measures!",
+                    ctxInfo,
+                    "Return STRICT JSON ONLY (no markdown, no explanation).",
+                    "COMPACT MEASURE TOKEN FORMAT (space-separated tokens in strict chronological order per measure):",
+                    "- Notes: <Pitch><Octave>/<Dur>  e.g. G2/8  D3/8  Bb3/8  F#3/8  Bn4/4  C6/16",
+                    "- Chords (simultaneous notes): (G4+Bb4+D5)/2  or  (G2+D3+G3)/1",
+                    "- Rests: r1 (whole/full-bar rest), r2 (half), r4 (quarter), r8 (eighth), r16 (sixteenth), dotted: r4., r2.",
+                    "- Durations: 1=whole, 2=half, 2.=dotted half, 4=quarter, 4.=dotted quarter, 8=eighth, 8.=dotted eighth, 16=sixteenth",
+                    "- Ties: add ~ after duration (e.g. D5/4~). Articulations: .stac .acc .ten .ferm",
+                    "- Mid-measure clef switches: insert @treble, @bass, or @treble8va (when a tiny '8' sits above the G-clef!) right before the notes using that clef! If a clef changes at the start of a measure, set rhClef or lhClef to 'treble' | 'bass' | 'treble_8va'.",
+                    "- CRITICAL PITCH & KEY RULES:",
+                    "  1. Count exact sharps/flats in the key signature -> keyFifths (-7..+7, e.g. 2 flats Bb+Eb = -2; 1 sharp F# = 1; none = 0).",
+                    "  2. Read every notehead position carefully on the 5 staff lines: Treble lines bottom-to-top are E4-G4-B4-D5-F5 (spaces F4-A4-C5-E5); Bass lines bottom-to-top are G2-B2-D3-F3-A3 (spaces A2-C3-E3-G3).",
+                    "  3. Apply the key signature (e.g. in 2 flats write Bb4, Eb5; if a printed sharp/natural appears write F#3, Bn4). For treble_8va (tiny 8 above G-clef), write the TRUE sounding pitch (1 octave higher, e.g. G6 instead of G5).",
+                    "  4. Check beat math! Every measure's rh and lh token durations MUST add up cleanly to the measure's time signature (e.g., C or 4/4 = eight 8ths or sixteen 16ths; 5/4 = ten 8ths or twenty 16ths; 3/4 = six 8ths)!",
+                    "  5. Count beamed beams carefully: 1 beam = /8 (eighth notes), 2 beams = /16 (sixteenth notes)! Do NOT turn 16th runs into 8th notes or skip arpeggio notes!",
                     "JSON schema:",
                     "{",
-                    '  "title": "Exact printed title",',
-                    '  "composer": "Exact printed composer or empty string",',
-                    '  "tempoText": "Printed tempo/expression e.g. Andante or empty",',
-                    '  "timeSig": "C" | "4/4" | "3/4" | "5/4" | "2/4" | "6/8" | "12/8",',
-                    '  "bpm": 72,',
+                    '  "title": "Printed title if visible else empty string",',
+                    '  "composer": "Printed composer if visible else empty string",',
+                    '  "tempoText": "Andante / Allegro if visible else empty string",',
+                    '  "bpm": 76,',
                     '  "keyFifths": -2,',
-                    '  "keySig": "Bb",',
-                    '  "bars": 13,',
-                    '  "measures": [{"number": 1, "timeSig": "C"}, {"number": 3, "timeSig": "5/4"}, {"number": 4, "timeSig": "C"}],',
-                    '  "clefChanges": [{"staff": "treble", "tick": 468, "clef": "treble_8va"}, {"staff": "bass", "tick": 468, "clef": "treble"}],',
-                    '  "dynamics": [{"tick": 0, "text": "p"}, {"tick": 96, "hairpin": "cresc", "endTick": 144}],',
-                    '  "slurs": [{"staff": "treble", "startTick": 99, "endTick": 150}],',
-                    '  "pedals": [{"startTick": 0, "endTick": 48}],',
-                    '  "octaves": [{"staff": "treble", "startTick": 468, "endTick": 564, "type": "8va"}],',
-                    '  "treble": [{"startTick": 0, "durTicks": 48, "midi": null, "isRest": true}, {"startTick": 99, "durTicks": 3, "midi": 79, "isRest": false, "articulations": [], "tied": false}],',
-                    '  "bass": [{"startTick": 0, "durTicks": 6, "midi": 43, "isRest": false}],',
-                    '  "symbols": ["id1", "id2"]',
+                    '  "timeSig": "C",',
+                    '  "bars": [',
+                    '    {',
+                    '      "n": 1,',
+                    '      "ts": "C",',
+                    '      "rh": "r1",',
+                    '      "lh": "G2/8 D3/8 Bb3/8 D3/8 Bb3/8 D3/8 Bb3/8 D3/8",',
+                    '      "dyn": "p",',
+                    '      "hairpin": "",',
+                    '      "ped": false',
+                    '    }',
+                    '  ],',
+                    '  "symbols": ["grand_staff", "treble_clef", "bass_clef"]',
                     "}",
-                    "Only include printed 'finger' (1-5) if visible on the sheet. For 'symbols', ONLY use IDs from: " + validSymIds
+                    "For 'symbols', ONLY use IDs from: " + validSymIds
                 ].join("\n");
 
-                const parts = [{ text: promptText }];
-                pages.forEach(pg => {
-                    parts.push({ inline_data: { mime_type: pg.mimeType, data: pg.base64 } });
-                });
+                const parts = [
+                    { text: promptText },
+                    { inline_data: { mime_type: slice.mimeType, data: slice.base64 } }
+                ];
 
                 const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(modelName) + ":generateContent?key=" + encodeURIComponent(apiKey);
                 const resp = await fetch(url, {
@@ -10075,7 +10462,7 @@
                     body: JSON.stringify({
                         contents: [{ parts }],
                         generationConfig: {
-                            temperature: 0.15,
+                            temperature: 0.1,
                             responseMimeType: "application/json",
                             maxOutputTokens: 8192
                         }
@@ -10102,20 +10489,13 @@
                     if (!m) throw new Error("AI trả về dữ liệu không phải JSON hợp lệ.");
                     parsed = JSON.parse(m[0]);
                 }
-                parsed.source = "Gemini AI (" + modelName + ")";
-                const norm = normalizeSheet(parsed);
-                // Bảo đảm kết quả có tối thiểu 1 nốt hợp lệ
-                const totalNotes = (norm.tracks.treble.length + norm.tracks.bass.length);
-                if (totalNotes === 0) {
-                    throw new Error("Model " + modelName + " chưa đọc được nốt nào trên trang.");
-                }
-                return { sheet: norm, modelUsed: modelName };
+                return parsed;
             }
 
             async function scanPagesWithGeminiAuto(pages, apiKey, opts = {}) {
                 const discoverCtrl = new AbortController();
                 if (opts.onController) opts.onController(discoverCtrl, { id: "đang dò model...", speed: "fast" });
-                if (opts.onStatus) opts.onStatus("🔍 Đang tự kiểm tra các model Gemini có sẵn trong gói API Key của bạn...");
+                if (opts.onStatus) opts.onStatus("🔍 Đang kiểm tra model khả dụng trong gói API Key & tách từng hệ khuôn sắc nét...");
 
                 let tiers;
                 try {
@@ -10128,43 +10508,153 @@
                     tiers = GEMINI_FALLBACK_TIERS;
                 }
 
-                let lastErr = null;
+                // Tách toàn bộ ảnh trang nhạc thành từng hệ khuôn phóng to nét căng (giúp đọc chính xác cả 13+ ô nhịp & nốt móc kép!)
+                const allSlices = [];
+                for (let pIdx = 0; pIdx < pages.length; pIdx++) {
+                    const pgSlices = await sliceSheetImageIntoSystems(pages[pIdx]);
+                    pgSlices.forEach((sl, sIdx) => {
+                        allSlices.push({
+                            ...sl,
+                            pageNum: pIdx + 1,
+                            sysNumOnPage: sIdx + 1,
+                            totalSysOnPage: pgSlices.length
+                        });
+                    });
+                }
+
+                const totalSlices = allSlices.length;
+                let activeTierIdx = 0;
+                let lastWorkingModel = tiers[0].id;
                 let prevFallbackNote = "";
 
-                for (let i = 0; i < tiers.length; i++) {
-                    const tier = tiers[i];
-                    if (opts.onProgress) opts.onProgress(tier, i, tiers.length, prevFallbackNote);
-                    prevFallbackNote = "";
+                const mergedMeta = {
+                    title: "", composer: "", tempoText: "",
+                    bpm: 84, keyFifths: 0, keySig: "C", timeSig: "4/4",
+                    symbols: []
+                };
+                const mergedBars = [];
+                let legacySheet = null;
+                let ctxMeta = null;
 
-                    const ctrl = new AbortController();
-                    if (opts.onController) opts.onController(ctrl, tier);
+                for (let sIdx = 0; sIdx < totalSlices; sIdx++) {
+                    const slice = allSlices[sIdx];
+                    const sliceTag = totalSlices > 1 ? ("Hệ " + (sIdx + 1) + "/" + totalSlices) : "Trang 1/1";
+                    let sliceParsed = null;
+                    let sliceErr = null;
 
-                    try {
-                        // Không áp đặt timeout — để model mạnh nhất suy luận trọn vẹn chất lượng cao nhất;
-                        // chỉ chuyển model khi API trả lỗi hoặc người dùng bấm "Ép chạy nhanh hơn"
-                        return await callGeminiSingleModel(pages, apiKey, tier.id, ctrl.signal);
-                    } catch (err) {
-                        if (err && err.fatalAuth) throw err;
-                        if (ctrl.signal.aborted && ctrl.signal.reason === "user_cancel") {
-                            throw new Error("Đã hủy quét AI.");
+                    for (let ti = activeTierIdx; ti < tiers.length; ti++) {
+                        const tier = tiers[ti];
+                        if (opts.onProgress) {
+                            opts.onProgress(tier, ti, tiers.length, prevFallbackNote, sliceTag);
                         }
-                        if (ctrl.signal.aborted && ctrl.signal.reason === "force_fast") {
-                            prevFallbackNote = "⚡ Đã chuyển thủ công từ " + tier.id + " → ";
-                            if (tier.speed === "slow" || tier.speed === "moderate") {
-                                const firstFast = tiers.findIndex((t, idx) => idx > i && (t.speed === "fast" || t.speed === "fastest"));
-                                if (firstFast > i) i = firstFast - 1;
+                        prevFallbackNote = "";
+
+                        const ctrl = new AbortController();
+                        if (opts.onController) opts.onController(ctrl, tier);
+
+                        try {
+                            const parsed = await callGeminiSystemSlice(slice, apiKey, tier.id, ctrl.signal, ctxMeta);
+                            // Kiểm tra hệ này có đọc được dữ liệu thực sự không
+                            const hasBars = Array.isArray(parsed && parsed.bars) && parsed.bars.length > 0;
+                            const hasLegacy = parsed && ((Array.isArray(parsed.treble) && parsed.treble.length > 0) || (Array.isArray(parsed.bass) && parsed.bass.length > 0));
+                            if (!hasBars && !hasLegacy) {
+                                throw new Error("Model " + tier.id + " chưa đọc được ô nhịp nào ở " + sliceTag);
                             }
-                            if (i < tiers.length - 1) continue;
+                            sliceParsed = parsed;
+                            activeTierIdx = ti; // Ghi nhớ model chạy được để các hệ kế tiếp chạy thẳng, không tốn lượt gọi model hết quota!
+                            lastWorkingModel = tier.id;
+                            break;
+                        } catch (err) {
+                            if (err && err.fatalAuth) throw err;
+                            if (ctrl.signal.aborted && ctrl.signal.reason === "user_cancel") {
+                                throw new Error("Đã hủy quét AI.");
+                            }
+                            if (ctrl.signal.aborted && ctrl.signal.reason === "force_fast") {
+                                prevFallbackNote = "⚡ Đã chuyển thủ công từ " + tier.id + " → ";
+                                if (tier.speed === "slow" || tier.speed === "moderate") {
+                                    const firstFast = tiers.findIndex((t, idx) => idx > ti && (t.speed === "fast" || t.speed === "fastest"));
+                                    if (firstFast > ti) ti = firstFast - 1;
+                                }
+                                activeTierIdx = Math.min(tiers.length - 1, ti + 1);
+                                if (ti < tiers.length - 1) continue;
+                            }
+                            const st = err && err.httpStatus;
+                            if (st === 404 || st === 403) {
+                                prevFallbackNote = "⏭ " + tier.id + " không có trong gói, tự chuyển → ";
+                                activeTierIdx = Math.min(tiers.length - 1, ti + 1);
+                            } else if (st === 429) {
+                                prevFallbackNote = "⏭ " + tier.id + " hết hạn mức tạm thời, tự chuyển → ";
+                                activeTierIdx = Math.min(tiers.length - 1, ti + 1);
+                            } else if (st >= 500) {
+                                prevFallbackNote = "⏭ " + tier.id + " đang quá tải, tự chuyển → ";
+                            } else {
+                                prevFallbackNote = "⏭ Thử lại " + sliceTag + " với model kế → ";
+                            }
+                            sliceErr = err;
                         }
-                        const st = err && err.httpStatus;
-                        if (st === 404 || st === 403) prevFallbackNote = "⏭ " + tier.id + " không có trong gói, tự chuyển → ";
-                        else if (st === 429) prevFallbackNote = "⏭ " + tier.id + " hết hạn mức tạm thời, tự chuyển → ";
-                        else if (st >= 500) prevFallbackNote = "⏭ " + tier.id + " đang quá tải, tự chuyển → ";
-                        else prevFallbackNote = "⏭ Bỏ qua " + tier.id + ", tự thử → ";
-                        lastErr = err;
+                    }
+
+                    if (!sliceParsed) {
+                        if (mergedBars.length === 0 && !legacySheet) {
+                            throw sliceErr || new Error("Không thể đọc bản nhạc bằng các model Gemini khả dụng.");
+                        }
+                        continue;
+                    }
+
+                    // Gộp metadata từ hệ đầu tiên (hoặc khi còn thiếu)
+                    if (!mergedMeta.title && sliceParsed.title) mergedMeta.title = String(sliceParsed.title).trim();
+                    if (!mergedMeta.composer && sliceParsed.composer) mergedMeta.composer = String(sliceParsed.composer).trim();
+                    if (!mergedMeta.tempoText && sliceParsed.tempoText) mergedMeta.tempoText = String(sliceParsed.tempoText).trim();
+                    if (sIdx === 0) {
+                        if (typeof sliceParsed.bpm === "number" && sliceParsed.bpm >= 30 && sliceParsed.bpm <= 220) mergedMeta.bpm = sliceParsed.bpm;
+                        if (typeof sliceParsed.keyFifths === "number") mergedMeta.keyFifths = parseKeyFifths(sliceParsed.keySig, sliceParsed.keyFifths);
+                        else if (sliceParsed.keySig) mergedMeta.keyFifths = parseKeyFifths(sliceParsed.keySig);
+                        mergedMeta.keySig = KEY_FIFTHS_TO_NAME[String(mergedMeta.keyFifths)] || "C";
+                        if (sliceParsed.timeSig) mergedMeta.timeSig = String(sliceParsed.timeSig).trim();
+                    }
+                    if (Array.isArray(sliceParsed.symbols)) {
+                        mergedMeta.symbols.push(...sliceParsed.symbols);
+                    }
+
+                    if (Array.isArray(sliceParsed.bars) && sliceParsed.bars.length > 0) {
+                        sliceParsed.bars.forEach(b => mergedBars.push(b));
+                        const lastBar = sliceParsed.bars[sliceParsed.bars.length - 1] || {};
+                        const lastTs = (lastBar.ts && window.MiraCore && window.MiraCore.TIME_SIGS[lastBar.ts])
+                            ? lastBar.ts
+                            : (ctxMeta ? ctxMeta.lastTimeSig : mergedMeta.timeSig);
+                        let lastRhClef = ctxMeta ? ctxMeta.lastRhClef : "treble";
+                        let lastLhClef = ctxMeta ? ctxMeta.lastLhClef : "bass";
+                        sliceParsed.bars.forEach(b => {
+                            if (b && b.rhClef) lastRhClef = b.rhClef;
+                            if (b && b.lhClef) lastLhClef = b.lhClef;
+                            const rhStr = String((b && b.rh) || "");
+                            const lhStr = String((b && b.lh) || "");
+                            const rhC = rhStr.match(/@(treble8va|treble_8va|treble8vb|treble|bass)/gi);
+                            if (rhC) lastRhClef = rhC[rhC.length - 1].slice(1).toLowerCase().replace("treble8va", "treble_8va");
+                            const lhC = lhStr.match(/@(treble8va|treble_8va|treble8vb|treble|bass)/gi);
+                            if (lhC) lastLhClef = lhC[lhC.length - 1].slice(1).toLowerCase().replace("treble8va", "treble_8va");
+                        });
+                        ctxMeta = {
+                            keyFifths: mergedMeta.keyFifths,
+                            lastTimeSig: lastTs,
+                            lastRhClef,
+                            lastLhClef,
+                            nextBarNum: mergedBars.length + 1
+                        };
+                    } else if (sliceParsed.treble || sliceParsed.bass) {
+                        sliceParsed.source = "Gemini AI (" + lastWorkingModel + ")";
+                        legacySheet = normalizeSheet(sliceParsed);
                     }
                 }
-                throw lastErr || new Error("Không thể kết nối các model Gemini Vision khả dụng. Vui lòng kiểm tra lại API Key hoặc thử lại sau ít phút.");
+
+                if (mergedBars.length > 0) {
+                    const sheet = assembleCompactBarsToSheet(mergedMeta, mergedBars, lastWorkingModel);
+                    return { sheet, modelUsed: lastWorkingModel };
+                }
+                if (legacySheet) {
+                    return { sheet: legacySheet, modelUsed: lastWorkingModel };
+                }
+                throw new Error("AI chưa đọc được nốt nào từ ảnh bản nhạc.");
             }
 
             // =================================================================
@@ -13317,11 +13807,11 @@
                                     this.scanStatus = msg;
                                     this.renderScannerIfVisible();
                                 },
-                                onProgress: (tier, idx, total, fallbackNote) => {
-                                    this.scanActiveModel = tier.id;
+                                onProgress: (tier, idx, total, fallbackNote, sliceTag) => {
+                                    this.scanActiveModel = (sliceTag ? (sliceTag + " • ") : "") + tier.id;
                                     this.scanActiveFast = tier.speed === "fastest" || idx >= total - 1;
                                     const prefix = fallbackNote ? fallbackNote : "⏳ ";
-                                    this.scanStatus = prefix + "Đang phân tích " + pagesToScan.length + " trang bằng " + tier.label + " (bậc " + (idx + 1) + "/" + total + " • chạy nền không timeout)...";
+                                    this.scanStatus = prefix + "Đang cắt & đọc nét " + (sliceTag || (pagesToScan.length + " trang")) + " bằng " + tier.label + " (bậc " + (idx + 1) + "/" + total + " • chạy nền không timeout)...";
                                     this.renderScannerIfVisible();
                                 },
                                 onController: (ctrl) => { this.scanAbortCtrl = ctrl; }
@@ -13373,12 +13863,14 @@
                         if (bSaveOnly) bSaveOnly.addEventListener("click", () => {
                             const saved = this.saveCurrentSheetToLibrary(buildCleanedDraft(), "Đã lưu Bộ đề vào Thư viện & Cloud!");
                             this.draftSheet = saved;
+                            this.scanBgDismissed = true;
                             this.subView = "library";
                             this.render();
                         });
                         const bSaveSt = root.querySelector("#btnSaveDraftStudio");
                         if (bSaveSt) bSaveSt.addEventListener("click", () => {
                             const saved = this.saveCurrentSheetToLibrary(buildCleanedDraft());
+                            this.scanBgDismissed = true;
                             this.openSheetInStudio(saved, "edit");
                         });
                         const bDT1 = root.querySelector("#btnDraftTestSingle");
@@ -13620,7 +14112,13 @@
             });
 
             window.MiraSheetStudio = Studio;
-            window.MiraParsers = { parseMusicXmlText, parseMxlArrayBuffer, parseMidiFileBuffer };
+            window.MiraParsers = {
+                parseMusicXmlText,
+                parseMxlArrayBuffer,
+                parseMidiFileBuffer,
+                sliceSheetImageIntoSystems,
+                assembleCompactBarsToSheet
+            };
         })();
     </script>
 
