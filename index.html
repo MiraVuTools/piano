@@ -9280,11 +9280,15 @@
                 });
             }
 
-            // Thứ tự tự động chọn model AI từ chất lượng cao nhất → nhanh gọn nhưng vẫn đảm bảo chính xác OMR
+            // Thứ tự tự động chọn model Gemini 4 & Gemini 3 mới nhất (chính xác nhất → cân bằng nhanh → siêu tốc)
             const GEMINI_MODEL_TIERS = [
-                { id: "gemini-2.5-pro", label: "Gemini 2.5 Pro (Chính xác nhất)", fast: false },
-                { id: "gemini-2.5-flash", label: "Gemini 2.5 Flash (Cân bằng nhanh)", fast: true },
-                { id: "gemini-2.0-flash", label: "Gemini 2.0 Flash (Siêu tốc)", fast: true }
+                { id: "gemini-4-carbon", label: "Gemini 4 Carbon (Chính xác nhất)", speed: "slow" },
+                { id: "gemini-4-neon", label: "Gemini 4 Neon (Rất chính xác)", speed: "moderate" },
+                { id: "gemini-helium", label: "Gemini Helium (Mới nhất • Nhanh)", speed: "fast" },
+                { id: "gemini-4-hydrogen", label: "Gemini 4 Hydrogen (Nhanh • Free)", speed: "fast" },
+                { id: "gemini-3.8-flash", label: "Gemini 3.8 Flash (Ổn định • Free)", speed: "fast" },
+                { id: "gemini-3.6-flash", label: "Gemini 3.6 Flash (Gọn nhanh)", speed: "fast" },
+                { id: "gemini-3.5-flash-lite", label: "Gemini 3.5 Flash-Lite (Siêu tốc)", speed: "fastest" }
             ];
 
             async function callGeminiSingleModel(pages, apiKey, modelName, signal) {
@@ -9349,8 +9353,7 @@
             }
 
             async function scanPagesWithGeminiAuto(pages, apiKey, opts = {}) {
-                const startIdx = opts.forceFast ? 1 : 0;
-                const tiers = GEMINI_MODEL_TIERS.slice(startIdx);
+                const tiers = GEMINI_MODEL_TIERS;
                 let lastErr = null;
 
                 for (let i = 0; i < tiers.length; i++) {
@@ -9362,7 +9365,11 @@
                         return await callGeminiSingleModel(pages, apiKey, tier.id, ctrl.signal);
                     } catch (err) {
                         if (ctrl.signal.aborted && ctrl.signal.reason === "force_fast") {
-                            // Người dùng bấm nút Ép chạy nhanh hơn -> nhảy ngay sang model nhanh tiếp theo
+                            // Nếu đang ở dòng nặng (Carbon/Neon) -> nhảy thẳng tới dòng nhanh (Helium/Hydrogen/3.8 Flash); nếu đang ở dòng nhanh -> nhảy sang tier nhanh hơn kế tiếp
+                            if (tier.speed === "slow" || tier.speed === "moderate") {
+                                const firstFast = tiers.findIndex((t, idx) => idx > i && (t.speed === "fast" || t.speed === "fastest"));
+                                if (firstFast > i) i = firstFast - 1;
+                            }
                             if (i < tiers.length - 1) continue;
                         }
                         if (ctrl.signal.aborted && ctrl.signal.reason === "user_cancel") {
@@ -10794,7 +10801,7 @@
                                         ${hasSavedKey ? `<button type="button" id="btnClearGeminiKey" class="opt-btn" style="flex-shrink:0;color:#b91c1c;">Xóa</button>` : ""}
                                     </div>
                                     <div style="font-size:11px;color:#475569;background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:6px 9px;line-height:1.45;">
-                                        🤖 <strong>Tự chọn AI tối ưu:</strong> Tự động chạy từ model chính xác nhất (<strong>2.5 Pro</strong>) → cân bằng nhanh (<strong>2.5 Flash</strong> → <strong>2.0 Flash</strong>) nếu quá tải hoặc lỗi.
+                                        🤖 <strong>Tự chọn AI tối ưu (Gemini 4 &amp; 3):</strong> Tự chạy từ <strong>4 Carbon → 4 Neon → Helium → 4 Hydrogen → 3.8 Flash → 3.6 Flash → 3.5 Flash-Lite</strong> (tự hạ bậc nếu quá tải / hết hạn mức, vẫn đảm bảo chất lượng đọc sheet).
                                     </div>
                                     <div style="display:flex;gap:6px;flex-wrap:wrap;">
                                         <button type="button" id="btnRunGeminiScan" class="btn-start-big" style="flex:1;background:linear-gradient(135deg,#0284c7,#2563eb);" ${(!this.stagedFiles.length || this.scanBusy) ? "disabled" : ""}>
@@ -11166,7 +11173,7 @@
                     const bForceFast = root.querySelector("#btnForceFastScan");
                     if (bForceFast) bForceFast.addEventListener("click", () => {
                         if (this.scanAbortCtrl && !this.scanActiveFast) {
-                            this.scanStatus = "⚡ Đang chuyển ngay sang model nhanh hơn (Gemini Flash)...";
+                            this.scanStatus = "⚡ Đang nhảy ngay sang model nhanh hơn (Helium / 3.8 Flash / Flash-Lite)...";
                             const sb = document.getElementById("scanStatusBox");
                             if (sb) sb.textContent = this.scanStatus;
                             try { this.scanAbortCtrl.abort("force_fast"); } catch (_) {}
@@ -11202,7 +11209,7 @@
                             const { sheet: result, modelUsed } = await scanPagesWithGeminiAuto(this.stagedFiles, key, {
                                 onProgress: (tier) => {
                                     this.scanActiveModel = tier.id;
-                                    this.scanActiveFast = tier.fast;
+                                    this.scanActiveFast = tier.speed === "fastest";
                                     this.scanStatus = "⏳ Đang phân tích " + this.stagedFiles.length + " trang bằng " + tier.label + "...";
                                     this.render();
                                 },
