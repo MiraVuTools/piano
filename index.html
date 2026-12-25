@@ -551,18 +551,15 @@
             overflow: auto;
             -webkit-overflow-scrolling: touch;
             display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 8px;
-        }
-
-        .scroll-area.overflowing {
             align-items: flex-start;
             justify-content: flex-start;
+            padding: 8px;
         }
 
         .sheet-card {
             display: inline-block;
+            flex-shrink: 0;
+            margin: auto;
             background: var(--bg-surface);
             border: 1px solid var(--border);
             border-radius: 12px;
@@ -1728,8 +1725,8 @@
             -webkit-overflow-scrolling: touch;
             background: #ffffff;
             border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 12px;
+            border-radius: 12px;
+            padding: 8px 10px;
             box-shadow: var(--shadow-sheet);
         }
         .studio-note-hit { cursor: grab; }
@@ -1737,15 +1734,145 @@
         .studio-toolbar-card {
             background: #ffffff;
             border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 10px 12px;
+            border-radius: 10px;
+            padding: 6px 10px;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 8px 12px;
+            gap: 5px 8px;
             width: 100%;
-            max-width: 1240px;
+            max-width: 1280px;
         }
+        .studio-compact-bar {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 6px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            width: 100%;
+            max-width: 1280px;
+            flex-shrink: 0;
+        }
+        .studio-compact-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 5px 7px;
+        }
+        .studio-compact-sep {
+            width: 1px;
+            height: 18px;
+            background: var(--border);
+            flex-shrink: 0;
+        }
+
+        /* Thu gọn thanh công cụ chung để chừa tối đa chiều cao cho khu vực Sheet */
+        .toolbar { padding: 4px 10px; gap: 4px; }
+        .toolbar-row { gap: 4px 5px; }
+        .status-bar { padding: 2px 10px; min-height: 24px; font-size: 11px; }
+        .heatmap-bar { padding: 4px 10px; gap: 6px; }
+        .stage { padding: 6px 8px; }
+        .test-header { padding: 5px 12px; gap: 6px; }
+        .area-body { padding: 8px 12px; gap: 8px; }
+
+        /* Phím đàn ảo chạy theo nốt (2 màu Tay phải / Tay trái + Báo trước + Số ngón) */
+        .vk-white { position: relative; }
+        .vk-white.vk-lit-rh {
+            background: linear-gradient(180deg, #99f6e4 0%, #14b8a6 100%) !important;
+            border-color: #0f766e !important;
+            color: #ffffff !important;
+            box-shadow: inset 0 -3px 0 #0f766e;
+        }
+        .vk-black.vk-lit-rh {
+            background: linear-gradient(180deg, #0d9488 0%, #14b8a6 100%) !important;
+            border-color: #0f766e !important;
+            color: #ffffff !important;
+            box-shadow: 0 2px 8px rgba(13, 148, 136, 0.45);
+        }
+        .vk-white.vk-lit-lh {
+            background: linear-gradient(180deg, #ddd6fe 0%, #8b5cf6 100%) !important;
+            border-color: #6d28d9 !important;
+            color: #ffffff !important;
+            box-shadow: inset 0 -3px 0 #6d28d9;
+        }
+        .vk-black.vk-lit-lh {
+            background: linear-gradient(180deg, #7c3aed 0%, #a78bfa 100%) !important;
+            border-color: #5b21b6 !important;
+            color: #ffffff !important;
+            box-shadow: 0 2px 8px rgba(124, 58, 237, 0.45);
+        }
+        .vk-white.vk-lit-both {
+            background: linear-gradient(135deg, #14b8a6 48%, #8b5cf6 52%) !important;
+            border-color: #0f172a !important;
+            color: #ffffff !important;
+        }
+        .vk-black.vk-lit-both {
+            background: linear-gradient(135deg, #0d9488 48%, #7c3aed 52%) !important;
+            border-color: #ffffff !important;
+            color: #ffffff !important;
+        }
+        .vk-white.vk-upcoming-rh { box-shadow: inset 0 0 0 2.5px rgba(13, 148, 136, 0.55); background: #f0fdfa; }
+        .vk-white.vk-upcoming-lh { box-shadow: inset 0 0 0 2.5px rgba(124, 58, 237, 0.55); background: #f5f3ff; }
+        .vk-black.vk-upcoming-rh { box-shadow: inset 0 0 0 2px #5eead4; }
+        .vk-black.vk-upcoming-lh { box-shadow: inset 0 0 0 2px #c4b5fd; }
+
+        .vk-finger-badge {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 900;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            box-shadow: 0 2px 5px rgba(15, 23, 42, 0.32);
+            pointer-events: none;
+            z-index: 5;
+        }
+        .vk-white .vk-finger-badge { bottom: 24px; }
+        .vk-black .vk-finger-badge { bottom: 18px; width: 17px; height: 17px; font-size: 10px; }
+        .vk-finger-badge.rh { background: #0f766e; }
+        .vk-finger-badge.lh { background: #6d28d9; }
+
+        /* Phủ bàn tay SVG bán trong suốt trực tiếp trên phím ảo */
+        .vk-scroll.with-ghost-hands { padding-bottom: 52px; }
+        .vk-ghost-hands-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 158px;
+            pointer-events: none;
+            z-index: 7;
+            overflow: visible;
+        }
+
+        /* Bàn tay Mini 2 bên phía trên phím đàn */
+        .mini-hands-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 4px 10px 6px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+        }
+        .mini-hand-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
         .page-thumb-row {
             display: flex;
             flex-wrap: wrap;
@@ -1785,7 +1912,6 @@
                     <button type="button" id="btnOpenSymbols" class="btn symbols-cta" title="Kho 100+ ký hiệu nhạc piano: Học bài &amp; Test Flashcard / Ghép cặp / MIDI">🎼 Ký hiệu</button>
                     <button type="button" id="btnOpenSheets" class="btn sheets-cta" title="Quét ảnh/PDF/MusicXML/MIDI &amp; Thư viện tập đàn theo Sheet">📄 Sheet nhạc</button>
                     <button type="button" id="btnHeatmap" class="btn heatmap-btn" title="Xem &amp; đổi màu độ thành thạo trực tiếp trên 2 khuôn nhạc">🔥 Độ thành thạo</button>
-                    <button type="button" id="btnWeakQuick" class="btn weak-cta" title="Ôn tập các nốt chưa thuộc hoặc phản xạ chậm">🎯 Ôn nốt yếu <span id="weakBadgeCount"></span></button>
                     <button type="button" id="btnMidiMain" class="btn midi-main-btn" title="Kết nối &amp; kiểm tra tín hiệu đàn MIDI">
                         <span class="midi-dot"></span>
                         <span class="midi-label">🎹 MIDI</span>
@@ -1793,26 +1919,19 @@
                     <button type="button" id="btnCloudSync" class="btn cloud-btn" title="Đăng nhập &amp; đồng bộ tiến độ giữa Tab S7+, PC, điện thoại">☁ <span id="cloudSyncLabel">Đồng bộ</span></button>
 
                     <div class="btn-group" role="group" aria-label="Chế độ phân bố nốt">
-                        <button type="button" class="btn active-teal" data-dist="hide">Ẩn nốt &amp; thu gọn</button>
-                        <button type="button" class="btn" data-dist="splitC4">Chia C4 (88)</button>
+                        <button type="button" class="btn active-teal" data-dist="hide">Thu gọn</button>
+                        <button type="button" class="btn" data-dist="splitC4">Chia C4</button>
                         <button type="button" class="btn" data-dist="all">Đủ 88</button>
                     </div>
 
                     <div class="btn-group" role="group" aria-label="Số phím">
-                        <button type="button" id="btnAllKeys" class="btn active-teal">88 nốt</button>
-                        <button type="button" id="btnNatKeys" class="btn">52 tự nhiên</button>
+                        <button type="button" id="btnAllKeys" class="btn active-teal">88</button>
+                        <button type="button" id="btnNatKeys" class="btn">52 trắng</button>
                     </div>
 
                     <div class="btn-group" role="group" aria-label="Dấu hóa">
-                        <button type="button" id="btnSharp" class="btn active-dark">♯ Thăng</button>
-                        <button type="button" id="btnFlat" class="btn">♭ Giáng</button>
-                    </div>
-
-                    <div class="btn-group" role="group" aria-label="Cỡ nốt">
-                        <span class="group-label" style="padding:0 4px 0 6px;">Cỡ nốt</span>
-                        <button type="button" class="btn" data-size="small">Nhỏ</button>
-                        <button type="button" class="btn active-teal" data-size="fit">Vừa 1 khe</button>
-                        <button type="button" class="btn" data-size="large">Lớn</button>
+                        <button type="button" id="btnSharp" class="btn active-dark">♯</button>
+                        <button type="button" id="btnFlat" class="btn">♭</button>
                     </div>
 
                     <div class="slider-box" role="group" aria-label="Thu phóng">
@@ -1820,17 +1939,25 @@
                         <input type="range" id="zoomSlider" class="ctrl-slider" min="20" max="300" step="5" value="100">
                         <button type="button" id="btnZoomPct" class="btn pct-btn" title="Về 100% (Phím 0)">100%</button>
                         <button type="button" id="btnZoomIn" class="btn icon-btn" title="Phóng to (+)">+</button>
-                        <button type="button" id="btnFitWidth" class="btn">Vừa rộng</button>
-                        <button type="button" id="btnFitPage" class="btn">Vừa trang</button>
+                        <button type="button" id="btnFitWidth" class="btn" title="Vừa chiều rộng">Rộng</button>
+                        <button type="button" id="btnFitPage" class="btn" title="Vừa toàn trang">Trang</button>
                     </div>
 
-                    <button type="button" id="btnExportPng" class="btn export-btn">⬇ Tải PNG</button>
+                    <button type="button" id="btnToggleRow2" class="btn chip" title="Thu gọn / mở rộng thanh tùy chỉnh khuôn nhạc">▴ Tùy chỉnh</button>
+                    <button type="button" id="btnExportPng" class="btn export-btn">⬇ PNG</button>
                 </div>
 
-                <!-- HÀNG 2 -->
-                <div class="toolbar-row">
+                <!-- HÀNG 2 (TÙY CHỈNH KHUÔN NHẠC — CÓ THỂ THU GỌN) -->
+                <div id="mainToolbarRow2" class="toolbar-row">
+                    <div class="btn-group" role="group" aria-label="Cỡ nốt">
+                        <span class="group-label" style="padding:0 3px 0 5px;">Cỡ</span>
+                        <button type="button" class="btn" data-size="small">Nhỏ</button>
+                        <button type="button" class="btn active-teal" data-size="fit">1 khe</button>
+                        <button type="button" class="btn" data-size="large">Lớn</button>
+                    </div>
+
                     <div class="btn-group" role="group" aria-label="Giới hạn dòng kẻ phụ">
-                        <span class="group-label" style="padding:0 4px 0 6px;">Dòng phụ</span>
+                        <span class="group-label" style="padding:0 3px 0 5px;">Dòng phụ</span>
                         <button type="button" class="btn" data-limit="0">0</button>
                         <button type="button" class="btn" data-limit="1">±1</button>
                         <button type="button" class="btn" data-limit="2">±2</button>
@@ -1848,16 +1975,16 @@
                     </div>
 
                     <div class="slider-box">
-                        <span class="group-label">Khoảng cách 2 khuôn</span>
-                        <input type="range" id="gapSlider" class="ctrl-slider" min="8" max="120" step="2" value="28">
+                        <span class="group-label">KC 2 khuôn</span>
+                        <input type="range" id="gapSlider" class="ctrl-slider" min="-100" max="120" step="2" value="28">
                         <span id="gapVal" class="slider-val">28px</span>
                     </div>
 
-                    <button type="button" id="btnMainNums" class="btn chip on-main">Số dòng chính</button>
-                    <button type="button" id="btnLedgerNums" class="btn chip on-ledger">Số dòng phụ</button>
-                    <button type="button" id="btnInlineNums" class="btn chip on-inline">Số sát nốt</button>
-                    <button type="button" id="btnGuides" class="btn chip on-guide">Đường gióng</button>
-                    <button type="button" id="btnHoverReveal" class="btn chip on-hover">Rê chuột xem đủ</button>
+                    <button type="button" id="btnMainNums" class="btn chip on-main">Số chính</button>
+                    <button type="button" id="btnLedgerNums" class="btn chip on-ledger">Số phụ</button>
+                    <button type="button" id="btnInlineNums" class="btn chip on-inline">Sát nốt</button>
+                    <button type="button" id="btnGuides" class="btn chip on-guide">Gióng</button>
+                    <button type="button" id="btnHoverReveal" class="btn chip on-hover">Rê chuột</button>
                 </div>
             </div>
 
@@ -3610,7 +3737,11 @@
                 const endLineX = startNoteX + Math.max(0, maxNoteCount - 1) * dx + 48;
                 const rightNumX = endLineX + 22;
                 baseW = Math.ceil(rightNumX + padX + 12);
-                baseH = Math.ceil(padY * 2 + layouts[0].height + state.staffGap + layouts[1].height);
+                baseH = Math.max(
+                    Math.ceil(padY * 2 + layouts[0].height),
+                    Math.ceil(padY * 2 + layouts[1].height),
+                    Math.ceil(padY * 2 + layouts[0].height + state.staffGap + layouts[1].height)
+                );
 
                 const svg = createSvgEl("svg", {
                     id: "piano-staves-svg", xmlns: SVG_NS,
@@ -3821,8 +3952,11 @@
             function updateOverflowAlign() {
                 const area = document.getElementById("scrollArea");
                 if (!area) return;
-                const overflows = (baseW * state.zoom > area.clientWidth - 16) || (baseH * state.zoom > area.clientHeight - 16);
-                area.classList.toggle("overflowing", overflows);
+                // .sheet-card dùng margin: auto trong flex container nên tự căn giữa chuẩn theo từng trục X/Y độc lập,
+                // không bao giờ bị lệch sang trái khi thanh Độ thành thạo mở ra làm giảm chiều cao vùng cuộn.
+                if (baseW * state.zoom <= area.clientWidth - 16) {
+                    area.scrollLeft = 0;
+                }
             }
 
             function syncZoomUI() {
@@ -6569,7 +6703,17 @@
                 document.getElementById("btnOpenRhythm").addEventListener("click", () => TestEngine.openSetup("rhythm"));
                 document.getElementById("btnOpenSymbols").addEventListener("click", () => TestEngine.openSetup("symbols"));
                 document.getElementById("btnOpenSheets").addEventListener("click", () => TestEngine.openSetup("sheets"));
-                document.getElementById("btnWeakQuick").addEventListener("click", () => TestEngine.openSetup("pitch", "weak"));
+                const btnToggleRow2 = document.getElementById("btnToggleRow2");
+                if (btnToggleRow2) {
+                    btnToggleRow2.addEventListener("click", () => {
+                        const r2 = document.getElementById("mainToolbarRow2");
+                        if (!r2) return;
+                        const hidden = r2.classList.toggle("hidden");
+                        btnToggleRow2.textContent = hidden ? "▾ Tùy chỉnh" : "▴ Tùy chỉnh";
+                        btnToggleRow2.classList.toggle("on-main", !hidden);
+                        updateOverflowAlign();
+                    });
+                }
                 document.getElementById("btnHeatmap").addEventListener("click", () => {
                     state.heatmapMode = !state.heatmapMode;
                     syncMainUI();
@@ -8131,7 +8275,7 @@
                     root.querySelectorAll("button[data-sgroup]").forEach(b => b.addEventListener("click", () => {
                         const gid = b.getAttribute("data-sgroup");
                         this.useCustomPick = false;
-                        if (this.selectedGroups.has(gid)) { if (this.selectedGroups.size > 1) this.selectedGroups.delete(gid); }
+                        if (this.selectedGroups.has(gid)) this.selectedGroups.delete(gid);
                         else this.selectedGroups.add(gid);
                         this.render();
                     }));
@@ -8139,7 +8283,7 @@
                     const bAll = root.querySelector("#btnSymAllGrp");
                     if (bAll) bAll.addEventListener("click", () => { this.useCustomPick = false; this.selectedGroups = new Set(SYMBOL_GROUPS.map(g => g.id)); this.render(); });
                     const bNone = root.querySelector("#btnSymNoneGrp");
-                    if (bNone) bNone.addEventListener("click", () => { this.useCustomPick = false; this.selectedGroups = new Set(["g1"]); this.render(); });
+                    if (bNone) bNone.addEventListener("click", () => { this.useCustomPick = false; this.selectedGroups = new Set(); this.render(); });
 
                     const srch = root.querySelector("#symSearchInput");
                     if (srch) {
@@ -8349,19 +8493,347 @@
                 return Math.max(0, Math.round(t / grid) * grid);
             }
 
+            // =================================================================
+            // 1B. THUẬT TOÁN XẾP NGÓN TAY PIANO TỰ ĐỘNG (DYNAMIC PROGRAMMING / VITERBI)
+            // =================================================================
+            const BLACK_PCS = new Set([1, 3, 6, 8, 10]);
+            // Tầm giãn thoải mái [min, max] và tầm tối đa (nửa cung) giữa 2 ngón f1 < f2 cho tay phải (cỡ vừa)
+            const FINGER_SPAN_TABLE = {
+                "1_2": { cMin: 1, cMax: 5, max: 8 },
+                "1_3": { cMin: 3, cMax: 7, max: 10 },
+                "1_4": { cMin: 5, cMax: 9, max: 11 },
+                "1_5": { cMin: 6, cMax: 12, max: 14 },
+                "2_3": { cMin: 1, cMax: 3, max: 5 },
+                "2_4": { cMin: 2, cMax: 5, max: 7 },
+                "2_5": { cMin: 4, cMax: 7, max: 10 },
+                "3_4": { cMin: 1, cMax: 2, max: 4 },
+                "3_5": { cMin: 2, cMax: 5, max: 7 },
+                "4_5": { cMin: 1, cMax: 3, max: 5 }
+            };
+
+            function getSpanSpec(fLow, fHigh, scale) {
+                const raw = FINGER_SPAN_TABLE[fLow + "_" + fHigh] || { cMin: 1, cMax: 4, max: 7 };
+                return {
+                    cMin: raw.cMin,
+                    cMax: raw.cMax * scale,
+                    max: Math.max(raw.cMin + 1, raw.max * scale)
+                };
+            }
+
+            function singleTransitionCost(m1, f1, m2, f2, staffKey, gapTicks, scale) {
+                // Chuẩn hóa chiều: Tay phải dương = đi lên (ngón 1→5); Tay trái đảo dấu để dùng chung bảng giải phẫu
+                const dir = staffKey === "bass" ? (m1 - m2) : (m2 - m1);
+                const absD = Math.abs(dir);
+                const isBlack2 = BLACK_PCS.has(((m2 % 12) + 12) % 12);
+                let cost = 0;
+
+                // Phạt nhẹ ngón cái / út trên phím đen (quy tắc piano cổ điển)
+                if (isBlack2 && f2 === 1) cost += 4.2;
+                if (isBlack2 && f2 === 5) cost += 2.2;
+
+                // Sau khoảng nghỉ / dấu lặng đủ dài, bàn tay nhấc lên đặt lại thoải mái hơn
+                const lifted = gapTicks >= 12;
+
+                if (absD === 0) {
+                    // Nốt lặp lại: giữ nguyên ngón rất tự nhiên ở nhịp vừa/chậm
+                    cost += (f1 === f2) ? 0.35 : (lifted ? 1.4 : 2.8);
+                    return cost;
+                }
+
+                if (lifted && absD >= 5) {
+                    // Bàn tay có thời gian nhấc dịch chuyển vị trí mới
+                    cost += Math.min(6, absD * 0.28);
+                    if (f2 === 4) cost += 0.4;
+                    return cost;
+                }
+
+                if (dir > 0) {
+                    // Đi theo chiều tăng chỉ số ngón (RH lên cao, LH xuống thấp)
+                    if (f2 > f1) {
+                        const sp = getSpanSpec(f1, f2, scale);
+                        if (absD <= sp.cMax && absD >= sp.cMin) {
+                            cost += Math.abs(absD - (sp.cMin + sp.cMax) * 0.5) * 0.25;
+                        } else if (absD < sp.cMin) {
+                            cost += (sp.cMin - absD) * 2.4;
+                        } else if (absD <= sp.max) {
+                            cost += (absD - sp.cMax) * 3.1;
+                        } else {
+                            cost += 16 + (absD - sp.max) * 4.5;
+                        }
+                    } else if (f2 === f1) {
+                        // Nhảy dùng cùng 1 ngón
+                        cost += lifted ? 2.5 : (5.5 + absD * 0.8);
+                    } else {
+                        // Luồn ngón cái (f2 === 1, f1 in 2..4)
+                        if (f2 === 1 && f1 >= 2 && f1 <= 4) {
+                            if (absD <= 4) cost += (f1 === 3 ? 1.8 : (f1 === 4 ? 2.3 : 2.9));
+                            else if (absD <= 6) cost += 5.5;
+                            else cost += 12 + absD;
+                            if (isBlack2) cost += 6.5; // Tránh luồn ngón cái lên phím đen
+                        } else {
+                            cost += lifted ? 5.0 : (18 + absD * 1.4);
+                        }
+                    }
+                } else {
+                    // Đi ngược chiều chỉ số ngón (RH xuống thấp, LH lên cao)
+                    if (f2 < f1) {
+                        const sp = getSpanSpec(f2, f1, scale);
+                        if (absD <= sp.cMax && absD >= sp.cMin) {
+                            cost += Math.abs(absD - (sp.cMin + sp.cMax) * 0.5) * 0.25;
+                        } else if (absD < sp.cMin) {
+                            cost += (sp.cMin - absD) * 2.4;
+                        } else if (absD <= sp.max) {
+                            cost += (absD - sp.cMax) * 3.1;
+                        } else {
+                            cost += 16 + (absD - sp.max) * 4.5;
+                        }
+                    } else if (f2 === f1) {
+                        cost += lifted ? 2.5 : (5.5 + absD * 0.8);
+                    } else {
+                        // Vắt ngón qua ngón cái (f1 === 1, f2 in 2..4)
+                        if (f1 === 1 && f2 >= 2 && f2 <= 4) {
+                            if (absD <= 4) cost += (f2 === 3 ? 1.8 : (f2 === 4 ? 2.3 : 2.9));
+                            else if (absD <= 6) cost += 5.5;
+                            else cost += 12 + absD;
+                        } else {
+                            cost += lifted ? 5.0 : (18 + absD * 1.4);
+                        }
+                    }
+                }
+                return cost;
+            }
+
+            function buildChordCandidates(notesAsc, staffKey, scale) {
+                const k = Math.min(5, notesAsc.length);
+                const sub = notesAsc.slice(0, k);
+                // Kiểm tra neo ngón thủ công trên hợp âm
+                const combos = [];
+                const cur = new Array(k);
+
+                const dfs = (idx, prevF) => {
+                    if (idx === k) {
+                        // Đánh giá độ thoải mái nội tại của thế bấm hợp âm
+                        let icost = 0;
+                        for (let i = 0; i < k; i++) {
+                            const isBlk = BLACK_PCS.has(((sub[i].midi % 12) + 12) % 12);
+                            if (isBlk && cur[i] === 1) icost += 2.2;
+                            if (isBlk && cur[i] === 5) icost += 1.2;
+                            if (i > 0) {
+                                const d = sub[i].midi - sub[i - 1].midi;
+                                const fLow = Math.min(cur[i - 1], cur[i]);
+                                const fHigh = Math.max(cur[i - 1], cur[i]);
+                                const sp = getSpanSpec(fLow, fHigh, scale);
+                                if (d > sp.max) icost += 14 + (d - sp.max) * 4;
+                                else if (d > sp.cMax) icost += (d - sp.cMax) * 2.2;
+                            }
+                        }
+                        // Ưu tiên thế bấm kinh điển (1-3-5 cho hợp âm 3, 1-5 cho quãng rộng >= 7 nửa cung)
+                        if (k === 2 && (sub[1].midi - sub[0].midi) >= 7) {
+                            if ((staffKey === "treble" && cur[0] === 1 && cur[1] === 5) || (staffKey === "bass" && cur[0] === 5 && cur[1] === 1)) {
+                                icost -= 1.2;
+                            }
+                        }
+                        if (k === 3) {
+                            const keyStr = cur.join("-");
+                            if ((staffKey === "treble" && keyStr === "1-3-5") || (staffKey === "bass" && keyStr === "5-3-1")) icost -= 1.5;
+                        }
+                        combos.push({ fingers: cur.slice(), intrinsic: icost });
+                        return;
+                    }
+                    const locked = sub[idx].fingerManual;
+                    if (locked >= 1 && locked <= 5) {
+                        cur[idx] = locked;
+                        dfs(idx + 1, locked);
+                        return;
+                    }
+                    if (staffKey === "treble") {
+                        for (let f = prevF + 1; f <= 5 - (k - 1 - idx); f++) {
+                            cur[idx] = f;
+                            dfs(idx + 1, f);
+                        }
+                    } else {
+                        for (let f = prevF - 1; f >= 1 + (k - 1 - idx); f--) {
+                            cur[idx] = f;
+                            dfs(idx + 1, f);
+                        }
+                    }
+                };
+                dfs(0, staffKey === "treble" ? 0 : 6);
+                if (!combos.length) {
+                    // Fallback nếu người dùng khóa ngón không đơn điệu
+                    const fb = sub.map((n, i) => (n.fingerManual >= 1 && n.fingerManual <= 5) ? n.fingerManual : (staffKey === "treble" ? Math.min(5, i + 1) : Math.max(1, 5 - i)));
+                    combos.push({ fingers: fb, intrinsic: 0 });
+                }
+                return combos;
+            }
+
+            function computeTrackFingering(events, staffKey, handSize = "medium") {
+                const scale = handSize === "small" ? 0.86 : (handSize === "large" ? 1.15 : 1.0);
+                // Gom nhóm theo startTick (chỉ xét nốt thật, bỏ qua dấu lặng)
+                const byTick = new Map();
+                (events || []).forEach(ev => {
+                    if (ev.isRest || ev.midi === null) return;
+                    if (!byTick.has(ev.startTick)) byTick.set(ev.startTick, []);
+                    byTick.get(ev.startTick).push(ev);
+                });
+                const ticks = Array.from(byTick.keys()).sort((a, b) => a - b);
+                if (!ticks.length) return;
+
+                const slices = ticks.map(t => {
+                    const arr = byTick.get(t).slice().sort((a, b) => a.midi - b.midi);
+                    const maxEnd = Math.max(...arr.map(e => e.startTick + e.durTicks));
+                    return { startTick: t, endTick: maxEnd, notes: arr };
+                });
+
+                const candLists = slices.map(sl => {
+                    if (sl.notes.length === 1) {
+                        const ev = sl.notes[0];
+                        if (ev.fingerManual >= 1 && ev.fingerManual <= 5) {
+                            return [{ fingers: [ev.fingerManual], intrinsic: 0 }];
+                        }
+                        const isBlk = BLACK_PCS.has(((ev.midi % 12) + 12) % 12);
+                        return [1, 2, 3, 4, 5].map(f => {
+                            let ic = 0;
+                            if (isBlk && f === 1) ic += 2.2;
+                            if (isBlk && f === 5) ic += 1.2;
+                            return { fingers: [f], intrinsic: ic };
+                        });
+                    }
+                    return buildChordCandidates(sl.notes, staffKey, scale);
+                });
+
+                // Viterbi DP
+                const n = slices.length;
+                const dp = [];
+                const parent = [];
+
+                // Khởi tạo bước 0 (ưu tiên ngón 1-2-3 khởi đầu giai điệu, ngón 5 cho bè trầm)
+                dp[0] = candLists[0].map(c => {
+                    let initBias = c.intrinsic;
+                    if (c.fingers.length === 1) {
+                        const f = c.fingers[0];
+                        if (staffKey === "treble") {
+                            initBias += (f === 3 ? 0 : (f === 2 || f === 1 ? 0.3 : (f === 4 ? 0.8 : 1.2)));
+                        } else {
+                            initBias += (f === 5 ? 0 : (f === 3 || f === 4 ? 0.4 : (f === 2 ? 0.7 : 0.9)));
+                        }
+                    }
+                    return initBias;
+                });
+                parent[0] = candLists[0].map(() => -1);
+
+                for (let i = 1; i < n; i++) {
+                    const prevSl = slices[i - 1];
+                    const curSl = slices[i];
+                    const gapTicks = Math.max(0, curSl.startTick - prevSl.endTick);
+                    const prevCands = candLists[i - 1];
+                    const curCands = candLists[i];
+                    dp[i] = new Array(curCands.length).fill(Infinity);
+                    parent[i] = new Array(curCands.length).fill(0);
+
+                    // Chọn nốt đại diện (nốt trên cùng cho Sol, nốt trầm cho Fa) để đo dịch chuyển bàn tay
+                    const pIdx = staffKey === "treble" ? (prevSl.notes.length - 1) : 0;
+                    const cIdx = staffKey === "treble" ? (curSl.notes.length - 1) : 0;
+                    const m1 = prevSl.notes[pIdx].midi;
+                    const m2 = curSl.notes[cIdx].midi;
+
+                    for (let ci = 0; ci < curCands.length; ci++) {
+                        const cc = curCands[ci];
+                        const f2 = cc.fingers[Math.min(cIdx, cc.fingers.length - 1)];
+                        let bestVal = Infinity, bestPi = 0;
+
+                        for (let pi = 0; pi < prevCands.length; pi++) {
+                            const pc = prevCands[pi];
+                            const f1 = pc.fingers[Math.min(pIdx, pc.fingers.length - 1)];
+                            let tc = singleTransitionCost(m1, f1, m2, f2, staffKey, gapTicks, scale);
+                            // Nếu cùng là hợp âm >= 2 nốt, cộng thêm chi phí dịch chuyển ở nốt còn lại
+                            if (prevSl.notes.length > 1 && curSl.notes.length > 1) {
+                                const pAlt = pIdx === 0 ? (prevSl.notes.length - 1) : 0;
+                                const cAlt = cIdx === 0 ? (curSl.notes.length - 1) : 0;
+                                tc = tc * 0.6 + singleTransitionCost(
+                                    prevSl.notes[pAlt].midi, pc.fingers[Math.min(pAlt, pc.fingers.length - 1)],
+                                    curSl.notes[cAlt].midi, cc.fingers[Math.min(cAlt, cc.fingers.length - 1)],
+                                    staffKey, gapTicks, scale
+                                ) * 0.4;
+                            }
+                            const total = dp[i - 1][pi] + tc + cc.intrinsic;
+                            if (total < bestVal) {
+                                bestVal = total;
+                                bestPi = pi;
+                            }
+                        }
+                        dp[i][ci] = bestVal;
+                        parent[i][ci] = bestPi;
+                    }
+                }
+
+                // Truy vết đường tối ưu
+                let bestEnd = 0;
+                for (let ci = 1; ci < dp[n - 1].length; ci++) {
+                    if (dp[n - 1][ci] < dp[n - 1][bestEnd]) bestEnd = ci;
+                }
+                const chosen = new Array(n);
+                let idx = bestEnd;
+                for (let i = n - 1; i >= 0; i--) {
+                    chosen[i] = candLists[i][idx].fingers;
+                    idx = parent[i][idx];
+                }
+
+                // Gán kết quả ngón vào từng nốt (giữ nguyên fingerManual === 0 là ẩn)
+                for (let i = 0; i < n; i++) {
+                    const sl = slices[i];
+                    const fArr = chosen[i];
+                    sl.notes.forEach((ev, k) => {
+                        if (ev.fingerManual === 0) {
+                            ev.finger = 0;
+                        } else if (ev.fingerManual >= 1 && ev.fingerManual <= 5) {
+                            ev.finger = ev.fingerManual;
+                        } else {
+                            ev.finger = fArr[Math.min(k, fArr.length - 1)] || 1;
+                        }
+                    });
+                }
+            }
+
+            function applyAutoFingeringToSheet(sheet, handSize = "medium", forceResetManual = false) {
+                if (!sheet || !sheet.tracks) return sheet;
+                ["treble", "bass"].forEach(sk => {
+                    const arr = sheet.tracks[sk] || [];
+                    if (forceResetManual) {
+                        arr.forEach(ev => { delete ev.fingerManual; });
+                    }
+                    computeTrackFingering(arr, sk, handSize);
+                });
+                return sheet;
+            }
+
             function normalizeSheet(raw) {
                 const C = window.MiraCore;
                 const ts = (raw && C && C.TIME_SIGS[raw.timeSig]) ? raw.timeSig : "4/4";
                 const barTicks = C ? C.TIME_SIGS[ts].barTicks : 48;
                 const normTrack = (arr) => (Array.isArray(arr) ? arr : [])
                     .filter(e => e && typeof e.startTick === "number")
-                    .map((e, i) => ({
-                        id: e.id || ("ev_" + i + "_" + Math.random().toString(36).slice(2, 6)),
-                        startTick: Math.max(0, Math.round(e.startTick)),
-                        durTicks: Math.max(3, Math.min(48, Math.round(e.durTicks || 12))),
-                        midi: e.isRest || e.midi === null || e.midi === undefined ? null : Math.max(21, Math.min(108, Math.round(Number(e.midi)))),
-                        isRest: Boolean(e.isRest || e.midi === null || e.midi === undefined)
-                    }))
+                    .map((e, i) => {
+                        const isRest = Boolean(e.isRest || e.midi === null || e.midi === undefined);
+                        const item = {
+                            id: e.id || ("ev_" + i + "_" + Math.random().toString(36).slice(2, 6)),
+                            startTick: Math.max(0, Math.round(e.startTick)),
+                            durTicks: Math.max(3, Math.min(48, Math.round(e.durTicks || 12))),
+                            midi: isRest ? null : Math.max(21, Math.min(108, Math.round(Number(e.midi)))),
+                            isRest
+                        };
+                        if (!isRest) {
+                            if (e.fingerManual !== undefined && e.fingerManual !== null) {
+                                const fm = Math.round(Number(e.fingerManual));
+                                if (fm >= 0 && fm <= 5) item.fingerManual = fm;
+                            }
+                            if (e.finger !== undefined && e.finger !== null) {
+                                const fg = Math.round(Number(e.finger));
+                                if (fg >= 0 && fg <= 5) item.finger = fg;
+                            }
+                        }
+                        return item;
+                    })
                     .sort((a, b) => a.startTick - b.startTick || (a.midi || 0) - (b.midi || 0));
 
                 const treble = normTrack(raw && raw.tracks ? raw.tracks.treble : (raw && raw.treble));
@@ -8400,7 +8872,7 @@
                     }
                 });
 
-                return {
+                const sheet = {
                     id: (raw && raw.id) || ("sheet_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)),
                     title: (raw && raw.title && String(raw.title).trim()) || "Bản nhạc mới",
                     timeSig: ts,
@@ -8412,6 +8884,9 @@
                     symbols: Array.from(autoSyms),
                     tracks: { treble, bass }
                 };
+                // Tự động xếp ngón DP cho các nốt chưa có ngón (giữ nguyên mọi ngón thủ công / MusicXML)
+                applyAutoFingeringToSheet(sheet, "medium", false);
+                return sheet;
             }
 
             // =================================================================
@@ -8553,6 +9028,14 @@
                                 if (tieStop && !tieStart) return;
 
                                 const ev = { startTick, durTicks, midi, isRest: isRest || midi === null };
+                                const fingEl = node.querySelector("fingering");
+                                if (!ev.isRest && fingEl) {
+                                    const fm = parseInt((fingEl.textContent || "").trim(), 10);
+                                    if (fm >= 1 && fm <= 5) {
+                                        ev.fingerManual = fm;
+                                        ev.finger = fm;
+                                    }
+                                }
                                 const dest = (staffNum === 2 || (partIdx === 1 && !node.querySelector("staff"))) ? bass : treble;
                                 dest.push(ev);
                             }
@@ -8797,7 +9280,14 @@
                 });
             }
 
-            async function scanPagesWithGemini(pages, apiKey, modelName = "gemini-2.5-flash") {
+            // Thứ tự tự động chọn model AI từ chất lượng cao nhất → nhanh gọn nhưng vẫn đảm bảo chính xác OMR
+            const GEMINI_MODEL_TIERS = [
+                { id: "gemini-2.5-pro", label: "Gemini 2.5 Pro (Chính xác nhất)", fast: false },
+                { id: "gemini-2.5-flash", label: "Gemini 2.5 Flash (Cân bằng nhanh)", fast: true },
+                { id: "gemini-2.0-flash", label: "Gemini 2.0 Flash (Siêu tốc)", fast: true }
+            ];
+
+            async function callGeminiSingleModel(pages, apiKey, modelName, signal) {
                 const validSymIds = (window.MiraSymbolCatalog || []).map(s => s.id).join(", ");
                 const promptText = [
                     "You are a precision piano sheet music OMR (Optical Music Recognition) engine.",
@@ -8810,11 +9300,11 @@
                     '  "bpm": 90,',
                     '  "keySig": "C" | "G" | "D" | "A" | "F" | "Bb" | "Eb",',
                     '  "bars": 4,',
-                    '  "treble": [{"startTick": 0, "durTicks": 12, "midi": 64, "isRest": false}],',
-                    '  "bass": [{"startTick": 0, "durTicks": 24, "midi": 48, "isRest": false}],',
+                    '  "treble": [{"startTick": 0, "durTicks": 12, "midi": 64, "isRest": false, "finger": 3}],',
+                    '  "bass": [{"startTick": 0, "durTicks": 24, "midi": 48, "isRest": false, "finger": 5}],',
                     '  "symbols": ["id1", "id2"]',
                     "}",
-                    "Rules: MIDI C4 = 60, A4 = 69. Include up to 16 bars cleanly aligned across pages. For symbols, ONLY use IDs from this allowed list: " + validSymIds
+                    "Rules: MIDI C4 = 60, A4 = 69. Include 'finger' (1-5) ONLY if printed on the sheet, otherwise omit it. Include up to 16 bars cleanly aligned across pages. For symbols, ONLY use IDs from this allowed list: " + validSymIds
                 ].join("\n");
 
                 const parts = [{ text: promptText }];
@@ -8826,6 +9316,7 @@
                 const resp = await fetch(url, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
+                    signal,
                     body: JSON.stringify({
                         contents: [{ parts }],
                         generationConfig: { temperature: 0.15, responseMimeType: "application/json" }
@@ -8834,7 +9325,7 @@
 
                 if (!resp.ok) {
                     const txt = await resp.text().catch(() => "");
-                    throw new Error("Gemini API lỗi (" + resp.status + "): " + (txt.slice(0, 180) || "Kiểm tra lại API Key hoặc model."));
+                    throw new Error("HTTP " + resp.status + ": " + (txt.slice(0, 140) || "Không gọi được model " + modelName));
                 }
                 const json = await resp.json();
                 const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text || "";
@@ -8844,11 +9335,43 @@
                     parsed = JSON.parse(cleaned);
                 } catch (_) {
                     const m = cleaned.match(/\{[\s\S]*\}/);
-                    if (!m) throw new Error("Gemini trả về dữ liệu không phải JSON hợp lệ.");
+                    if (!m) throw new Error("AI trả về dữ liệu không phải JSON hợp lệ.");
                     parsed = JSON.parse(m[0]);
                 }
-                parsed.source = "Gemini Vision AI";
-                return normalizeSheet(parsed);
+                parsed.source = "Gemini AI (" + modelName + ")";
+                const norm = normalizeSheet(parsed);
+                // Bảo đảm kết quả có tối thiểu 1 nốt hợp lệ
+                const totalNotes = (norm.tracks.treble.length + norm.tracks.bass.length);
+                if (totalNotes === 0) {
+                    throw new Error("Model " + modelName + " chưa đọc được nốt nào trên trang.");
+                }
+                return { sheet: norm, modelUsed: modelName };
+            }
+
+            async function scanPagesWithGeminiAuto(pages, apiKey, opts = {}) {
+                const startIdx = opts.forceFast ? 1 : 0;
+                const tiers = GEMINI_MODEL_TIERS.slice(startIdx);
+                let lastErr = null;
+
+                for (let i = 0; i < tiers.length; i++) {
+                    const tier = tiers[i];
+                    if (opts.onProgress) opts.onProgress(tier, i, tiers.length);
+                    const ctrl = new AbortController();
+                    if (opts.onController) opts.onController(ctrl, tier);
+                    try {
+                        return await callGeminiSingleModel(pages, apiKey, tier.id, ctrl.signal);
+                    } catch (err) {
+                        if (ctrl.signal.aborted && ctrl.signal.reason === "force_fast") {
+                            // Người dùng bấm nút Ép chạy nhanh hơn -> nhảy ngay sang model nhanh tiếp theo
+                            if (i < tiers.length - 1) continue;
+                        }
+                        if (ctrl.signal.aborted && ctrl.signal.reason === "user_cancel") {
+                            throw new Error("Đã hủy quét AI.");
+                        }
+                        lastErr = err;
+                    }
+                }
+                throw lastErr || new Error("Không thể kết nối các model Gemini Vision. Vui lòng kiểm tra lại API Key.");
             }
 
             // =================================================================
@@ -8862,8 +9385,11 @@
                 stagedFiles: [], // [{ name, mimeType, base64, previewUrl }]
                 scanBusy: false,
                 scanStatus: "",
-                scanModel: "gemini-2.5-flash",
-                showApiKey: false,
+                scanActiveModel: "",
+                scanActiveFast: false,
+                scanAbortCtrl: null,
+                scanStartedAt: 0,
+                scanElapsedTimer: null,
                 draftSheet: null,          // Sheet chờ xem trước & chỉnh nhanh trước khi lưu
                 draftExcludedKeys: new Set(), // Nốt loại bỏ trên 2 khuôn xem trước
 
@@ -8888,6 +9414,17 @@
                 addDur: 12,
                 addMidi: 60,
                 showVk: true,
+                handDisplayMode: "overlay", // "overlay" (Trên phím) | "mini" (Mini 2 bên) | "numbers" (Chỉ số) | "off" (Tắt)
+                showSheetFingering: true,
+                handSize: "medium",        // "small" | "medium" | "large"
+                vkKeyMap: null,            // Map<midi, { el, cx, isBlack }>
+                vkGhostSvg: null,
+                vkPianoEl: null,
+                vkLastScrollMs: 0,
+                handAnimState: {
+                    rh: { wristX: null, anchorMidi: 64 },
+                    lh: { wristX: null, anchorMidi: 48 }
+                },
 
                 // Playback / Full Play / Rhythm-only timing state
                 running: false,
@@ -8950,6 +9487,314 @@
                     this.rafId = null;
                     this.activeHolds.clear();
                     if (this.svgPlayheadEl) this.svgPlayheadEl.setAttribute("opacity", "0");
+                    this.clearVkVisuals();
+                },
+
+                // --- PHÍM ĐÀN ẢO CHẠY THEO NỐT & MÔ PHỎNG 2 BÀN TAY SVG ---
+                getSheetCenterMidi() {
+                    if (!this.currentSheet) return 60;
+                    const mids = [];
+                    this.getActiveStaves().forEach(sk => {
+                        (this.currentSheet.tracks[sk] || []).forEach(ev => {
+                            if (!ev.isRest && ev.midi !== null) mids.push(ev.midi);
+                        });
+                    });
+                    if (!mids.length) return 60;
+                    mids.sort((a, b) => a - b);
+                    return mids[Math.floor(mids.length / 2)];
+                },
+
+                initStudioVkVisuals(vkHost) {
+                    this.vkKeyMap = new Map();
+                    this.vkGhostSvg = null;
+                    this.vkPianoEl = null;
+                    if (!vkHost) return;
+                    const piano = vkHost.querySelector(".vk-piano");
+                    if (!piano) return;
+                    this.vkPianoEl = piano;
+
+                    piano.querySelectorAll("[data-midi]").forEach(el => {
+                        const m = Number(el.dataset.midi);
+                        const isBlack = el.classList.contains("vk-black");
+                        const cx = el.offsetLeft + (isBlack ? 12 : 19);
+                        this.vkKeyMap.set(m, { el, cx, isBlack });
+                    });
+
+                    // Tạo lớp phủ SVG 2 bàn tay bán trong suốt trực tiếp trên phím đàn
+                    if (this.handDisplayMode === "overlay") {
+                        const C = window.MiraCore;
+                        const w = parseFloat(piano.style.width) || 1976;
+                        const svg = C.createSvgEl("svg", {
+                            xmlns: C.SVG_NS,
+                            class: "vk-ghost-hands-svg",
+                            viewBox: "0 0 " + w + " 158",
+                            width: w,
+                            height: 158
+                        });
+                        piano.appendChild(svg);
+                        this.vkGhostSvg = svg;
+                    }
+
+                    // Khởi tạo vị trí cổ tay ban đầu gần các nốt đầu tiên của bài
+                    const firstRh = (this.currentSheet?.tracks?.treble || []).find(e => !e.isRest && e.midi !== null);
+                    const firstLh = (this.currentSheet?.tracks?.bass || []).find(e => !e.isRest && e.midi !== null);
+                    this.handAnimState.rh.anchorMidi = firstRh ? firstRh.midi : 64;
+                    this.handAnimState.lh.anchorMidi = firstLh ? firstLh.midi : 48;
+                    const rhK = this.vkKeyMap.get(this.handAnimState.rh.anchorMidi);
+                    const lhK = this.vkKeyMap.get(this.handAnimState.lh.anchorMidi);
+                    this.handAnimState.rh.wristX = rhK ? rhK.cx + 24 : null;
+                    this.handAnimState.lh.wristX = lhK ? lhK.cx - 24 : null;
+
+                    // Nếu đang ở Wait Mode thì chiếu ngay bước chờ đầu tiên lên phím & bàn tay
+                    if (this.studioMode === "wait" && this.running) {
+                        this.syncWaitModeHands();
+                    } else if (this.handDisplayMode === "overlay" || this.handDisplayMode === "mini") {
+                        this.updateKeyboardAndHands([], []);
+                    }
+                },
+
+                clearVkVisuals() {
+                    if (this.vkKeyMap) {
+                        this.vkKeyMap.forEach(({ el }) => {
+                            el.classList.remove("vk-lit-rh", "vk-lit-lh", "vk-lit-both", "vk-upcoming-rh", "vk-upcoming-lh");
+                            el.querySelectorAll(".vk-finger-badge").forEach(b => b.remove());
+                        });
+                    }
+                    if (this.vkGhostSvg) this.vkGhostSvg.innerHTML = "";
+                    const miniEl = document.getElementById("studioMiniHands");
+                    if (miniEl) miniEl.innerHTML = this.buildMiniHandsHtml({ rh: [], lh: [] });
+                },
+
+                syncWaitModeHands() {
+                    if (this.studioMode !== "wait" || !this.running) return;
+                    const step = this.waitSteps[this.waitCursor];
+                    if (!step) { this.clearVkVisuals(); return; }
+                    const active = step.items
+                        .filter(it => !it.hit && it.ev && it.ev.midi !== null)
+                        .map(it => ({
+                            midi: it.ev.midi,
+                            staffKey: it.staffKey,
+                            finger: (it.ev.finger >= 1 && it.ev.finger <= 5) ? it.ev.finger : null
+                        }));
+                    const nextStep = this.waitSteps[this.waitCursor + 1];
+                    const upcoming = nextStep
+                        ? nextStep.items.filter(it => it.ev && it.ev.midi !== null).map(it => ({ midi: it.ev.midi, staffKey: it.staffKey }))
+                        : [];
+                    this.updateKeyboardAndHands(active, upcoming);
+                },
+
+                updateKeyboardAndHands(activeNotes, upcomingNotes) {
+                    if (!this.showVk || !this.vkKeyMap || !this.vkKeyMap.size) return;
+
+                    // 1. Dọn trạng thái cũ trên phím
+                    this.vkKeyMap.forEach(({ el }) => {
+                        el.classList.remove("vk-lit-rh", "vk-lit-lh", "vk-lit-both", "vk-upcoming-rh", "vk-upcoming-lh");
+                        el.querySelectorAll(".vk-finger-badge").forEach(b => b.remove());
+                    });
+
+                    // 2. Gom nốt đang phát & sắp tới theo midi và theo tay
+                    const byMidi = new Map();
+                    const activeByHand = { rh: [], lh: [] };
+                    (activeNotes || []).forEach(n => {
+                        if (n.midi === null || n.midi === undefined) return;
+                        const hand = n.staffKey === "bass" ? "lh" : "rh";
+                        activeByHand[hand].push(n);
+                        if (!byMidi.has(n.midi)) byMidi.set(n.midi, []);
+                        byMidi.get(n.midi).push({ hand, finger: n.finger });
+                    });
+
+                    // 3. Chấm viền báo trước cho nốt sắp tới (Look-ahead)
+                    (upcomingNotes || []).forEach(n => {
+                        if (byMidi.has(n.midi)) return;
+                        const entry = this.vkKeyMap.get(n.midi);
+                        if (!entry) return;
+                        entry.el.classList.add(n.staffKey === "bass" ? "vk-upcoming-lh" : "vk-upcoming-rh");
+                    });
+
+                    // 4. Bật sáng phím đang phát + gắn huy hiệu số ngón
+                    let minLitX = Infinity, maxLitX = -Infinity;
+                    const showBadges = this.handDisplayMode === "numbers" || this.handDisplayMode === "mini";
+
+                    byMidi.forEach((arr, midi) => {
+                        const entry = this.vkKeyMap.get(midi);
+                        if (!entry) return;
+                        const hasRh = arr.some(x => x.hand === "rh");
+                        const hasLh = arr.some(x => x.hand === "lh");
+                        if (hasRh && hasLh) entry.el.classList.add("vk-lit-both");
+                        else if (hasRh) entry.el.classList.add("vk-lit-rh");
+                        else entry.el.classList.add("vk-lit-lh");
+
+                        if (entry.cx < minLitX) minLitX = entry.cx;
+                        if (entry.cx > maxLitX) maxLitX = entry.cx;
+
+                        if (showBadges) {
+                            const primary = arr[0];
+                            if (primary.finger >= 1 && primary.finger <= 5) {
+                                const badge = document.createElement("span");
+                                badge.className = "vk-finger-badge " + primary.hand;
+                                badge.textContent = String(primary.finger);
+                                entry.el.appendChild(badge);
+                            }
+                        }
+                    });
+
+                    // 5. Tự cuộn bàn phím mượt nếu nốt đi ra khỏi khung nhìn hiện tại
+                    const vkHost = document.getElementById("studioVkHost");
+                    if (vkHost && Number.isFinite(minLitX)) {
+                        const now = performance.now();
+                        const viewL = vkHost.scrollLeft;
+                        const viewR = viewL + vkHost.clientWidth;
+                        if ((minLitX < viewL + 36 || maxLitX > viewR - 36) && now - this.vkLastScrollMs > 180) {
+                            this.vkLastScrollMs = now;
+                            const midX = (minLitX + maxLitX) * 0.5;
+                            vkHost.scrollTo({ left: Math.max(0, midX - vkHost.clientWidth * 0.5), behavior: "smooth" });
+                        }
+                    }
+
+                    // 6. Vẽ mô phỏng 2 bàn tay (Trên phím hoặc Mini 2 bên)
+                    if (this.handDisplayMode === "overlay" && this.vkGhostSvg) {
+                        this.renderGhostHandsOverlay(activeByHand);
+                    }
+                    if (this.handDisplayMode === "mini") {
+                        const miniEl = document.getElementById("studioMiniHands");
+                        if (miniEl) miniEl.innerHTML = this.buildMiniHandsHtml(activeByHand);
+                    }
+                },
+
+                renderGhostHandsOverlay(activeByHand) {
+                    const svg = this.vkGhostSvg;
+                    if (!svg || !this.vkKeyMap) return;
+                    const activeStaves = this.getActiveStaves();
+                    const drawHand = (handKey) => {
+                        const staffKey = handKey === "rh" ? "treble" : "bass";
+                        if (!activeStaves.includes(staffKey)) return "";
+                        const list = activeByHand[handKey] || [];
+                        const anim = this.handAnimState[handKey];
+                        const isRh = handKey === "rh";
+
+                        // Màu bán trong suốt theo tay (Tay phải xanh ngọc, Tay trái tím)
+                        const colMain = isRh ? "#0d9488" : "#7c3aed";
+                        const colDark = isRh ? "#0f766e" : "#5b21b6";
+                        const colPalm = isRh ? "rgba(20, 184, 166, 0.22)" : "rgba(139, 92, 246, 0.22)";
+                        const colRest = isRh ? "rgba(13, 148, 136, 0.34)" : "rgba(124, 58, 237, 0.34)";
+
+                        // Map ngón đang nhấn (1..5 -> { cx, y, isBlack, midi })
+                        const pressedByFinger = new Map();
+                        list.forEach((n, idx) => {
+                            const kInfo = this.vkKeyMap.get(n.midi);
+                            if (!kInfo) return;
+                            const f = (n.finger >= 1 && n.finger <= 5) ? n.finger : (isRh ? Math.min(5, idx + 1) : Math.max(1, 5 - idx));
+                            pressedByFinger.set(f, { cx: kInfo.cx, y: kInfo.isBlack ? 40 : 84, isBlack: kInfo.isBlack, midi: n.midi });
+                        });
+
+                        // Ước lượng tâm cổ tay mục tiêu từ các ngón đang nhấn
+                        const fingerBaseDx = isRh ? { 1: -56, 2: -28, 3: 0, 4: 28, 5: 56 } : { 5: -56, 4: -28, 3: 0, 2: 28, 1: 56 };
+                        let targetWristX = anim.wristX;
+                        if (pressedByFinger.size > 0) {
+                            let sum = 0;
+                            pressedByFinger.forEach((pt, f) => { sum += (pt.cx - fingerBaseDx[f]); });
+                            targetWristX = sum / pressedByFinger.size;
+                        } else if (targetWristX === null) {
+                            const ak = this.vkKeyMap.get(anim.anchorMidi);
+                            targetWristX = ak ? ak.cx : (isRh ? 950 : 650);
+                        }
+
+                        if (anim.wristX === null) anim.wristX = targetWristX;
+                        else anim.wristX += (targetWristX - anim.wristX) * 0.34;
+                        const wx = anim.wristX;
+                        const palmY = 128;
+
+                        // Vị trí 5 khớp gốc ngón trên mu bàn tay
+                        const knuckleX = isRh
+                            ? { 1: wx - 36, 2: wx - 19, 3: wx, 4: wx + 18, 5: wx + 35 }
+                            : { 5: wx - 35, 4: wx - 18, 3: wx, 2: wx + 19, 1: wx + 36 };
+                        const knuckleY = { 1: 120, 2: 108, 3: 106, 4: 108, 5: 112 };
+                        const restTipY = { 1: 96, 2: 78, 3: 74, 4: 79, 5: 88 };
+
+                        let out = `<g>`;
+                        // Cổ tay & lòng bàn tay mờ bán trong suốt ở mép dưới bàn phím
+                        out += `<path d="M ${wx - 34} 156 L ${wx - 40} 124 Q ${wx - 36} 104 ${wx} 103 Q ${wx + 36} 104 ${wx + 40} 124 L ${wx + 34} 156 Z" fill="${colPalm}" stroke="${colMain}" stroke-width="1.3" stroke-opacity="0.55"/>`;
+                        out += `<text x="${wx}" y="144" text-anchor="middle" fill="${colDark}" font-size="9.5" font-weight="800" opacity="0.82">${isRh ? "TAY PHẢI" : "TAY TRÁI"}</text>`;
+
+                        // Vẽ 5 ngón tay (vẽ ngón nghỉ trước, ngón đang nhấn sau để nổi rõ)
+                        const order = [1, 2, 3, 4, 5].sort((a, b) => (pressedByFinger.has(a) ? 1 : 0) - (pressedByFinger.has(b) ? 1 : 0));
+                        order.forEach(f => {
+                            const pressed = pressedByFinger.get(f);
+                            const kx = knuckleX[f], ky = knuckleY[f];
+                            const tx = pressed ? pressed.cx : (wx + fingerBaseDx[f] * 0.72);
+                            const ty = pressed ? pressed.y : restTipY[f];
+                            const wStroke = f === 1 ? 14 : (f === 5 ? 10.5 : 12);
+
+                            // Khớp giữa tạo độ cong tự nhiên (đặc biệt khi luồn ngón cái)
+                            const mx = (kx + tx) * 0.5 + (f === 1 ? (isRh ? -4 : 4) : 0);
+                            const my = (ky + ty) * 0.5 + 3;
+
+                            if (pressed) {
+                                // Ngón đang nhấn: đậm màu + vòng tròn số ngón trên đầu ngón
+                                out += `<path d="M ${kx} ${ky} Q ${mx} ${my} ${tx} ${ty}" fill="none" stroke="${colDark}" stroke-width="${wStroke + 2}" stroke-linecap="round" opacity="0.28"/>`;
+                                out += `<path d="M ${kx} ${ky} Q ${mx} ${my} ${tx} ${ty}" fill="none" stroke="${colMain}" stroke-width="${wStroke}" stroke-linecap="round" opacity="0.82"/>`;
+                                out += `<circle cx="${tx}" cy="${ty}" r="9.5" fill="${colDark}" stroke="#ffffff" stroke-width="2"/>`;
+                                out += `<text x="${tx}" y="${ty + 3.5}" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="900">${f}</text>`;
+                            } else {
+                                // Ngón đang nghỉ hờ trên các phím lân cận
+                                out += `<path d="M ${kx} ${ky} Q ${mx} ${my} ${tx} ${ty}" fill="none" stroke="${colRest}" stroke-width="${wStroke - 1}" stroke-linecap="round"/>`;
+                                out += `<circle cx="${tx}" cy="${ty}" r="5.5" fill="#ffffff" fill-opacity="0.65" stroke="${colMain}" stroke-width="1.1" stroke-opacity="0.55"/>`;
+                                out += `<text x="${tx}" y="${ty + 2.8}" text-anchor="middle" fill="${colDark}" font-size="8" font-weight="800" opacity="0.72">${f}</text>`;
+                            }
+                        });
+
+                        out += `</g>`;
+                        return out;
+                    };
+
+                    svg.innerHTML = drawHand("lh") + drawHand("rh");
+                },
+
+                buildMiniHandsHtml(activeByHand) {
+                    const C = window.MiraCore;
+                    const makeSvg = (handKey) => {
+                        const isRh = handKey === "rh";
+                        const col = isRh ? "#0d9488" : "#7c3aed";
+                        const colSoft = isRh ? "#ccfbf1" : "#ede9fe";
+                        const activeF = new Set((activeByHand[handKey] || []).map(n => n.finger).filter(f => f >= 1 && f <= 5));
+                        // Tọa độ 5 đầu ngón trên hình bàn tay mini gọn (106 x 58)
+                        const pts = isRh
+                            ? [[14, 34, 1], [34, 15, 2], [53, 10, 3], [72, 14, 4], [90, 23, 5]]
+                            : [[16, 23, 5], [34, 14, 4], [53, 10, 3], [72, 15, 2], [92, 34, 1]];
+                        let s = `<svg viewBox="0 0 106 58" width="96" height="52" style="display:block;flex-shrink:0;">`;
+                        s += `<rect x="26" y="34" width="54" height="22" rx="11" fill="${colSoft}" stroke="${col}" stroke-width="1.3"/>`;
+                        pts.forEach(([x, y, f]) => {
+                            const on = activeF.has(f);
+                            const kx = 26 + (isRh ? (f - 1) * 13.5 : (5 - f) * 13.5);
+                            s += `<line x1="${kx}" y1="40" x2="${x}" y2="${y}" stroke="${on ? col : "#94a3b8"}" stroke-width="${on ? 7 : 5}" stroke-linecap="round" opacity="${on ? 0.9 : 0.45}"/>`;
+                            s += `<circle cx="${x}" cy="${y}" r="${on ? 8.5 : 6.5}" fill="${on ? col : "#ffffff"}" stroke="${on ? "#ffffff" : col}" stroke-width="1.5"/>`;
+                            s += `<text x="${x}" y="${y + 3.2}" text-anchor="middle" fill="${on ? "#ffffff" : col}" font-size="${on ? 9.5 : 8}" font-weight="900">${f}</text>`;
+                        });
+                        s += `</svg>`;
+                        return s;
+                    };
+
+                    const fmtNotes = (arr) => arr.length
+                        ? arr.map(n => (C ? C.getNoteByMidi(n.midi).label : n.midi) + (n.finger ? (" (ngón " + n.finger + ")") : "")).join(" + ")
+                        : "Nghỉ";
+
+                    return `
+                        <div class="mini-hand-box" style="color:#6d28d9;">
+                            ${makeSvg("lh")}
+                            <div>
+                                <div style="font-size:10px;text-transform:uppercase;opacity:0.75;">Tay trái (Fa)</div>
+                                <div style="font-size:12px;font-weight:800;">${fmtNotes(activeByHand.lh || [])}</div>
+                            </div>
+                        </div>
+                        <div style="font-size:10.5px;color:#64748b;font-weight:700;">1: Cái • 2: Trỏ • 3: Giữa • 4: Áp út • 5: Út</div>
+                        <div class="mini-hand-box" style="color:#0f766e;text-align:right;">
+                            <div>
+                                <div style="font-size:10px;text-transform:uppercase;opacity:0.75;">Tay phải (Sol)</div>
+                                <div style="font-size:12px;font-weight:800;">${fmtNotes(activeByHand.rh || [])}</div>
+                            </div>
+                            ${makeSvg("rh")}
+                        </div>
+                    `;
                 },
 
                 saveCurrentSheetToLibrary(sheetObj, toastMsg = "Đã lưu bản nhạc vào Thư viện & đồng bộ Cloud!") {
@@ -9171,9 +10016,11 @@
                         const curRelTick = elapsedMs / this.msPerTick;
 
                         if (curRelTick < 0) {
-                            const beatIdx = Math.min(tsSpec.beatsPerBar, Math.max(1, Math.floor((curRelTick + barTicks) / tsSpec.beatTicks) + 1));
-                            const fb = document.getElementById("studioFeedbackEl");
-                            if (fb) fb.textContent = "⏳ Đếm vào: " + beatIdx + " / " + tsSpec.beatsPerBar + "...";
+                            if (mode !== "playback") {
+                                const beatIdx = Math.min(tsSpec.beatsPerBar, Math.max(1, Math.floor((curRelTick + barTicks) / tsSpec.beatTicks) + 1));
+                                const fb = document.getElementById("studioFeedbackEl");
+                                if (fb) fb.textContent = "⏳ Đếm vào: " + beatIdx + " / " + tsSpec.beatsPerBar + "...";
+                            }
                         } else {
                             if (this.phase === "countin") {
                                 this.phase = "playing";
@@ -9197,6 +10044,29 @@
                                 if (sc && px > sc.scrollLeft + sc.clientWidth - 110) {
                                     sc.scrollLeft = Math.max(0, px - 140);
                                 }
+                            }
+
+                            // Đồng bộ phím đàn ảo + mô phỏng 2 bàn tay theo đúng trường độ nốt (có khe nháy nhẹ khi lặp nốt giống nhau)
+                            if (this.showVk && (mode === "playback" || mode === "full")) {
+                                const gapVisTicks = Math.min(2.2, 32 / Math.max(10, this.msPerTick));
+                                const lookAheadTicks = tsSpec.beatTicks * 0.52;
+                                const activeVis = [];
+                                const upcomingVis = [];
+                                this.getActiveStaves().forEach(sk => {
+                                    const arr = this.currentSheet.tracks[sk] || [];
+                                    for (let i = 0; i < arr.length; i++) {
+                                        const ev = arr[i];
+                                        if (ev.isRest || ev.midi === null) continue;
+                                        if (ev.startTick < startTick || ev.startTick >= endTick) continue;
+                                        const evEnd = ev.startTick + Math.max(1.5, ev.durTicks - gapVisTicks);
+                                        if (absTick >= ev.startTick && absTick < evEnd) {
+                                            activeVis.push({ midi: ev.midi, staffKey: sk, finger: ev.finger || null });
+                                        } else if (ev.startTick > absTick && ev.startTick <= absTick + lookAheadTicks) {
+                                            upcomingVis.push({ midi: ev.midi, staffKey: sk });
+                                        }
+                                    }
+                                });
+                                this.updateKeyboardAndHands(activeVis, upcomingVis);
                             }
 
                             if (mode === "rhythm" || mode === "full") {
@@ -9343,6 +10213,7 @@
                                 this.feedbackType = "ok";
                             }
                             this.renderStudioSvgOnly();
+                            this.syncWaitModeHands();
                             const fb = document.getElementById("studioFeedbackEl");
                             if (fb) { fb.className = "feedback-banner " + this.feedbackType; fb.textContent = this.feedbackText; }
                         } else {
@@ -9528,7 +10399,7 @@
                             gTrack.appendChild(C.createSvgEl("line", { x1: bx, y1: topY, x2: bx, y2: botY, stroke: "#334155", "stroke-width": isFinal ? 3 : 1.3 }));
                             if (isFinal) gTrack.appendChild(C.createSvgEl("line", { x1: bx - 5, y1: topY, x2: bx - 5, y2: botY, stroke: "#334155", "stroke-width": 1.2 }));
                             if (sk === "treble" && b < bars) {
-                                const bt = C.createSvgEl("text", { x: bx + 6, y: topY - 12, fill: "#64748b", "font-family": C.FONT_STACK, "font-size": 10, "font-weight": 800 });
+                                const bt = C.createSvgEl("text", { x: bx + 3, y: topY - 22, fill: "#64748b", "font-family": C.FONT_STACK, "font-size": 10, "font-weight": 800 });
                                 bt.textContent = "Ô " + (b + 1);
                                 gTrack.appendChild(bt);
                             }
@@ -9618,16 +10489,37 @@
                                 }
                             }
 
+                            // Số ngón tay (1–5) trên khuôn nhạc (Tay phải phía trên, Tay trái phía dưới)
+                            if (this.showSheetFingering && ev.finger >= 1 && ev.finger <= 5) {
+                                const isManualF = ev.fingerManual >= 1 && ev.fingerManual <= 5;
+                                const fCol = sk === "treble" ? "#0f766e" : "#6d28d9";
+                                const fy = sk === "treble"
+                                    ? Math.min(topY - 4, cy - (rel < 4 && !isWhole ? 33 : 13))
+                                    : Math.max(botY + 15, cy + (rel >= 4 && !isWhole ? 37 : 18));
+                                const ft = C.createSvgEl("text", {
+                                    x: cx, y: fy, fill: fCol,
+                                    "font-family": C.FONT_STACK,
+                                    "font-size": isManualF ? 11.5 : 10.5,
+                                    "font-weight": isManualF ? 900 : 800,
+                                    "text-anchor": "middle"
+                                });
+                                ft.textContent = String(ev.finger);
+                                gN.appendChild(ft);
+                                if (isManualF) {
+                                    gN.appendChild(C.createSvgEl("line", { x1: cx - 4, y1: fy + 2, x2: cx + 4, y2: fy + 2, stroke: fCol, "stroke-width": 1.3 }));
+                                }
+                            }
+
                             // Nhãn ms lệch nhịp hoặc cờ nhả sớm
                             if (ev._grade && ev._grade !== "pending" && ev._offsetMs !== null) {
                                 const s = Math.round(ev._offsetMs);
                                 const txt = ev._wrongPitch ? "Sai nốt" : ((s > 0 ? "+" : "") + s + "ms");
-                                const lb = C.createSvgEl("text", { x: cx, y: topY - 2, fill: fillCol, "font-family": C.FONT_STACK, "font-size": 8.5, "font-weight": 800, "text-anchor": "middle" });
+                                const lb = C.createSvgEl("text", { x: cx, y: topY - 14, fill: fillCol, "font-family": C.FONT_STACK, "font-size": 8.5, "font-weight": 800, "text-anchor": "middle" });
                                 lb.textContent = txt;
                                 gN.appendChild(lb);
                             }
                             if (ev._durFlag === "short") {
-                                const lb2 = C.createSvgEl("text", { x: cx, y: botY + 14, fill: "#b45309", "font-family": C.FONT_STACK, "font-size": 8, "font-weight": 800, "text-anchor": "middle" });
+                                const lb2 = C.createSvgEl("text", { x: cx, y: botY + 25, fill: "#b45309", "font-family": C.FONT_STACK, "font-size": 8, "font-weight": 800, "text-anchor": "middle" });
                                 lb2.textContent = "Nhả sớm";
                                 gN.appendChild(lb2);
                             }
@@ -9656,6 +10548,7 @@
                                     const onUp = () => {
                                         window.removeEventListener("pointermove", onMove);
                                         window.removeEventListener("pointerup", onUp);
+                                        if (moved) applyAutoFingeringToSheet(this.currentSheet, this.handSize, false);
                                         this.render();
                                     };
                                     window.addEventListener("pointermove", onMove);
@@ -9774,13 +10667,13 @@
                     const list = this.ensureSeededLibrary();
 
                     let html = `
-                        <div class="card" style="gap:10px;">
-                            <div class="card-title" style="flex-wrap:wrap;">
-                                <span>📄 Thư Viện Sheet Nhạc, Quét Ảnh/PDF &amp; Tập Đàn MIDI (${list.length} bài)</span>
+                        <div class="card" style="padding:7px 12px;gap:6px;flex-shrink:0;">
+                            <div class="card-title" style="flex-wrap:wrap;font-size:12.5px;">
+                                <span>📄 Sheet Nhạc &amp; Tập Đàn MIDI (${list.length} bài)</span>
                                 <div class="pill-row">
-                                    <button type="button" class="opt-btn ${this.subView === "library" ? "selected-blue" : ""}" data-shview="library">📚 Thư viện &amp; Bộ đề (${list.length})</button>
-                                    <button type="button" class="opt-btn ${this.subView === "scanner" ? "selected-blue" : ""}" data-shview="scanner">📷 Quét / Nhập Sheet mới</button>
-                                    ${this.currentSheet ? `<button type="button" class="opt-btn ${this.subView === "studio" ? "selected-blue" : ""}" data-shview="studio">🎹 Đang mở: ${this.currentSheet.title.slice(0, 26)}</button>` : ""}
+                                    <button type="button" class="opt-btn ${this.subView === "library" ? "selected-blue" : ""}" data-shview="library" style="padding:4px 9px;font-size:11px;">📚 Thư viện (${list.length})</button>
+                                    <button type="button" class="opt-btn ${this.subView === "scanner" ? "selected-blue" : ""}" data-shview="scanner" style="padding:4px 9px;font-size:11px;">📷 Quét / Nhập</button>
+                                    ${this.currentSheet ? `<button type="button" class="opt-btn ${this.subView === "studio" ? "selected-blue" : ""}" data-shview="studio" style="padding:4px 9px;font-size:11px;">🎹 ${this.currentSheet.title.slice(0, 24)}</button>` : ""}
                                 </div>
                             </div>
                         </div>
@@ -9800,10 +10693,11 @@
                             const vkHost = document.getElementById("studioVkHost");
                             if (vkHost && window.MiraCore) {
                                 window.MiraCore.buildPianoKeyboardInto(
-                                    vkHost, null, false, "all", "sharp", 60,
+                                    vkHost, null, false, "all", "sharp", this.getSheetCenterMidi(),
                                     (m) => this.handleMidiNoteOn(m, 90, performance.now(), false),
                                     (m) => this.handleMidiNoteOff(m, performance.now())
                                 );
+                                this.initStudioVkVisuals(vkHost);
                             }
                         }
                     }
@@ -9852,18 +10746,22 @@
                 },
 
                 renderScannerView() {
-                    const keyVal = window.MiraCore ? window.MiraCore.getGeminiKey() : "";
+                    const hasSavedKey = Boolean(window.MiraCore && window.MiraCore.getGeminiKey());
+                    const elapsedSec = this.scanBusy && this.scanStartedAt ? Math.max(0, Math.floor((Date.now() - this.scanStartedAt) / 1000)) : 0;
                     return `
                         <div class="setup-grid">
-                            <!-- CỘT TRÁI: TẢI FILE NHẠC / ẢNH / PDF -->
+                            <!-- CỘT TRÁI: TẢI FILE NHẠC / ẢNH / PDF / DÁN ẢNH -->
                             <div class="card">
-                                <div class="card-title"><span>1. Nạp Sheet Nhạc (Ảnh / PDF / MusicXML / MXL / MIDI)</span></div>
+                                <div class="card-title">
+                                    <span>1. Nạp Sheet Nhạc (Ảnh / PDF / MusicXML / MXL / MIDI)</span>
+                                    <button type="button" id="btnPasteImage" class="opt-btn selected-blue" style="padding:4px 10px;font-size:11px;" title="Dán hình ảnh bản nhạc trực tiếp từ Clipboard (Ctrl+V)">📋 Dán ảnh (Ctrl+V)</button>
+                                </div>
                                 <div id="sheetDropzone" class="dropzone">
-                                    <div style="font-size:26px;margin-bottom:4px;">📂</div>
-                                    <div style="font-size:13px;font-weight:800;color:#0369a1;">Chạm để chọn hoặc kéo thả file vào đây</div>
-                                    <div style="font-size:11.5px;color:#475569;margin-top:4px;">
+                                    <div style="font-size:24px;margin-bottom:3px;">📂</div>
+                                    <div style="font-size:13px;font-weight:800;color:#0369a1;">Chạm chọn file, kéo thả hoặc nhấn <strong>Ctrl+V</strong> để dán ảnh chụp sheet</div>
+                                    <div style="font-size:11px;color:#475569;margin-top:4px;">
                                         • <strong>Chạy Offline 100% (không cần API Key):</strong> <code>.musicxml</code>, <code>.xml</code>, <code>.mxl</code>, <code>.mid</code>, <code>.midi</code><br>
-                                        • <strong>Quét AI (Gemini Vision):</strong> 1 hoặc nhiều ảnh <code>JPG/PNG</code> hoặc file <code>PDF</code>
+                                        • <strong>Quét AI (Gemini Vision):</strong> 1 hoặc nhiều ảnh <code>JPG/PNG</code> (chọn file hoặc dán trực tiếp) hoặc file <code>PDF</code>
                                     </div>
                                     <input type="file" id="sheetFileInput" multiple accept=".jpg,.jpeg,.png,.webp,.pdf,.musicxml,.xml,.mxl,.mid,.midi" class="hidden">
                                 </div>
@@ -9886,21 +10784,30 @@
                                 ` : ""}
 
                                 <div style="border-top:1px solid var(--border);padding-top:10px;display:flex;flex-direction:column;gap:8px;">
-                                    <span class="field-label">Gemini API Key cá nhân (chỉ cần khi quét Ảnh / PDF — tự lưu &amp; đồng bộ tài khoản)</span>
+                                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                                        <span class="field-label">Gemini API Key cá nhân (ẩn hoàn toàn — chỉ dùng khi quét Ảnh / PDF)</span>
+                                        ${hasSavedKey ? `<span style="font-size:11px;font-weight:800;color:#15803d;background:#dcfce7;padding:2px 8px;border-radius:999px;">🔒 Đã lưu an toàn</span>` : ""}
+                                    </div>
                                     <div style="display:flex;gap:6px;">
-                                        <input type="${this.showApiKey ? "text" : "password"}" id="inpGeminiKey" class="input-full" placeholder="AIzaSy..." value="${keyVal.replace(/"/g, "&quot;")}" autocomplete="off">
-                                        <button type="button" id="btnToggleKeyVis" class="opt-btn" style="flex-shrink:0;">${this.showApiKey ? "🙈" : "👁"}</button>
+                                        <input type="password" id="inpGeminiKey" class="input-full" placeholder="${hasSavedKey ? "•••••••••••••••••••••••• (Đã lưu — nhập key mới để thay)" : "Nhập Gemini API Key (AIzaSy...)..."}" value="" autocomplete="new-password" spellcheck="false">
                                         <button type="button" id="btnSaveGeminiKey" class="opt-btn selected" style="flex-shrink:0;">Lưu Key</button>
+                                        ${hasSavedKey ? `<button type="button" id="btnClearGeminiKey" class="opt-btn" style="flex-shrink:0;color:#b91c1c;">Xóa</button>` : ""}
                                     </div>
-                                    <div class="pill-row">
-                                        <span class="field-label">Model Gemini Vision:</span>
-                                        <button type="button" class="opt-btn ${this.scanModel === "gemini-2.5-flash" ? "selected-dark" : ""}" data-gmodel="gemini-2.5-flash">gemini-2.5-flash</button>
-                                        <button type="button" class="opt-btn ${this.scanModel === "gemini-2.0-flash" ? "selected-dark" : ""}" data-gmodel="gemini-2.0-flash">gemini-2.0-flash</button>
+                                    <div style="font-size:11px;color:#475569;background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:6px 9px;line-height:1.45;">
+                                        🤖 <strong>Tự chọn AI tối ưu:</strong> Tự động chạy từ model chính xác nhất (<strong>2.5 Pro</strong>) → cân bằng nhanh (<strong>2.5 Flash</strong> → <strong>2.0 Flash</strong>) nếu quá tải hoặc lỗi.
                                     </div>
-                                    <button type="button" id="btnRunGeminiScan" class="btn-start-big" style="background:linear-gradient(135deg,#0284c7,#2563eb);" ${(!this.stagedFiles.length || this.scanBusy) ? "disabled" : ""}>
-                                        ${this.scanBusy ? "⏳ Đang phân tích bản nhạc bằng Gemini Vision..." : ("✨ Quét " + this.stagedFiles.length + " trang bằng Gemini Vision")}
-                                    </button>
-                                    ${this.scanStatus ? `<div style="font-size:12px;font-weight:700;color:#0369a1;background:#f0f9ff;border:1px solid #bae6fd;border-radius:9px;padding:8px 10px;">${this.scanStatus}</div>` : ""}
+                                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                                        <button type="button" id="btnRunGeminiScan" class="btn-start-big" style="flex:1;background:linear-gradient(135deg,#0284c7,#2563eb);" ${(!this.stagedFiles.length || this.scanBusy) ? "disabled" : ""}>
+                                            ${this.scanBusy
+                                                ? ("⏳ Đang quét (" + (this.scanActiveModel || "AI") + " • " + elapsedSec + "s)...")
+                                                : ("✨ Quét " + this.stagedFiles.length + " trang bằng Gemini AI")}
+                                        </button>
+                                        ${this.scanBusy ? `
+                                            ${!this.scanActiveFast ? `<button type="button" id="btnForceFastScan" class="opt-btn selected-amber" style="padding:8px 12px;font-weight:800;">⚡ Ép chạy nhanh hơn</button>` : ""}
+                                            <button type="button" id="btnCancelScan" class="opt-btn" style="padding:8px 10px;color:#b91c1c;">✕ Hủy</button>
+                                        ` : ""}
+                                    </div>
+                                    ${this.scanStatus ? `<div id="scanStatusBox" style="font-size:12px;font-weight:700;color:#0369a1;background:#f0f9ff;border:1px solid #bae6fd;border-radius:9px;padding:8px 10px;">${this.scanStatus}</div>` : ""}
                                 </div>
                             </div>
 
@@ -9964,106 +10871,127 @@
                     const C = window.MiraCore;
 
                     return `
-                        <!-- THANH ĐIỀU KHIỂN STUDIO -->
-                        <div class="studio-toolbar-card">
-                            <input type="text" id="inpStudioTitle" class="input-full" style="width:210px;height:30px;font-size:12.5px;font-weight:800;" value="${sh.title.replace(/"/g, "&quot;")}">
-                            <select id="selStudioTs" class="num-input" style="width:62px;">
-                                ${["2/4","3/4","4/4","2/2","6/8"].map(ts => `<option value="${ts}" ${sh.timeSig === ts ? "selected" : ""}>${ts}</option>`).join("")}
-                            </select>
-                            <label style="display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;">
-                                BPM <input type="number" id="inpStudioBpm" class="num-input" min="36" max="200" value="${sh.bpm}">
-                            </label>
-
-                            <div class="pill-row">
-                                ${[50, 75, 100, 125].map(p => `<button type="button" class="opt-btn ${this.speedPct === p ? "selected-dark" : ""}" data-spct="${p}" style="padding:4px 7px;font-size:11px;">${p}%</button>`).join("")}
-                            </div>
-
-                            <div class="pill-row">
-                                <button type="button" class="opt-btn ${this.handFilter === "treble" ? "selected" : ""}" data-shhand="treble" style="padding:4px 8px;font-size:11px;">Tay phải (Sol)</button>
-                                <button type="button" class="opt-btn ${this.handFilter === "bass" ? "selected" : ""}" data-shhand="bass" style="padding:4px 8px;font-size:11px;">Tay trái (Fa)</button>
-                                <button type="button" class="opt-btn ${this.handFilter === "both" ? "selected" : ""}" data-shhand="both" style="padding:4px 8px;font-size:11px;">👐 Cả 2 tay</button>
-                            </div>
-
-                            <div class="pill-row" style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:3px 7px;">
-                                <label class="check-row" style="font-size:11px;font-weight:800;color:#0369a1;">
-                                    <input type="checkbox" id="chkAbLoop" ${this.abEnabled ? "checked" : ""}> A–B Loop
-                                </label>
-                                <span style="font-size:11px;">Ô</span>
-                                <input type="number" id="inpAbA" class="num-input" style="width:46px;height:24px;" min="1" max="${sh.bars}" value="${this.abStartBar}">
-                                <span style="font-size:11px;">→</span>
-                                <input type="number" id="inpAbB" class="num-input" style="width:46px;height:24px;" min="1" max="${sh.bars}" value="${this.abEndBar}">
-                            </div>
-
-                            <button type="button" id="btnStudioSave" class="opt-btn selected" style="margin-left:auto;">💾 Lưu Sheet</button>
-                        </div>
-
-                        <!-- CHỌN CHẾ ĐỘ STUDIO (SỬA / NGHE THỬ / WAIT / RHYTHM / FULL PLAY) -->
-                        <div class="studio-toolbar-card" style="justify-content:space-between;">
-                            <div class="pill-row">
-                                <button type="button" class="opt-btn ${this.studioMode === "edit" ? "selected-blue" : ""}" data-smode="edit">✏ Sửa Sheet</button>
-                                <button type="button" class="opt-btn ${this.studioMode === "playback" ? "selected-indigo" : ""}" data-smode="playback">🔊 Nghe thử</button>
-                                <button type="button" class="opt-btn ${this.studioMode === "wait" ? "selected" : ""}" data-smode="wait">🎯 Wait Mode (Thuộc nốt)</button>
-                                <button type="button" class="opt-btn ${this.studioMode === "rhythm" ? "selected-amber" : ""}" data-smode="rhythm">🥁 Rhythm-only</button>
-                                <button type="button" class="opt-btn ${this.studioMode === "full" ? "selected-red" : ""}" data-smode="full">⚡ Full Play (Nốt+Nhịp)</button>
-                            </div>
-                            <div class="pill-row">
-                                ${this.studioMode !== "edit" ? `
-                                    <label class="check-row" style="font-size:11px;"><input type="checkbox" id="chkStudioMetro" ${this.metroOn ? "checked" : ""}> Metronome</label>
-                                    <button type="button" id="btnStudioGo" class="btn-start-big" style="padding:6px 16px;font-size:12.5px;">${this.running ? "⏹ Dừng" : "▶ Bắt đầu"}</button>
-                                ` : `
-                                    <button type="button" id="btnAddBar" class="opt-btn">+ Thêm ô nhịp</button>
-                                    <button type="button" id="btnToggleMidiCompose" class="opt-btn ${this.midiInputCompose ? "selected-amber" : ""}">🎹 Nhập nốt bằng MIDI: ${this.midiInputCompose ? "BẬT" : "Tắt"}</button>
-                                `}
-                                <button type="button" id="btnStudioToggleVk" class="opt-btn ${this.showVk ? "selected-dark" : ""}">⌨ Phím ảo</button>
-                                <button type="button" id="btnStudioJumpNotes" class="opt-btn">⚡ Test nốt</button>
-                                <button type="button" id="btnStudioJumpSyms" class="opt-btn">🎼 Test ký hiệu</button>
-                            </div>
-                        </div>
-
-                        <!-- BẢNG CHỈNH SỬA NỐT TRỰC TIẾP (KHI Ở CHẾ ĐỘ EDIT) -->
-                        ${this.studioMode === "edit" ? `
-                            <div class="studio-toolbar-card" style="background:#f8fafc;gap:8px 12px;">
-                                ${selEv ? `
-                                    <span style="font-size:12px;font-weight:800;color:#0369a1;">Đang chọn (${this.selStaff === "treble" ? "Khóa Sol" : "Khóa Fa"}): ${selEv.isRest ? "Dấu lặng" : C.getNoteByMidi(selEv.midi).label}</span>
-                                    ${!selEv.isRest ? `
-                                        <button type="button" id="btnNoteUp" class="opt-btn">▲ +1 nửa cung</button>
-                                        <button type="button" id="btnNoteDown" class="opt-btn">▼ -1 nửa cung</button>
-                                    ` : ""}
-                                    <div class="pill-row">
-                                        ${[[48,"Tròn"],[24,"Trắng"],[18,"Đen."],[12,"Đen"],[6,"Đơn"],[3,"Kép"]].map(([d, l]) =>
-                                            `<button type="button" class="opt-btn ${selEv.durTicks === d ? "selected-dark" : ""}" data-edur="${d}" style="padding:3px 7px;font-size:11px;">${l}</button>`
+                        <!-- THANH ĐIỀU KHIỂN STUDIO THU GỌN (1 KHỐI 2 HÀNG MỎNG) -->
+                        <div class="studio-compact-bar">
+                            <!-- Hàng 1: Chế độ tập + Bắt đầu + Điều khiển nhanh -->
+                            <div class="studio-compact-row" style="justify-content:space-between;">
+                                <div class="pill-row">
+                                    <button type="button" class="opt-btn ${this.studioMode === "edit" ? "selected-blue" : ""}" data-smode="edit" style="padding:4px 8px;font-size:11px;">✏ Sửa</button>
+                                    <button type="button" class="opt-btn ${this.studioMode === "playback" ? "selected-indigo" : ""}" data-smode="playback" style="padding:4px 8px;font-size:11px;">🔊 Nghe thử</button>
+                                    <button type="button" class="opt-btn ${this.studioMode === "wait" ? "selected" : ""}" data-smode="wait" style="padding:4px 8px;font-size:11px;">🎯 Wait</button>
+                                    <button type="button" class="opt-btn ${this.studioMode === "rhythm" ? "selected-amber" : ""}" data-smode="rhythm" style="padding:4px 8px;font-size:11px;">🥁 Nhịp</button>
+                                    <button type="button" class="opt-btn ${this.studioMode === "full" ? "selected-red" : ""}" data-smode="full" style="padding:4px 8px;font-size:11px;">⚡ Full</button>
+                                    <span class="studio-compact-sep"></span>
+                                    ${this.studioMode !== "edit" ? `
+                                        <label class="check-row" style="font-size:11px;"><input type="checkbox" id="chkStudioMetro" ${this.metroOn ? "checked" : ""}> Metro</label>
+                                        <button type="button" id="btnStudioGo" class="btn-start-big" style="padding:4px 14px;font-size:12px;">${this.running ? "⏹ Dừng" : "▶ Bắt đầu"}</button>
+                                    ` : `
+                                        <button type="button" id="btnAddBar" class="opt-btn" style="padding:4px 8px;font-size:11px;">+ Ô nhịp</button>
+                                        <button type="button" id="btnToggleMidiCompose" class="opt-btn ${this.midiInputCompose ? "selected-amber" : ""}" style="padding:4px 8px;font-size:11px;">🎹 MIDI: ${this.midiInputCompose ? "BẬT" : "Tắt"}</button>
+                                        <button type="button" id="btnAutoRefinger" class="opt-btn" style="padding:4px 8px;font-size:11px;" title="Tự động xếp lại ngón 1–5 cho toàn bộ bài theo cỡ tay">✨ Xếp ngón</button>
+                                    `}
+                                </div>
+                                <div class="pill-row">
+                                    <button type="button" id="btnToggleSheetFingering" class="opt-btn ${this.showSheetFingering ? "selected" : ""}" style="padding:4px 8px;font-size:11px;" title="Hiện / ẩn số ngón tay 1–5 trên khuôn nhạc">🔢 Ngón</button>
+                                    <div class="pill-row" style="background:#f1f5f9;border:1px solid var(--border);border-radius:7px;padding:1px 2px;gap:2px;" title="Chế độ hiển thị bàn tay mô phỏng trên phím ảo">
+                                        <span style="font-size:10.5px;font-weight:800;color:#475569;padding:0 3px;">🖐</span>
+                                        ${[["overlay","Trên phím"],["mini","Mini"],["numbers","Chỉ số"],["off","Tắt"]].map(([hm, lbl]) =>
+                                            `<button type="button" class="opt-btn ${this.handDisplayMode === hm ? "selected-dark" : ""}" data-hmode="${hm}" style="padding:2px 6px;font-size:10.5px;border:none;">${lbl}</button>`
                                         ).join("")}
                                     </div>
-                                    <button type="button" id="btnToggleRest" class="opt-btn">${selEv.isRest ? "Đổi thành Nốt" : "Đổi thành Lặng"}</button>
-                                    <button type="button" id="btnDelNote" class="opt-btn selected-red">🗑 Xóa</button>
-                                ` : `
-                                    <span style="font-size:11.5px;color:#475569;">💡 <strong>Chạm vào nốt</strong> để sửa, hoặc <strong>kéo nốt lên/xuống</strong> trực tiếp trên khuôn để đổi cao độ.</span>
-                                `}
-                                <div class="pill-row" style="margin-left:auto;border-left:1px solid var(--border);padding-left:10px;">
-                                    <span style="font-size:11px;font-weight:800;color:#334155;">+ Thêm nốt:</span>
-                                    <select id="selAddStaff" class="num-input" style="width:76px;">
-                                        <option value="treble" ${this.addStaff === "treble" ? "selected" : ""}>Khóa Sol</option>
-                                        <option value="bass" ${this.addStaff === "bass" ? "selected" : ""}>Khóa Fa</option>
-                                    </select>
-                                    <input type="number" id="inpAddBar" class="num-input" style="width:48px;" min="1" max="${sh.bars}" value="${this.addBar}" title="Ô nhịp">
-                                    <input type="number" id="inpAddBeat" class="num-input" style="width:48px;" min="1" max="8" step="0.5" value="${this.addBeat}" title="Phách">
-                                    <select id="selAddDur" class="num-input" style="width:68px;">
-                                        ${[[48,"Tròn"],[24,"Trắng"],[18,"Đen."],[12,"Đen"],[6,"Đơn"],[3,"Kép"]].map(([d, l]) => `<option value="${d}" ${this.addDur === d ? "selected" : ""}>${l}</option>`).join("")}
-                                    </select>
-                                    <select id="selAddPitch" class="num-input" style="width:68px;">
-                                        ${Array.from({ length: 49 }, (_, i) => 36 + i).map(m => `<option value="${m}" ${this.addMidi === m ? "selected" : ""}>${C.getNoteByMidi(m).label}</option>`).join("")}
-                                    </select>
-                                    <button type="button" id="btnAddNoteConfirm" class="opt-btn selected">+ Thêm</button>
+                                    <div class="pill-row" style="background:#f8fafc;border:1px solid var(--border);border-radius:7px;padding:1px 2px;gap:2px;" title="Cỡ bàn tay cho thuật toán tự xếp ngón">
+                                        ${[["small","S"],["medium","M"],["large","L"]].map(([hs, lbl]) =>
+                                            `<button type="button" class="opt-btn ${this.handSize === hs ? "selected-indigo" : ""}" data-hsize="${hs}" style="padding:2px 5px;font-size:10.5px;border:none;">${lbl}</button>`
+                                        ).join("")}
+                                    </div>
+                                    <button type="button" id="btnStudioToggleVk" class="opt-btn ${this.showVk ? "selected-dark" : ""}" style="padding:4px 8px;font-size:11px;">⌨ Phím</button>
+                                    <button type="button" id="btnStudioJumpNotes" class="opt-btn" style="padding:4px 7px;font-size:11px;" title="Test đọc nốt riêng của bài này">⚡ Nốt</button>
+                                    <button type="button" id="btnStudioJumpSyms" class="opt-btn" style="padding:4px 7px;font-size:11px;" title="Test ký hiệu riêng của bài này">🎼 Ký hiệu</button>
+                                    <button type="button" id="btnStudioSave" class="opt-btn selected" style="padding:4px 9px;font-size:11px;">💾 Lưu</button>
                                 </div>
                             </div>
-                        ` : ""}
+
+                            <!-- Hàng 2: Thông số bài + Tốc độ + Tay + A-B Loop -->
+                            <div class="studio-compact-row" style="border-top:1px solid #f1f5f9;padding-top:4px;">
+                                <input type="text" id="inpStudioTitle" class="input-full" style="width:170px;height:26px;font-size:11.5px;font-weight:800;padding:0 7px;" value="${sh.title.replace(/"/g, "&quot;")}">
+                                <select id="selStudioTs" class="num-input" style="width:54px;height:26px;font-size:11px;padding:0 4px;">
+                                    ${["2/4","3/4","4/4","2/2","6/8"].map(ts => `<option value="${ts}" ${sh.timeSig === ts ? "selected" : ""}>${ts}</option>`).join("")}
+                                </select>
+                                <label style="display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;">
+                                    BPM <input type="number" id="inpStudioBpm" class="num-input" style="width:50px;height:26px;font-size:11px;padding:0 5px;" min="36" max="200" value="${sh.bpm}">
+                                </label>
+                                <div class="pill-row">
+                                    ${[50, 75, 100, 125].map(p => `<button type="button" class="opt-btn ${this.speedPct === p ? "selected-dark" : ""}" data-spct="${p}" style="padding:3px 6px;font-size:10.5px;">${p}%</button>`).join("")}
+                                </div>
+                                <div class="pill-row">
+                                    <button type="button" class="opt-btn ${this.handFilter === "treble" ? "selected" : ""}" data-shhand="treble" style="padding:3px 7px;font-size:10.5px;">Phải (Sol)</button>
+                                    <button type="button" class="opt-btn ${this.handFilter === "bass" ? "selected" : ""}" data-shhand="bass" style="padding:3px 7px;font-size:10.5px;">Trái (Fa)</button>
+                                    <button type="button" class="opt-btn ${this.handFilter === "both" ? "selected" : ""}" data-shhand="both" style="padding:3px 7px;font-size:10.5px;">👐 2 tay</button>
+                                </div>
+                                <div class="pill-row" style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:7px;padding:1px 6px;margin-left:auto;">
+                                    <label class="check-row" style="font-size:10.5px;font-weight:800;color:#0369a1;">
+                                        <input type="checkbox" id="chkAbLoop" ${this.abEnabled ? "checked" : ""}> A–B
+                                    </label>
+                                    <input type="number" id="inpAbA" class="num-input" style="width:40px;height:22px;font-size:11px;padding:0 4px;" min="1" max="${sh.bars}" value="${this.abStartBar}">
+                                    <span style="font-size:10.5px;">→</span>
+                                    <input type="number" id="inpAbB" class="num-input" style="width:40px;height:22px;font-size:11px;padding:0 4px;" min="1" max="${sh.bars}" value="${this.abEndBar}">
+                                </div>
+                            </div>
+
+                            <!-- Hàng 3 (chỉ hiện khi ở chế độ Sửa Sheet): Chỉnh cao độ, trường độ, ngón tay & thêm nốt -->
+                            ${this.studioMode === "edit" ? `
+                                <div class="studio-compact-row" style="border-top:1px solid var(--border);padding-top:5px;background:#f8fafc;margin:2px -10px -6px;padding:5px 10px 6px;border-radius:0 0 10px 10px;">
+                                    ${selEv ? `
+                                        <span style="font-size:11.5px;font-weight:800;color:#0369a1;">${this.selStaff === "treble" ? "Sol" : "Fa"}: ${selEv.isRest ? "Lặng" : C.getNoteByMidi(selEv.midi).label}</span>
+                                        ${!selEv.isRest ? `
+                                            <button type="button" id="btnNoteUp" class="opt-btn" style="padding:2px 7px;font-size:11px;">▲</button>
+                                            <button type="button" id="btnNoteDown" class="opt-btn" style="padding:2px 7px;font-size:11px;">▼</button>
+                                        ` : ""}
+                                        <div class="pill-row">
+                                            ${[[48,"Tròn"],[24,"Trắng"],[18,"Đen."],[12,"Đen"],[6,"Đơn"],[3,"Kép"]].map(([d, l]) =>
+                                                `<button type="button" class="opt-btn ${selEv.durTicks === d ? "selected-dark" : ""}" data-edur="${d}" style="padding:2px 6px;font-size:10.5px;">${l}</button>`
+                                            ).join("")}
+                                        </div>
+                                        ${!selEv.isRest ? `
+                                            <div class="pill-row" style="border-left:1px solid var(--border);padding-left:6px;">
+                                                <span style="font-size:10.5px;font-weight:800;color:#475569;">Ngón:</span>
+                                                <button type="button" class="opt-btn ${selEv.fingerManual === undefined ? "selected" : ""}" data-efinger="auto" style="padding:2px 5px;font-size:10.5px;">Tự</button>
+                                                ${[1,2,3,4,5].map(f =>
+                                                    `<button type="button" class="opt-btn ${selEv.fingerManual === f ? "selected-indigo" : ""}" data-efinger="${f}" style="padding:2px 6px;font-size:10.5px;">${f}</button>`
+                                                ).join("")}
+                                                <button type="button" class="opt-btn ${selEv.fingerManual === 0 ? "selected-dark" : ""}" data-efinger="0" style="padding:2px 5px;font-size:10.5px;">Ẩn</button>
+                                            </div>
+                                        ` : ""}
+                                        <button type="button" id="btnToggleRest" class="opt-btn" style="padding:2px 7px;font-size:10.5px;">${selEv.isRest ? "→ Nốt" : "→ Lặng"}</button>
+                                        <button type="button" id="btnDelNote" class="opt-btn selected-red" style="padding:2px 7px;font-size:10.5px;">🗑</button>
+                                    ` : `
+                                        <span style="font-size:11px;color:#475569;">💡 Chạm nốt để sửa cao độ/trường độ/ngón tay, hoặc kéo dọc trên khuôn.</span>
+                                    `}
+                                    <div class="pill-row" style="margin-left:auto;border-left:1px solid var(--border);padding-left:8px;">
+                                        <select id="selAddStaff" class="num-input" style="width:66px;height:24px;font-size:10.5px;padding:0 3px;">
+                                            <option value="treble" ${this.addStaff === "treble" ? "selected" : ""}>Sol</option>
+                                            <option value="bass" ${this.addStaff === "bass" ? "selected" : ""}>Fa</option>
+                                        </select>
+                                        <input type="number" id="inpAddBar" class="num-input" style="width:40px;height:24px;font-size:10.5px;padding:0 4px;" min="1" max="${sh.bars}" value="${this.addBar}" title="Ô nhịp">
+                                        <input type="number" id="inpAddBeat" class="num-input" style="width:40px;height:24px;font-size:10.5px;padding:0 4px;" min="1" max="8" step="0.5" value="${this.addBeat}" title="Phách">
+                                        <select id="selAddDur" class="num-input" style="width:58px;height:24px;font-size:10.5px;padding:0 3px;">
+                                            ${[[48,"Tròn"],[24,"Trắng"],[18,"Đen."],[12,"Đen"],[6,"Đơn"],[3,"Kép"]].map(([d, l]) => `<option value="${d}" ${this.addDur === d ? "selected" : ""}>${l}</option>`).join("")}
+                                        </select>
+                                        <select id="selAddPitch" class="num-input" style="width:58px;height:24px;font-size:10.5px;padding:0 3px;">
+                                            ${Array.from({ length: 49 }, (_, i) => 36 + i).map(m => `<option value="${m}" ${this.addMidi === m ? "selected" : ""}>${C.getNoteByMidi(m).label}</option>`).join("")}
+                                        </select>
+                                        <button type="button" id="btnAddNoteConfirm" class="opt-btn selected" style="padding:2px 8px;font-size:10.5px;">+ Nốt</button>
+                                    </div>
+                                </div>
+                            ` : ""}
+                        </div>
 
                         <!-- KHUNG BẢN NHẠC 2 KHUÔN TƯƠNG TÁC -->
                         <div id="studioScrollEl" class="studio-scroll">
                             <div id="studioSvgHost"></div>
                         </div>
 
-                        <div id="studioFeedbackEl" class="feedback-banner ${this.feedbackType}">${this.feedbackText}</div>
+                        <div id="studioFeedbackEl" class="feedback-banner ${this.feedbackType}" style="padding:5px 12px;font-size:12px;">${this.feedbackText}</div>
 
                         ${this.studioMode === "rhythm" ? `
                             <div class="tap-pad-wrap">
@@ -10074,8 +11002,9 @@
                         ${this.resultSummaryHtml}
 
                         ${this.showVk ? `
-                            <div class="card" style="padding:8px 10px;">
-                                <div id="studioVkHost" class="vk-scroll"></div>
+                            <div class="card" style="padding:6px 8px;gap:4px;flex-shrink:0;">
+                                ${this.handDisplayMode === "mini" ? `<div id="studioMiniHands" class="mini-hands-strip"></div>` : ""}
+                                <div id="studioVkHost" class="vk-scroll ${this.handDisplayMode === "overlay" ? "with-ghost-hands" : ""}"></div>
                             </div>
                         ` : ""}
                     `;
@@ -10133,7 +11062,8 @@
                         const files = Array.from(fileList || []);
                         if (!files.length) return;
                         for (const f of files) {
-                            const lower = f.name.toLowerCase();
+                            const lower = (f.name || "").toLowerCase();
+                            const mime = (f.type || "").toLowerCase();
                             try {
                                 if (lower.endsWith(".musicxml") || lower.endsWith(".xml")) {
                                     const txt = await f.text();
@@ -10153,16 +11083,17 @@
                                     this.draftExcludedKeys.clear();
                                     this.scanStatus = "✅ Đã đọc file MIDI (.mid) thành công (" + this.draftSheet.bars + " ô nhịp)!";
                                     C.showToast("Đã nhập file MIDI: " + this.draftSheet.title);
-                                } else if (lower.endsWith(".pdf")) {
+                                } else if (lower.endsWith(".pdf") || mime === "application/pdf") {
                                     const pg = await readFileAsBase64(f);
                                     this.stagedFiles.push(pg);
-                                    this.scanStatus = "📑 Đã nạp PDF '" + f.name + "'. Nhập Gemini API Key và bấm Quét để phân tích toàn bộ các trang.";
-                                } else if (/\.(jpg|jpeg|png|webp)$/i.test(lower)) {
-                                    const pg = await resizeImageToJpegBase64(f);
+                                    this.scanStatus = "📑 Đã nạp PDF '" + (f.name || "sheet.pdf") + "'. Bấm Quét để phân tích toàn bộ các trang.";
+                                } else if (/\.(jpg|jpeg|png|webp|bmp|gif)$/i.test(lower) || mime.startsWith("image/")) {
+                                    const imgFile = f.name ? f : new File([f], "anh-dan-" + (this.stagedFiles.length + 1) + ".png", { type: f.type || "image/png" });
+                                    const pg = await resizeImageToJpegBase64(imgFile);
                                     this.stagedFiles.push(pg);
-                                    this.scanStatus = "🖼 Đã nạp " + this.stagedFiles.length + " ảnh trang nhạc. Nhấn nút Quét Gemini Vision.";
+                                    this.scanStatus = "🖼 Đã nạp " + this.stagedFiles.length + " ảnh trang nhạc. Nhấn nút Quét bằng Gemini AI.";
                                 } else {
-                                    C.showToast("Định dạng chưa hỗ trợ: " + f.name);
+                                    C.showToast("Định dạng chưa hỗ trợ: " + (f.name || mime));
                                 }
                             } catch (err) {
                                 this.scanStatus = "❌ " + (err && err.message ? err.message : "Lỗi đọc file");
@@ -10171,6 +11102,7 @@
                         }
                         this.render();
                     };
+                    this._handleScannerFiles = handleFiles;
 
                     if (dz && finp) {
                         dz.addEventListener("click", () => finp.click());
@@ -10180,37 +11112,113 @@
                         finp.addEventListener("change", e => { handleFiles(e.target.files); e.target.value = ""; });
                     }
 
+                    const bPaste = root.querySelector("#btnPasteImage");
+                    if (bPaste) bPaste.addEventListener("click", async () => {
+                        if (navigator.clipboard && typeof navigator.clipboard.read === "function") {
+                            try {
+                                const clipItems = await navigator.clipboard.read();
+                                const imgFiles = [];
+                                for (const item of clipItems) {
+                                    const imgType = item.types.find(t => t.startsWith("image/"));
+                                    if (imgType) {
+                                        const blob = await item.getType(imgType);
+                                        const ext = imgType.includes("jpeg") ? "jpg" : "png";
+                                        imgFiles.push(new File([blob], "anh-dan-" + (this.stagedFiles.length + imgFiles.length + 1) + "." + ext, { type: imgType }));
+                                    }
+                                }
+                                if (imgFiles.length) {
+                                    await handleFiles(imgFiles);
+                                    C.showToast("📋 Đã dán " + imgFiles.length + " ảnh sheet nhạc!");
+                                    return;
+                                }
+                                C.showToast("Clipboard hiện chưa có hình ảnh. Hãy chụp/copy ảnh rồi nhấn Ctrl+V.");
+                                return;
+                            } catch (_) {
+                                // Fallback: hướng dẫn Ctrl+V trực tiếp
+                            }
+                        }
+                        C.showToast("Hãy nhấn trực tiếp Ctrl+V (hoặc Cmd+V) ngay trên màn hình này để dán ảnh!");
+                    });
+
                     const bClrSt = root.querySelector("#btnClearStaged");
                     if (bClrSt) bClrSt.addEventListener("click", () => { this.stagedFiles = []; this.scanStatus = ""; this.render(); });
-                    const bTogKey = root.querySelector("#btnToggleKeyVis");
-                    if (bTogKey) bTogKey.addEventListener("click", () => { this.showApiKey = !this.showApiKey; this.render(); });
+
                     const bSaveKey = root.querySelector("#btnSaveGeminiKey");
                     if (bSaveKey) bSaveKey.addEventListener("click", () => {
-                        const val = root.querySelector("#inpGeminiKey").value.trim();
+                        const inp = root.querySelector("#inpGeminiKey");
+                        const val = inp ? inp.value.trim() : "";
+                        if (!val) {
+                            C.showToast("Hãy nhập Gemini API Key mới vào ô trước khi bấm Lưu.");
+                            return;
+                        }
                         C.setGeminiKey(val);
-                        C.showToast(val ? "Đã lưu Gemini API Key & đồng bộ Cloud!" : "Đã xóa Gemini API Key.");
+                        if (inp) inp.value = "";
+                        C.showToast("🔒 Đã lưu an toàn & ẩn hoàn toàn Gemini API Key!");
+                        this.render();
                     });
-                    root.querySelectorAll("button[data-gmodel]").forEach(b => b.addEventListener("click", () => { this.scanModel = b.getAttribute("data-gmodel"); this.render(); }));
+                    const bClearKey = root.querySelector("#btnClearGeminiKey");
+                    if (bClearKey) bClearKey.addEventListener("click", () => {
+                        C.setGeminiKey("");
+                        C.showToast("Đã xóa Gemini API Key đã lưu.");
+                        this.render();
+                    });
+
+                    const bForceFast = root.querySelector("#btnForceFastScan");
+                    if (bForceFast) bForceFast.addEventListener("click", () => {
+                        if (this.scanAbortCtrl && !this.scanActiveFast) {
+                            this.scanStatus = "⚡ Đang chuyển ngay sang model nhanh hơn (Gemini Flash)...";
+                            const sb = document.getElementById("scanStatusBox");
+                            if (sb) sb.textContent = this.scanStatus;
+                            try { this.scanAbortCtrl.abort("force_fast"); } catch (_) {}
+                        }
+                    });
+                    const bCancelScan = root.querySelector("#btnCancelScan");
+                    if (bCancelScan) bCancelScan.addEventListener("click", () => {
+                        if (this.scanAbortCtrl) {
+                            try { this.scanAbortCtrl.abort("user_cancel"); } catch (_) {}
+                        }
+                    });
 
                     const bRunGem = root.querySelector("#btnRunGeminiScan");
                     if (bRunGem) bRunGem.addEventListener("click", async () => {
-                        const key = (root.querySelector("#inpGeminiKey")?.value || C.getGeminiKey() || "").trim();
+                        const typedKey = (root.querySelector("#inpGeminiKey")?.value || "").trim();
+                        const key = typedKey || (C.getGeminiKey() || "").trim();
                         if (!key) { C.showToast("Vui lòng nhập Gemini API Key trước khi quét Ảnh / PDF."); return; }
-                        C.setGeminiKey(key);
+                        if (typedKey) C.setGeminiKey(typedKey);
                         this.scanBusy = true;
-                        this.scanStatus = "⏳ Đang gửi " + this.stagedFiles.length + " trang lên Gemini Vision (" + this.scanModel + ")...";
+                        this.scanStartedAt = Date.now();
+                        this.scanActiveModel = GEMINI_MODEL_TIERS[0].id;
+                        this.scanActiveFast = false;
+                        this.scanStatus = "⏳ Đang gửi " + this.stagedFiles.length + " trang lên " + GEMINI_MODEL_TIERS[0].label + "...";
+                        if (this.scanElapsedTimer) clearInterval(this.scanElapsedTimer);
+                        this.scanElapsedTimer = setInterval(() => {
+                            if (!this.scanBusy) return;
+                            const btn = document.getElementById("btnRunGeminiScan");
+                            const sec = Math.max(0, Math.floor((Date.now() - this.scanStartedAt) / 1000));
+                            if (btn) btn.textContent = "⏳ Đang quét (" + (this.scanActiveModel || "AI") + " • " + sec + "s)...";
+                        }, 1000);
                         this.render();
                         try {
-                            const result = await scanPagesWithGemini(this.stagedFiles, key, this.scanModel);
+                            const { sheet: result, modelUsed } = await scanPagesWithGeminiAuto(this.stagedFiles, key, {
+                                onProgress: (tier) => {
+                                    this.scanActiveModel = tier.id;
+                                    this.scanActiveFast = tier.fast;
+                                    this.scanStatus = "⏳ Đang phân tích " + this.stagedFiles.length + " trang bằng " + tier.label + "...";
+                                    this.render();
+                                },
+                                onController: (ctrl) => { this.scanAbortCtrl = ctrl; }
+                            });
                             this.draftSheet = result;
                             this.draftExcludedKeys.clear();
-                            this.scanStatus = "✅ Quét thành công! Hãy xem trước, chạm bỏ nốt nhận nhầm nếu có rồi Lưu thành Bộ đề.";
-                            C.showToast("Quét bản nhạc thành công!");
+                            this.scanStatus = "✅ Quét thành công bằng " + modelUsed + "! Hãy xem trước, chạm bỏ nốt nhận nhầm nếu có rồi Lưu thành Bộ đề.";
+                            C.showToast("Quét bản nhạc thành công (" + modelUsed + ")!");
                         } catch (err) {
                             this.scanStatus = "❌ " + (err && err.message ? err.message : "Lỗi gọi Gemini Vision.");
                             C.showToast(this.scanStatus);
                         } finally {
                             this.scanBusy = false;
+                            this.scanAbortCtrl = null;
+                            if (this.scanElapsedTimer) { clearInterval(this.scanElapsedTimer); this.scanElapsedTimer = null; }
                             this.render();
                         }
                     });
@@ -10342,6 +11350,27 @@
                             bTap.addEventListener("pointercancel", rel);
                         }
 
+                        // Hand simulation & Auto-fingering controls
+                        root.querySelectorAll("button[data-hmode]").forEach(b => b.addEventListener("click", () => {
+                            this.handDisplayMode = b.getAttribute("data-hmode");
+                            this.render();
+                        }));
+                        root.querySelectorAll("button[data-hsize]").forEach(b => b.addEventListener("click", () => {
+                            this.handSize = b.getAttribute("data-hsize");
+                            applyAutoFingeringToSheet(sh, this.handSize, false);
+                            const sizeNames = { small: "Nhỏ (S)", medium: "Vừa (M)", large: "Lớn (L)" };
+                            C.showToast("🖐 Đã xếp lại ngón theo cỡ tay " + (sizeNames[this.handSize] || this.handSize));
+                            this.render();
+                        }));
+                        const bTogF = root.querySelector("#btnToggleSheetFingering");
+                        if (bTogF) bTogF.addEventListener("click", () => { this.showSheetFingering = !this.showSheetFingering; this.render(); });
+                        const bAutoF = root.querySelector("#btnAutoRefinger");
+                        if (bAutoF) bAutoF.addEventListener("click", () => {
+                            applyAutoFingeringToSheet(sh, this.handSize, true);
+                            C.showToast("✨ Đã tự động xếp lại toàn bộ ngón tay 1–5!");
+                            this.render();
+                        });
+
                         // Editor controls
                         const bAddBar = root.querySelector("#btnAddBar");
                         if (bAddBar) bAddBar.addEventListener("click", () => { sh.bars = Math.min(64, sh.bars + 1); this.abEndBar = sh.bars; this.render(); });
@@ -10351,20 +11380,39 @@
                         const selEv = this.selEventId ? (sh.tracks[this.selStaff] || []).find(e => e.id === this.selEventId) : null;
                         if (selEv) {
                             const bUp = root.querySelector("#btnNoteUp");
-                            if (bUp) bUp.addEventListener("click", () => { selEv.midi = Math.min(108, selEv.midi + 1); C.playPiano(440 * Math.pow(2, (selEv.midi - 69) / 12), null, 0.35, 0.2); this.render(); });
+                            if (bUp) bUp.addEventListener("click", () => {
+                                selEv.midi = Math.min(108, selEv.midi + 1);
+                                applyAutoFingeringToSheet(sh, this.handSize, false);
+                                C.playPiano(440 * Math.pow(2, (selEv.midi - 69) / 12), null, 0.35, 0.2);
+                                this.render();
+                            });
                             const bDn = root.querySelector("#btnNoteDown");
-                            if (bDn) bDn.addEventListener("click", () => { selEv.midi = Math.max(21, selEv.midi - 1); C.playPiano(440 * Math.pow(2, (selEv.midi - 69) / 12), null, 0.35, 0.2); this.render(); });
+                            if (bDn) bDn.addEventListener("click", () => {
+                                selEv.midi = Math.max(21, selEv.midi - 1);
+                                applyAutoFingeringToSheet(sh, this.handSize, false);
+                                C.playPiano(440 * Math.pow(2, (selEv.midi - 69) / 12), null, 0.35, 0.2);
+                                this.render();
+                            });
                             root.querySelectorAll("button[data-edur]").forEach(b => b.addEventListener("click", () => { selEv.durTicks = Number(b.getAttribute("data-edur")); this.render(); }));
+                            root.querySelectorAll("button[data-efinger]").forEach(b => b.addEventListener("click", () => {
+                                const v = b.getAttribute("data-efinger");
+                                if (v === "auto") delete selEv.fingerManual;
+                                else selEv.fingerManual = Number(v);
+                                applyAutoFingeringToSheet(sh, this.handSize, false);
+                                this.render();
+                            }));
                             const bRest = root.querySelector("#btnToggleRest");
                             if (bRest) bRest.addEventListener("click", () => {
                                 selEv.isRest = !selEv.isRest;
                                 if (!selEv.isRest && selEv.midi === null) selEv.midi = this.selStaff === "bass" ? 48 : 60;
+                                applyAutoFingeringToSheet(sh, this.handSize, false);
                                 this.render();
                             });
                             const bDel = root.querySelector("#btnDelNote");
                             if (bDel) bDel.addEventListener("click", () => {
                                 sh.tracks[this.selStaff] = sh.tracks[this.selStaff].filter(e => e.id !== selEv.id);
                                 this.selEventId = null;
+                                applyAutoFingeringToSheet(sh, this.handSize, false);
                                 this.render();
                             });
                         }
@@ -10386,6 +11434,7 @@
                             const ev = { id: "ev_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5), startTick, durTicks: this.addDur, midi: this.addMidi, isRest: false };
                             sh.tracks[this.addStaff].push(ev);
                             sh.tracks[this.addStaff].sort((a, b) => a.startTick - b.startTick);
+                            applyAutoFingeringToSheet(sh, this.handSize, false);
                             this.selStaff = this.addStaff;
                             this.selEventId = ev.id;
                             C.playPiano(440 * Math.pow(2, (this.addMidi - 69) / 12), null, 0.4, 0.22);
@@ -10394,6 +11443,32 @@
                     }
                 }
             };
+
+            // Cho phép dán ảnh trực tiếp (Ctrl+V / Cmd+V) khi đang ở khu vực Sheet nhạc
+            window.addEventListener("paste", async (e) => {
+                const sc = document.getElementById("sheetsScreen");
+                const tv = document.getElementById("testView");
+                if (!sc || sc.classList.contains("hidden") || !tv || tv.classList.contains("hidden")) return;
+                const items = e.clipboardData && e.clipboardData.items ? Array.from(e.clipboardData.items) : [];
+                const imgFiles = [];
+                items.forEach(it => {
+                    if (it.type && it.type.startsWith("image/")) {
+                        const f = it.getAsFile();
+                        if (f) imgFiles.push(f);
+                    }
+                });
+                if (!imgFiles.length) return;
+                e.preventDefault();
+                if (Studio.subView !== "scanner") {
+                    Studio.stopAll();
+                    Studio.subView = "scanner";
+                    Studio.render();
+                }
+                if (typeof Studio._handleScannerFiles === "function") {
+                    await Studio._handleScannerFiles(imgFiles);
+                    if (window.MiraCore) window.MiraCore.showToast("📋 Đã dán " + imgFiles.length + " ảnh vào mục Quét Sheet!");
+                }
+            });
 
             window.MiraSheetStudio = Studio;
             window.MiraParsers = { parseMusicXmlText, parseMxlArrayBuffer, parseMidiFileBuffer };
