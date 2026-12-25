@@ -11487,17 +11487,36 @@
                     const C = window.MiraCore;
                     if (!C) return [];
                     let list = C.getSheets();
-                    if (!Array.isArray(list) || list.length === 0) {
+                    if (!Array.isArray(list)) list = [];
+                    const SEED_FLAG = "mira_piano_sheets_seeded_v2";
+                    let alreadySeeded = false;
+                    let hasStoredKey = false;
+                    try {
+                        alreadySeeded = localStorage.getItem(SEED_FLAG) === "1";
+                        hasStoredKey = localStorage.getItem("mira_piano_sheets_v1") !== null;
+                    } catch (_) {}
+
+                    // Chỉ nạp 3 bản nhạc mẫu DUY NHẤT 1 lần ở lần mở đầu tiên (khi chưa từng lưu dữ liệu sheet)
+                    if (list.length === 0 && !alreadySeeded && !hasStoredKey) {
                         list = makeDemoSheets();
                         C.setSheets(list, false);
-                    } else if (!list.some(s => s && s.id === "demo_mariage_damour") && list.every(s => s && String(s.id || "").startsWith("demo_"))) {
-                        const demos = makeDemoSheets();
-                        const mariage = demos.find(d => d.id === "demo_mariage_damour");
-                        if (mariage) {
-                            list = [mariage].concat(list);
-                            C.setSheets(list, false);
-                        }
+                        try { localStorage.setItem(SEED_FLAG, "1"); } catch (_) {}
+                    } else if (!alreadySeeded) {
+                        try { localStorage.setItem(SEED_FLAG, "1"); } catch (_) {}
                     }
+
+                    // Đảm bảo mỗi sheet đều có id duy nhất để thao tác Mở / Xóa luôn chính xác
+                    let patchedId = false;
+                    const seenIds = new Set();
+                    list.forEach((sh, i) => {
+                        if (!sh || typeof sh !== "object") return;
+                        if (!sh.id || seenIds.has(sh.id)) {
+                            sh.id = "sheet_" + Date.now() + "_" + i + "_" + Math.random().toString(36).slice(2, 6);
+                            patchedId = true;
+                        }
+                        seenIds.add(sh.id);
+                    });
+                    if (patchedId) C.setSheets(list, false);
                     return list;
                 },
 
@@ -13788,34 +13807,48 @@
                                     <button type="button" id="btnGoScanner" class="btn-start-big" style="background:linear-gradient(135deg,#0284c7,#2563eb);padding:7px 16px;font-size:12.5px;">📷 Quét ảnh / PDF / Nhập MusicXML &amp; MIDI</button>
                                 </div>
                             </div>
-                            <div class="sheet-list-grid">
-                                ${list.map(sh => {
-                                    const tCnt = (sh.tracks?.treble || []).filter(e => !e.isRest).length;
-                                    const bCnt = (sh.tracks?.bass || []).filter(e => !e.isRest).length;
-                                    const isDel = this.deleteConfirmId === sh.id;
-                                    return `
-                                        <div class="sheet-item-card">
-                                            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
-                                                <div style="font-size:13.5px;font-weight:800;color:#0f172a;line-height:1.3;">${sh.title}</div>
-                                                <span class="sym-badge">${sh.source || "Sheet"}</span>
+                            ${list.length === 0 ? `
+                                <div style="padding:32px 16px;text-align:center;background:#f8fafc;border:1px dashed var(--border-strong);border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:10px;">
+                                    <div style="font-size:13.5px;font-weight:800;color:#334155;">Thư viện Sheet nhạc đang trống</div>
+                                    <div style="font-size:12px;color:#64748b;">Bạn có thể quét ảnh/PDF, nhập file MusicXML/MIDI, tạo sheet trống hoặc nạp lại các bản nhạc mẫu.</div>
+                                    <button type="button" id="btnRestoreDemoSheets" class="opt-btn selected" style="padding:6px 14px;">✨ Nạp lại 3 bản nhạc mẫu</button>
+                                </div>
+                            ` : `
+                                <div class="sheet-list-grid">
+                                    ${list.map((sh, idx) => {
+                                        const tCnt = (sh.tracks?.treble || []).filter(e => !e.isRest).length;
+                                        const bCnt = (sh.tracks?.bass || []).filter(e => !e.isRest).length;
+                                        const safeId = String(sh.id || "").replace(/"/g, "&quot;");
+                                        const isDel = this.deleteConfirmId === sh.id;
+                                        return `
+                                            <div class="sheet-item-card">
+                                                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+                                                    <div style="font-size:13.5px;font-weight:800;color:#0f172a;line-height:1.3;">${sh.title}</div>
+                                                    <span class="sym-badge">${sh.source || "Sheet"}</span>
+                                                </div>
+                                                <div style="font-size:11.5px;color:#475569;display:flex;flex-wrap:wrap;gap:6px;">
+                                                    <span>Nhịp <strong>${sh.timeSig}</strong></span> •
+                                                    <span><strong>${sh.bpm} BPM</strong></span> •
+                                                    <span><strong>${sh.bars}</strong> ô nhịp</span> •
+                                                    <span>Sol: <strong>${tCnt}</strong> / Fa: <strong>${bCnt}</strong></span> •
+                                                    <span>Ký hiệu: <strong>${(sh.symbols || []).length}</strong></span>
+                                                </div>
+                                                <div class="pill-row" style="margin-top:4px;">
+                                                    <button type="button" class="opt-btn selected-blue" data-shopen="${safeId}" style="flex:1;">🎹 Tập &amp; Sửa Sheet</button>
+                                                    <button type="button" class="opt-btn" data-shtestnote="${safeId}" title="Chuyển thẳng sang Test nốt riêng của bài này">⚡ Test nốt</button>
+                                                    <button type="button" class="opt-btn" data-shtestsym="${safeId}" title="Chuyển thẳng sang Test ký hiệu riêng của bài này">🎼 Ký hiệu</button>
+                                                    ${isDel ? `
+                                                        <button type="button" class="opt-btn selected-red" data-shdel="${safeId}" data-shidx="${idx}" style="padding:5px 9px;">✓ Xóa</button>
+                                                        <button type="button" class="opt-btn" data-shdel-cancel="1" style="padding:5px 7px;">Hủy</button>
+                                                    ` : `
+                                                        <button type="button" class="opt-btn" data-shdel="${safeId}" data-shidx="${idx}" style="padding:5px 8px;" title="Xóa bản nhạc này">🗑</button>
+                                                    `}
+                                                </div>
                                             </div>
-                                            <div style="font-size:11.5px;color:#475569;display:flex;flex-wrap:wrap;gap:6px;">
-                                                <span>Nhịp <strong>${sh.timeSig}</strong></span> •
-                                                <span><strong>${sh.bpm} BPM</strong></span> •
-                                                <span><strong>${sh.bars}</strong> ô nhịp</span> •
-                                                <span>Sol: <strong>${tCnt}</strong> / Fa: <strong>${bCnt}</strong></span> •
-                                                <span>Ký hiệu: <strong>${(sh.symbols || []).length}</strong></span>
-                                            </div>
-                                            <div class="pill-row" style="margin-top:4px;">
-                                                <button type="button" class="opt-btn selected-blue" data-shopen="${sh.id}" style="flex:1;">🎹 Tập &amp; Sửa Sheet</button>
-                                                <button type="button" class="opt-btn" data-shtestnote="${sh.id}" title="Chuyển thẳng sang Test nốt riêng của bài này">⚡ Test nốt</button>
-                                                <button type="button" class="opt-btn" data-shtestsym="${sh.id}" title="Chuyển thẳng sang Test ký hiệu riêng của bài này">🎼 Ký hiệu</button>
-                                                <button type="button" class="opt-btn ${isDel ? "selected-red" : ""}" data-shdel="${sh.id}" style="padding:5px 8px;">${isDel ? "Xác nhận xóa?" : "🗑"}</button>
-                                            </div>
-                                        </div>
-                                    `;
-                                }).join("")}
-                            </div>
+                                        `;
+                                    }).join("")}
+                                </div>
+                            `}
                         </div>
                     `;
                 },
@@ -13972,7 +14005,7 @@
                                     <button type="button" class="opt-btn ${this.studioMode === "full" ? "selected-red" : ""}" data-smode="full" style="padding:4px 8px;font-size:11px;">⚡ Full</button>
                                     <span class="studio-compact-sep"></span>
                                     ${this.studioMode !== "edit" ? `
-                                        <label class="check-row" style="font-size:11px;"><input type="checkbox" id="chkStudioMetro" ${this.metroOn ? "checked" : ""}> Metro</label>
+                                        <label class="check-row" style="font-size:11px;"><input type="checkbox" id="chkStudioMetro" ${this.metroOn ? "checked" : ""}> Metronome</label>
                                         <button type="button" id="btnStudioGo" class="btn-start-big" style="padding:4px 14px;font-size:12px;">${this.running ? "⏹ Dừng" : "▶ Bắt đầu"}</button>
                                     ` : `
                                         <button type="button" id="btnAddBar" class="opt-btn" style="padding:4px 8px;font-size:11px;">+ Ô nhịp</button>
@@ -14150,18 +14183,40 @@
                         const sh = list.find(x => x.id === b.getAttribute("data-shtestsym"));
                         if (sh && window.MiraSymbolTrainer) window.MiraSymbolTrainer.openWithSheetSymbols(sh.title, sh.symbols, "quiz");
                     }));
+                    const bRestoreDemo = root.querySelector("#btnRestoreDemoSheets");
+                    if (bRestoreDemo) bRestoreDemo.addEventListener("click", () => {
+                        const demos = makeDemoSheets();
+                        C.setSheets(demos, true);
+                        try { localStorage.setItem("mira_piano_sheets_seeded_v2", "1"); } catch (_) {}
+                        C.showToast("✨ Đã nạp lại 3 bản nhạc mẫu!");
+                        this.render();
+                    });
+                    root.querySelectorAll("button[data-shdel-cancel]").forEach(b => b.addEventListener("click", () => {
+                        this.deleteConfirmId = null;
+                        this.render();
+                    }));
                     root.querySelectorAll("button[data-shdel]").forEach(b => b.addEventListener("click", () => {
-                        const id = b.getAttribute("data-shdel");
+                        const id = b.getAttribute("data-shdel") || "";
+                        const idx = Number(b.getAttribute("data-shidx"));
                         if (this.deleteConfirmId !== id) {
                             this.deleteConfirmId = id;
                             this.render();
                             return;
                         }
                         this.deleteConfirmId = null;
-                        const next = list.filter(x => x.id !== id);
+                        const freshList = Array.isArray(C.getSheets()) ? C.getSheets() : list;
+                        let next = freshList.filter(x => x && String(x.id || "") !== id);
+                        if (next.length === freshList.length && Number.isInteger(idx) && idx >= 0 && idx < freshList.length) {
+                            next = freshList.filter((_, i) => i !== idx);
+                        }
+                        try { localStorage.setItem("mira_piano_sheets_seeded_v2", "1"); } catch (_) {}
                         C.setSheets(next, true);
-                        if (this.currentSheet && this.currentSheet.id === id) this.currentSheet = null;
-                        C.showToast("Đã xóa bản nhạc khỏi thư viện.");
+                        if (this.currentSheet && String(this.currentSheet.id || "") === id) {
+                            this.stopAll();
+                            this.closeFullscreenSheet();
+                            this.currentSheet = null;
+                        }
+                        C.showToast("🗑 Đã xóa bản nhạc khỏi thư viện.");
                         this.render();
                     }));
 
