@@ -2045,6 +2045,131 @@
         .bg-scan-btn.fast:hover { background: #b45309; }
         .bg-scan-btn.open { background: #10b981; border-color: #34d399; color: #ffffff; }
         .bg-scan-btn.open:hover { background: #059669; }
+
+        /* =====================================================================
+           CHẾ ĐỘ XEM TOÀN TRANG BẢN NHẠC (FULLSCREEN SHEET VIEWER) & MENU TẢI
+           ===================================================================== */
+        .sheet-full-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 260;
+            background: #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .sheet-full-bar {
+            background: #0f172a;
+            color: #ffffff;
+            padding: 7px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 12px rgba(15, 23, 42, 0.25);
+        }
+        .sheet-full-title {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: #f8fafc;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+            max-width: 36vw;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .sheet-full-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+        .sheet-full-btn {
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: #f8fafc;
+            border-radius: 8px;
+            height: 28px;
+            padding: 0 9px;
+            font-family: inherit;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+            transition: background 0.14s ease;
+        }
+        .sheet-full-btn:hover { background: rgba(255, 255, 255, 0.22); }
+        .sheet-full-btn.play { background: #0d9488; border-color: #2dd4bf; color: #ffffff; }
+        .sheet-full-btn.play:hover { background: #0f766e; }
+        .sheet-full-btn.stop { background: #dc2626; border-color: #f87171; color: #ffffff; }
+        .sheet-full-btn.close { background: rgba(239, 68, 68, 0.22); border-color: rgba(248, 113, 113, 0.45); color: #fecaca; }
+        .sheet-full-btn.close:hover { background: #dc2626; color: #ffffff; }
+        .sheet-full-body {
+            flex: 1;
+            min-height: 0;
+            overflow: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 16px 20px 32px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        .sheet-full-paper {
+            background: #ffffff;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 12px 36px rgba(15, 23, 42, 0.15);
+            padding: 6px;
+            display: inline-block;
+            line-height: 0;
+        }
+        .studio-dl-wrap {
+            position: relative;
+            display: inline-flex;
+        }
+        .studio-dl-menu {
+            position: absolute;
+            top: calc(100% + 4px);
+            right: 0;
+            z-index: 120;
+            min-width: 196px;
+            background: #ffffff;
+            border: 1px solid var(--border-strong);
+            border-radius: 10px;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+            padding: 5px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        .studio-dl-item {
+            border: none;
+            background: transparent;
+            color: #0f172a;
+            font-family: inherit;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 7px 10px;
+            border-radius: 7px;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            white-space: nowrap;
+        }
+        .studio-dl-item:hover {
+            background: #f1f5f9;
+            color: #0f766e;
+        }
     </style>
 </head>
 <body>
@@ -2720,6 +2845,34 @@
                         <li>Cắm cáp USB-OTG/USB-C xong, kiểm tra thanh thông báo Android mục <em>USB</em> → chọn chế độ <strong>MIDI</strong> và đóng các app piano khác đang chiếm cổng.</li>
                     </ul>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL XEM TOÀN TRANG BẢN NHẠC (FULLSCREEN SHEET VIEWER)
+         ===================================================================== -->
+    <div id="sheetFullModal" class="sheet-full-modal hidden" role="dialog" aria-modal="true" aria-labelledby="sheetFullTitle">
+        <div class="sheet-full-bar">
+            <div id="sheetFullTitle" class="sheet-full-title">📄 Toàn trang bản nhạc</div>
+            <div class="sheet-full-controls">
+                <div style="display:inline-flex;align-items:center;gap:3px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);border-radius:8px;padding:1px 3px;">
+                    <button type="button" id="btnFullZoomOut" class="sheet-full-btn" style="border:none;background:transparent;height:24px;padding:0 7px;" title="Thu nhỏ">−</button>
+                    <button type="button" id="btnFullZoomReset" class="sheet-full-btn" style="border:none;background:transparent;height:24px;padding:0 6px;min-width:44px;justify-content:center;" title="Về 100%">100%</button>
+                    <button type="button" id="btnFullZoomIn" class="sheet-full-btn" style="border:none;background:transparent;height:24px;padding:0 7px;" title="Phóng to">+</button>
+                    <button type="button" id="btnFullZoomFit" class="sheet-full-btn" style="border:none;background:rgba(45,212,191,0.22);color:#99f6e4;height:24px;padding:0 8px;" title="Vừa chiều rộng màn hình">Vừa</button>
+                </div>
+                <button type="button" id="btnFullFingering" class="sheet-full-btn" title="Bật / tắt số ngón tay 1–5">🔢 Ngón</button>
+                <button type="button" id="btnFullPlay" class="sheet-full-btn play">▶ Nghe thử</button>
+                <button type="button" id="btnFullDlPng" class="sheet-full-btn" title="Tải ảnh PNG sắc nét (2x)">🖼 PNG</button>
+                <button type="button" id="btnFullDlPdf" class="sheet-full-btn" title="In hoặc Lưu thành PDF (A4)">📄 In / PDF</button>
+                <button type="button" id="btnFullDlXml" class="sheet-full-btn" title="Tải file bản nhạc MusicXML (.musicxml)">🎼 MusicXML</button>
+                <button type="button" id="btnCloseSheetFull" class="sheet-full-btn close" title="Đóng chế độ toàn trang (Esc)">✕ Đóng</button>
+            </div>
+        </div>
+        <div id="sheetFullScrollEl" class="sheet-full-body">
+            <div class="sheet-full-paper">
+                <div id="sheetFullSvgHost"></div>
             </div>
         </div>
     </div>
@@ -3474,6 +3627,9 @@
             // =================================================================
             // 3. ÂM THANH PIANO ĐIỆN & BỘ GÕ METRONOME VẬT LÝ (MODAL SYNTHESIS)
             // =================================================================
+            let pianoMasterBus = null;
+            const pianoToneBufferCache = new Map();
+
             function ensureAudioCtx() {
                 const AudioCtx = window.AudioContext || window.webkitAudioContext;
                 if (!AudioCtx) return null;
@@ -3482,32 +3638,211 @@
                 return audioCtx;
             }
 
-            function playPiano(freq, whenSec = null, durSec = 0.9, vol = 0.22) {
+            // Tạo bus âm thanh Grand Piano (Warm Soundboard EQ + Stereo Room Reverb + Compressor chống rè khi hợp âm dày)
+            function ensurePianoMasterBus(ctx) {
+                if (pianoMasterBus && pianoMasterBus.ctx === ctx) return pianoMasterBus.input;
+                const input = ctx.createGain();
+                input.gain.value = 1.0;
+
+                // EQ thùng gỗ đàn (ấm dải trung trầm, mượt dải gắt)
+                const bodyShelf = ctx.createBiquadFilter();
+                bodyShelf.type = "lowshelf";
+                bodyShelf.frequency.value = 220;
+                bodyShelf.gain.value = 2.4;
+
+                const warmthDip = ctx.createBiquadFilter();
+                warmthDip.type = "peaking";
+                warmthDip.frequency.value = 2600;
+                warmthDip.Q.value = 1.1;
+                warmthDip.gain.value = -1.6;
+
+                const dryGain = ctx.createGain();
+                dryGain.gain.value = 0.84;
+
+                // Tạo Impulse Response phòng hòa nhạc mượt (1.45s stereo)
+                const sr = ctx.sampleRate;
+                const irLen = Math.floor(sr * 1.45);
+                const irBuf = ctx.createBuffer(2, irLen, sr);
+                let seed = 48271;
+                const rand = () => { seed = (seed * 16807) % 2147483647; return (seed / 1073741824) - 1; };
+                for (let ch = 0; ch < 2; ch++) {
+                    const d = irBuf.getChannelData(ch);
+                    let lp = 0;
+                    for (let i = 0; i < irLen; i++) {
+                        const t = i / sr;
+                        const env = Math.exp(-t * 3.6) * (t < 0.018 ? (t / 0.018) : 1);
+                        lp = lp * 0.72 + rand() * 0.28; // damping ấm như phòng gỗ
+                        d[i] = lp * env * 0.42;
+                    }
+                }
+                const convolver = ctx.createConvolver();
+                convolver.buffer = irBuf;
+                const wetGain = ctx.createGain();
+                wetGain.gain.value = 0.25;
+
+                // Compressor bảo vệ không vỡ tiếng khi bấm hợp âm nhiều nốt + pedal ngân
+                const comp = ctx.createDynamicsCompressor();
+                comp.threshold.value = -12;
+                comp.knee.value = 14;
+                comp.ratio.value = 4;
+                comp.attack.value = 0.004;
+                comp.release.value = 0.14;
+
+                const outGain = ctx.createGain();
+                outGain.gain.value = 0.95;
+
+                input.connect(bodyShelf);
+                bodyShelf.connect(warmthDip);
+                warmthDip.connect(dryGain);
+                dryGain.connect(comp);
+                warmthDip.connect(convolver);
+                convolver.connect(wetGain);
+                wetGain.connect(comp);
+                comp.connect(outGain);
+                outGain.connect(ctx.destination);
+
+                pianoMasterBus = { ctx, input };
+                return input;
+            }
+
+            // Tổng hợp mẫu dây đàn Grand Piano vật lý theo từng phím MIDI (inharmonicity + unison 2 dây + búa nỉ gõ dây)
+            function getAcousticPianoBuffer(ctx, midiKey) {
+                const key = ctx.sampleRate + "_" + midiKey;
+                if (pianoToneBufferCache.has(key)) return pianoToneBufferCache.get(key);
+
+                const sr = ctx.sampleRate;
+                const f0 = 440 * Math.pow(2, (midiKey - 69) / 12);
+                // Thời gian ngân tự nhiên: nốt trầm ngân lâu hơn nốt cao (đúng vật lý dây piano)
+                const baseDur = Math.max(1.35, Math.min(3.4, 3.3 - (midiKey - 21) * 0.024));
+                const len = Math.floor(sr * baseDur);
+                const buf = ctx.createBuffer(1, len, sr);
+                const out = buf.getChannelData(0);
+
+                // Hệ số cứng dây thép (inharmonicity B): tạo âm sắc đặc trưng của đàn cơ thay vì sóng sine phẳng
+                const B = midiKey < 40 ? 0.00010 : (midiKey < 64 ? 0.00024 : (midiKey < 84 ? 0.00052 : 0.0011));
+
+                // Số lượng họa âm theo vùng phím (không vượt quá 0.44 * sampleRate)
+                const maxHarm = midiKey < 45 ? 11 : (midiKey < 66 ? 9 : (midiKey < 84 ? 6 : 4));
+                const partials = [];
+                for (let n = 1; n <= maxHarm; n++) {
+                    const fn = n * f0 * Math.sqrt(1 + B * n * n);
+                    if (fn > sr * 0.43) break;
+                    // Biên độ họa âm chuẩn đàn Grand Piano (nốt trầm giàu họa âm 2-5, nốt cao trong sáng)
+                    let amp;
+                    if (n === 1) amp = midiKey < 38 ? 0.58 : 1.0;
+                    else if (n === 2) amp = midiKey < 48 ? 0.78 : 0.52;
+                    else if (n === 3) amp = midiKey < 48 ? 0.52 : 0.28;
+                    else if (n === 4) amp = midiKey < 52 ? 0.34 : 0.16;
+                    else amp = (0.72 / Math.pow(n, 1.58)) * (midiKey < 55 ? 1.15 : 0.85);
+                    // Họa âm cao tắt nhanh hơn họa âm cơ bản
+                    const decayRate = (0.85 + Math.max(0, (midiKey - 36) * 0.028)) * Math.pow(n, 0.72);
+                    // Dây unison lệch nhẹ ±0.9..1.5 cents tạo độ rung ấm tự nhiên của đàn cơ
+                    const detuneRatio = 1 + (n === 1 ? 0.00065 : (0.0005 + (n % 3) * 0.00028));
+                    const w1 = 2 * Math.PI * fn;
+                    const w2 = 2 * Math.PI * fn * detuneRatio;
+                    const ph2 = (n * 1.17) % (2 * Math.PI);
+                    partials.push({ amp, decayRate, w1, w2, ph2, hasUnison: n <= 5 && midiKey >= 34 });
+                }
+
+                // Tiền xử lý xung búa nỉ gõ vào dây (0..22ms)
+                let seed = 9187 + midiKey * 37;
+                const nextRand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return (seed / 2147483648) - 1; };
+                const hammerCut = Math.min(0.42, Math.max(0.08, 0.09 + (midiKey - 21) * 0.0038));
+                const hammerGain = midiKey < 48 ? 0.26 : (midiKey < 76 ? 0.22 : 0.28);
+                let hLp1 = 0, hLp2 = 0;
+
+                let peak = 0.001;
+                for (let i = 0; i < len; i++) {
+                    const t = i / sr;
+                    // Attack siêu mượt 2.5ms tránh tiếng click số
+                    const atk = t < 0.0025 ? (t / 0.0025) : 1.0;
+                    // 2 tầng suy giảm đặc trưng của dây piano: prompt sound (tắt nhanh) + aftersound (ngân êm)
+                    const globalEnv = 0.64 * Math.exp(-t * (1.7 + (midiKey - 21) * 0.024)) + 0.36 * Math.exp(-t * (0.48 + (midiKey - 21) * 0.011));
+                    let s = 0;
+                    for (let k = 0; k < partials.length; k++) {
+                        const p = partials[k];
+                        const pEnv = Math.exp(-t * p.decayRate);
+                        if (pEnv < 0.0004) continue;
+                        const v = p.hasUnison
+                            ? (0.62 * Math.sin(p.w1 * t) + 0.38 * Math.sin(p.w2 * t + p.ph2))
+                            : Math.sin(p.w1 * t);
+                        s += v * p.amp * pEnv;
+                    }
+                    s *= globalEnv;
+
+                    // Tiếng búa nỉ chạm dây đàn (ấm mềm, không chói gắt)
+                    if (t < 0.028) {
+                        const n0 = nextRand();
+                        hLp1 += hammerCut * (n0 - hLp1);
+                        hLp2 += hammerCut * (hLp1 - hLp2);
+                        const hEnv = Math.exp(-t / 0.0042);
+                        const thump = Math.sin(2 * Math.PI * Math.min(2400, f0 * 3.1 + 180) * t) * Math.exp(-t / 0.0028) * 0.22;
+                        s += (hLp2 * 1.9 + thump) * hEnv * hammerGain;
+                    }
+
+                    const val = s * atk;
+                    out[i] = val;
+                    const a = Math.abs(val);
+                    if (a > peak) peak = a;
+                }
+
+                // Chuẩn hóa biên độ gọn để mọi phím đồng đều âm lượng
+                const norm = 0.88 / peak;
+                for (let i = 0; i < len; i++) out[i] *= norm;
+
+                // Giới hạn cache 88 phím để nhẹ RAM
+                if (pianoToneBufferCache.size > 96) pianoToneBufferCache.clear();
+                pianoToneBufferCache.set(key, buf);
+                return buf;
+            }
+
+            function playPiano(freq, whenSec = null, durSec = 0.9, vol = 0.24) {
                 try {
                     const ctx = ensureAudioCtx();
                     if (!ctx) return;
+                    const bus = ensurePianoMasterBus(ctx);
                     const now = whenSec !== null ? Math.max(ctx.currentTime, whenSec) : ctx.currentTime;
-                    const lp = ctx.createBiquadFilter();
-                    lp.type = "lowpass";
-                    lp.frequency.setValueAtTime(Math.min(freq * 6, 6500), now);
-                    lp.frequency.exponentialRampToValueAtTime(Math.max(freq * 1.5, 300), now + Math.max(0.25, durSec));
+                    const midiEst = Math.max(21, Math.min(108, Math.round(69 + 12 * Math.log2(Math.max(20, freq) / 440))));
+                    const buf = getAcousticPianoBuffer(ctx, midiEst);
 
+                    const src = ctx.createBufferSource();
+                    src.buffer = buf;
+                    // Hiệu chỉnh tần số cực chuẩn theo freq yêu cầu (nếu có lệch vi phân)
+                    const midiFreq = 440 * Math.pow(2, (midiEst - 69) / 12);
+                    if (Math.abs(freq - midiFreq) > 0.15) {
+                        src.playbackRate.setValueAtTime(freq / midiFreq, now);
+                    }
+
+                    // Bộ lọc cảm ứng lực (velocity-sensitive brightness: đánh nhẹ tiếng ấm hơn, đánh mạnh sáng hơn)
+                    const velNorm = Math.max(0.25, Math.min(1.0, vol / 0.26));
+                    const toneLp = ctx.createBiquadFilter();
+                    toneLp.type = "lowpass";
+                    toneLp.frequency.setValueAtTime(Math.min(14000, freq * (3.5 + velNorm * 9.5) + 1400), now);
+                    toneLp.frequency.exponentialRampToValueAtTime(Math.max(420, freq * 2.2), now + Math.max(0.35, durSec * 1.2));
+
+                    // Độ ngân đàn tự nhiên + nhả phím êm bằng bộ giảm âm (damper release 0.24s)
+                    const holdDur = Math.max(0.18, Math.min(buf.duration - 0.18, durSec * 1.15 + 0.14));
+                    const releaseDur = 0.28;
                     const gain = ctx.createGain();
-                    gain.gain.setValueAtTime(0.001, now);
-                    gain.gain.linearRampToValueAtTime(vol, now + 0.01);
-                    gain.gain.exponentialRampToValueAtTime(Math.max(0.03, vol * 0.35), now + Math.min(0.25, durSec * 0.5));
-                    gain.gain.exponentialRampToValueAtTime(0.0008, now + durSec + 0.15);
+                    const gainLvl = Math.min(0.85, vol * 1.65);
+                    gain.gain.setValueAtTime(gainLvl, now);
+                    gain.gain.setValueAtTime(gainLvl, now + holdDur);
+                    gain.gain.exponentialRampToValueAtTime(0.0006, now + holdDur + releaseDur);
 
-                    const o1 = ctx.createOscillator(); o1.type = "sine"; o1.frequency.setValueAtTime(freq, now);
-                    const o2 = ctx.createOscillator(); o2.type = "sine"; o2.frequency.setValueAtTime(freq * 2, now);
-                    const g2 = ctx.createGain(); g2.gain.setValueAtTime(0.26, now);
-                    const o3 = ctx.createOscillator(); o3.type = "sine"; o3.frequency.setValueAtTime(freq * 3, now);
-                    const g3 = ctx.createGain(); g3.gain.setValueAtTime(0.08, now);
+                    // Stereo panning nhẹ đúng vị trí phím trên đàn piano (trầm hơi trái, cao hơi phải)
+                    src.connect(toneLp);
+                    toneLp.connect(gain);
+                    if (typeof ctx.createStereoPanner === "function") {
+                        const pan = ctx.createStereoPanner();
+                        pan.pan.setValueAtTime(Math.max(-0.42, Math.min(0.42, (midiEst - 60) / 88)), now);
+                        gain.connect(pan);
+                        pan.connect(bus);
+                    } else {
+                        gain.connect(bus);
+                    }
 
-                    o1.connect(lp); o2.connect(g2); g2.connect(lp); o3.connect(g3); g3.connect(lp);
-                    lp.connect(gain); gain.connect(ctx.destination);
-                    o1.start(now); o2.start(now); o3.start(now);
-                    o1.stop(now + durSec + 0.2); o2.stop(now + durSec + 0.2); o3.stop(now + durSec + 0.2);
+                    src.start(now);
+                    src.stop(now + holdDur + releaseDur + 0.05);
                 } catch (_) {}
             }
 
@@ -9233,7 +9568,8 @@
                         barTicks: tsSpec.barTicks,
                         repeatStart: Boolean(meta.repeatStart),
                         repeatEnd: Boolean(meta.repeatEnd),
-                        volta: meta.volta ? String(meta.volta) : ""
+                        volta: meta.volta ? String(meta.volta) : "",
+                        newSystem: Boolean(meta.newSystem)
                     });
                     curTick += tsSpec.barTicks;
                     num++;
@@ -9286,7 +9622,8 @@
                         timeSig: (m.timeSig && C && C.TIME_SIGS[m.timeSig]) ? m.timeSig : undefined,
                         repeatStart: Boolean(m.repeatStart),
                         repeatEnd: Boolean(m.repeatEnd),
-                        volta: m.volta ? String(m.volta) : ""
+                        volta: m.volta ? String(m.volta) : "",
+                        newSystem: Boolean(m.newSystem)
                     }))
                     : [];
 
@@ -9653,7 +9990,9 @@
                         });
 
                         if (partIdx === 0) {
-                            measuresMeta.push({ number: mNum, timeSig: changedTsThisBar || (mIdx === 0 ? curTsKey : undefined), repeatStart, repeatEnd, volta });
+                            const printEl = meas.querySelector("print");
+                            const newSystem = Boolean(printEl && (printEl.getAttribute("new-system") === "yes" || printEl.getAttribute("new-page") === "yes"));
+                            measuresMeta.push({ number: mNum, timeSig: changedTsThisBar || (mIdx === 0 ? curTsKey : undefined), repeatStart, repeatEnd, volta, newSystem });
                         }
                         curMeasStart += curBarTicks;
                     });
@@ -10347,7 +10686,8 @@
                         timeSig: curTs,
                         repeatStart: Boolean(b && b.repStart),
                         repeatEnd: Boolean(b && b.repEnd),
-                        volta: b && b.volta ? String(b.volta) : ""
+                        volta: b && b.volta ? String(b.volta) : "",
+                        newSystem: Boolean(b && b.newSystem)
                     });
 
                     // Hỗ trợ đổi khóa khai báo đầu ô nhịp (rhClef / lhClef)
@@ -10372,7 +10712,26 @@
                     }
                     if (b && b.ped) pedals.push({ startTick: curTick, endTick: curTick + Math.max(12, barTicks - 4) });
 
+                    const rhStartClef = currentClefRef.treble;
                     const rhEvs = parseCompactStaffTokens(b && b.rh, "treble", curTick, barTicks, keyFifths, clefChanges, currentClefRef);
+                    // Bảo vệ chống lỗi OMR đọc vọt +1 quãng 8 trên khóa Sol thường (không phải treble_8va):
+                    // VD: A5–D6 trên 1–2 dòng kẻ phụ bị đọc nhầm thành A6–D7 (MIDI 93–101)
+                    if (rhStartClef === "treble" && currentClefRef.treble === "treble") {
+                        const rhPitches = rhEvs.filter(e => !e.isRest && typeof e.midi === "number").map(e => e.midi).sort((a, b2) => a - b2);
+                        if (rhPitches.length >= 3) {
+                            let med = rhPitches[Math.floor(rhPitches.length / 2)];
+                            const minM = rhPitches[0];
+                            if (med >= 91 && minM >= 81) {
+                                let shift = 0;
+                                while (med - shift >= 91 && minM - shift >= 69) shift += 12;
+                                if (shift > 0) {
+                                    rhEvs.forEach(e => {
+                                        if (!e.isRest && typeof e.midi === "number") e.midi = Math.max(21, e.midi - shift);
+                                    });
+                                }
+                            }
+                        }
+                    }
                     const lhEvs = parseCompactStaffTokens(b && b.lh, "bass", curTick, barTicks, keyFifths, clefChanges, currentClefRef);
                     treble.push(...rhEvs);
                     bass.push(...lhEvs);
@@ -10408,7 +10767,7 @@
                 const promptText = [
                     "You are an expert piano sheet music engraver and OMR (Optical Music Recognition) transcriber.",
                     isSlice
-                        ? "The attached image is a HIGH-RES CROP of ONE SINGLE piano grand-staff system (usually 2 to 4 measures). Transcribe EVERY SINGLE measure and EVERY SINGLE note/rest in this system with 100% completeness — NEVER leave any measure empty or omit notes!"
+                        ? "The attached image is a HIGH-RES CROP of ONE SINGLE piano grand-staff system (usually 2 to 4 measures separated by vertical barlines). Count the exact number of measures in this strip and transcribe EVERY SINGLE measure and EVERY SINGLE note/rest with 100% accuracy — NEVER skip a measure or leave a played measure empty!"
                         : "Transcribe EVERY SINGLE measure and EVERY SINGLE note/rest from the attached piano sheet page(s) in order — NEVER skip measures!",
                     ctxInfo,
                     "Return STRICT JSON ONLY (no markdown, no explanation).",
@@ -10418,13 +10777,20 @@
                     "- Rests: r1 (whole/full-bar rest), r2 (half), r4 (quarter), r8 (eighth), r16 (sixteenth), dotted: r4., r2.",
                     "- Durations: 1=whole, 2=half, 2.=dotted half, 4=quarter, 4.=dotted quarter, 8=eighth, 8.=dotted eighth, 16=sixteenth",
                     "- Ties: add ~ after duration (e.g. D5/4~). Articulations: .stac .acc .ten .ferm",
-                    "- Mid-measure clef switches: insert @treble, @bass, or @treble8va (when a tiny '8' sits above the G-clef!) right before the notes using that clef! If a clef changes at the start of a measure, set rhClef or lhClef to 'treble' | 'bass' | 'treble_8va'.",
-                    "- CRITICAL PITCH & KEY RULES:",
+                    "- Mid-measure clef switches: insert @treble, @bass, or @treble8va (ONLY when a tiny printed '8' sits directly above the G-clef!) right before the notes using that clef. If a clef changes at the start of a measure, set rhClef or lhClef to 'treble' | 'bass' | 'treble_8va'.",
+                    "- CRITICAL STAFF-LINE & LEDGER-LINE PITCH TABLE (DO NOT SHIFT OCTAVES!):",
+                    "  * TREBLE CLEF (normal G-clef): 5 lines bottom->top = E4, G4, B4, D5, F5; 4 spaces = F4, A4, C5, E5.",
+                    "    - Above Treble: space above top line = G5; 1st ledger line = A5; space above 1st ledger = B5; 2nd ledger line = C6; space above 2nd ledger = D6; 3rd ledger line = E6.",
+                    "    - Below Treble: space below bottom line = D4; 1st ledger line = C4 (Middle C); space below = B3; 2nd ledger line = A3.",
+                    "    - NEVER read 1-2 ledger lines above normal Treble as octave 6-7 (like A6, D7, F7)! Only use octave 6-7 above E6 if treble_8va (tiny '8' above G-clef) or 8va bracket is printed!",
+                    "  * BASS CLEF (F-clef): 5 lines bottom->top = G2, B2, D3, F3, A3; 4 spaces = A2, C3, E3, G3.",
+                    "    - Above Bass: space above top line = B3; 1st ledger line = C4 (Middle C); space above = D4; 2nd ledger line = E4.",
+                    "    - Below Bass: space below bottom line = F2; 1st ledger line = E2; space below = D2; 2nd ledger line = C2.",
+                    "- CRITICAL KEY, METER & BEAM RULES:",
                     "  1. Count exact sharps/flats in the key signature -> keyFifths (-7..+7, e.g. 2 flats Bb+Eb = -2; 1 sharp F# = 1; none = 0).",
-                    "  2. Read every notehead position carefully on the 5 staff lines: Treble lines bottom-to-top are E4-G4-B4-D5-F5 (spaces F4-A4-C5-E5); Bass lines bottom-to-top are G2-B2-D3-F3-A3 (spaces A2-C3-E3-G3).",
-                    "  3. Apply the key signature (e.g. in 2 flats write Bb4, Eb5; if a printed sharp/natural appears write F#3, Bn4). For treble_8va (tiny 8 above G-clef), write the TRUE sounding pitch (1 octave higher, e.g. G6 instead of G5).",
-                    "  4. Check beat math! Every measure's rh and lh token durations MUST add up cleanly to the measure's time signature (e.g., C or 4/4 = eight 8ths or sixteen 16ths; 5/4 = ten 8ths or twenty 16ths; 3/4 = six 8ths)!",
-                    "  5. Count beamed beams carefully: 1 beam = /8 (eighth notes), 2 beams = /16 (sixteenth notes)! Do NOT turn 16th runs into 8th notes or skip arpeggio notes!",
+                    "  2. Apply the key signature to every affected letter (e.g. in 2 flats write Bb4, Eb5; if a printed sharp/natural appears write F#3, Bn4). For treble_8va (tiny '8' above G-clef), write the TRUE sounding pitch (1 octave higher than written).",
+                    "  3. Check beat math strictly! Every measure's rh and lh token durations MUST add up cleanly to that measure's time signature (e.g. C or 4/4 = 8 eighths or 16 sixteenths; 5/4 = 10 eighths or 20 sixteenths; 3/4 = 6 eighths).",
+                    "  4. Count beams carefully: 1 beam = /8 (eighth notes), 2 beams = /16 (sixteenth notes)! Watch for meter changes (e.g. 5/4, 3/4, C) printed inside the system.",
                     "JSON schema:",
                     "{",
                     '  "title": "Printed title if visible else empty string",',
@@ -10617,7 +10983,14 @@
                     }
 
                     if (Array.isArray(sliceParsed.bars) && sliceParsed.bars.length > 0) {
-                        sliceParsed.bars.forEach(b => mergedBars.push(b));
+                        sliceParsed.bars.forEach((b, bIdx) => {
+                            const barCopy = b ? { ...b } : {};
+                            // Giữ nguyên ngắt dòng gốc theo từng hệ ảnh đã cắt để ô nhịp không bị đẩy lệch xuống dòng khác
+                            if (!slice.isFullPage && sIdx > 0 && bIdx === 0) {
+                                barCopy.newSystem = true;
+                            }
+                            mergedBars.push(barCopy);
+                        });
                         const lastBar = sliceParsed.bars[sliceParsed.bars.length - 1] || {};
                         const lastTs = (lastBar.ts && window.MiraCore && window.MiraCore.TIME_SIGS[lastBar.ts])
                             ? lastBar.ts
@@ -11062,6 +11435,10 @@
                 showVk: true,
                 sheetLayout: "page",       // "page" (Trang Sheet điện tử nhiều dòng) | "strip" (Dải ngang)
                 sheetZoom: 1.0,
+                fullscreenOpen: false,
+                fullSheetZoom: 1.0,
+                fullPlayheadEl: null,
+                dlMenuOpen: false,
                 handDisplayMode: "overlay", // "overlay" (Trên phím) | "mini" (Mini 2 bên) | "numbers" (Chỉ số) | "off" (Tắt)
                 showSheetFingering: true,
                 handSize: "medium",        // "small" | "medium" | "large"
@@ -11145,7 +11522,11 @@
                     this.rafId = null;
                     this.activeHolds.clear();
                     if (this.svgPlayheadEl) this.svgPlayheadEl.setAttribute("opacity", "0");
+                    if (this.fullPlayheadEl) this.fullPlayheadEl.setAttribute("opacity", "0");
                     this.clearVkVisuals();
+                    if (this.fullscreenOpen && typeof this.updateFullscreenHeader === "function") {
+                        this.updateFullscreenHeader();
+                    }
                 },
 
                 // --- PHÍM ĐÀN ẢO CHẠY THEO NỐT & MÔ PHỎNG 2 BÀN TAY SVG ---
@@ -11701,11 +12082,24 @@
                             : []);
 
                     this.backingEvents = [];
+                    const sheetPedals = Array.isArray(this.currentSheet.pedals) ? this.currentSheet.pedals : [];
                     autoStaves.forEach(sk => {
                         (this.currentSheet.tracks[sk] || []).forEach(ev => {
                             if (ev.isRest || ev.midi === null || ev.tieContinue) return;
                             if (ev.startTick < startTick || ev.startTick >= endTick) return;
-                            this.backingEvents.push({ relTick: ev.startTick - startTick, durTicks: ev.durTicks, midi: ev.midi });
+                            // Kéo dài độ ngân nếu nốt nằm trong vùng đạp Pedal (Ped. ✻)
+                            let effDurTicks = ev.durTicks;
+                            const ped = sheetPedals.find(p => ev.startTick >= p.startTick - 2 && ev.startTick < p.endTick);
+                            if (ped) {
+                                effDurTicks = Math.max(effDurTicks, Math.min(ped.endTick - ev.startTick, 64));
+                            }
+                            this.backingEvents.push({
+                                relTick: ev.startTick - startTick,
+                                durTicks: effDurTicks,
+                                midi: ev.midi,
+                                staffKey: sk,
+                                hasPedal: Boolean(ped)
+                            });
                         });
                     });
                     this.backingEvents.sort((a, b) => a.relTick - b.relTick);
@@ -11737,9 +12131,14 @@
                         while (this.nextBackingIdx < this.backingEvents.length && this.backingEvents[this.nextBackingIdx].relTick <= curRelTick + lookTicks) {
                             const bEv = this.backingEvents[this.nextBackingIdx++];
                             const whenSec = this.audioZeroSec + (bEv.relTick * this.msPerTick) / 1000;
-                            const durSec = Math.max(0.14, (bEv.durTicks * this.msPerTick) / 1000 * 0.92);
+                            const rawDurSec = (bEv.durTicks * this.msPerTick) / 1000;
+                            const durSec = Math.min(2.8, Math.max(0.24, bEv.hasPedal ? (rawDurSec * 1.12) : (rawDurSec * 1.06)));
                             const freq = 440 * Math.pow(2, (bEv.midi - 69) / 12);
-                            C.playPiano(freq, whenSec, durSec, mode === "playback" ? 0.24 : 0.16);
+                            // Cân bằng âm lượng như nghệ sĩ piano: tay phải giai điệu rõ hơn, tay trái đệm êm
+                            const baseVol = mode === "playback"
+                                ? (bEv.staffKey === "bass" ? 0.21 : 0.28)
+                                : 0.16;
+                            C.playPiano(freq, whenSec, durSec, baseVol);
                         }
                     }, 25);
 
@@ -11767,24 +12166,32 @@
                                 }
                             }
                             const absTick = startTick + Math.min(totalRelTicks, curRelTick);
-                            if (this.svgPlayheadEl && this.tickToPos) {
+                            if (this.tickToPos) {
                                 const pos = this.tickToPos(absTick);
                                 if (pos) {
                                     this.lastPlayheadPos = pos;
                                     this.lastPlayheadX = pos.x;
-                                    this.svgPlayheadEl.setAttribute("x1", String(pos.x));
-                                    this.svgPlayheadEl.setAttribute("x2", String(pos.x));
-                                    this.svgPlayheadEl.setAttribute("y1", String(pos.yTop));
-                                    this.svgPlayheadEl.setAttribute("y2", String(pos.yBot));
-                                    this.svgPlayheadEl.setAttribute("opacity", "0.88");
-                                    const sc = document.getElementById("studioScrollEl");
+                                    const updatePh = (el) => {
+                                        if (!el) return;
+                                        el.setAttribute("x1", String(pos.x));
+                                        el.setAttribute("x2", String(pos.x));
+                                        el.setAttribute("y1", String(pos.yTop));
+                                        el.setAttribute("y2", String(pos.yBot));
+                                        el.setAttribute("opacity", "0.88");
+                                    };
+                                    updatePh(this.svgPlayheadEl);
+                                    updatePh(this.fullPlayheadEl);
+                                    const sc = this.fullscreenOpen
+                                        ? document.getElementById("sheetFullScrollEl")
+                                        : document.getElementById("studioScrollEl");
+                                    const activeZoom = this.fullscreenOpen ? this.fullSheetZoom : this.sheetZoom;
                                     if (sc) {
-                                        if (this.sheetLayout === "strip") {
-                                            if (pos.x * this.sheetZoom > sc.scrollLeft + sc.clientWidth - 110) {
-                                                sc.scrollLeft = Math.max(0, pos.x * this.sheetZoom - 140);
+                                        if (this.sheetLayout === "strip" && !this.fullscreenOpen) {
+                                            if (pos.x * activeZoom > sc.scrollLeft + sc.clientWidth - 110) {
+                                                sc.scrollLeft = Math.max(0, pos.x * activeZoom - 140);
                                             }
                                         } else {
-                                            const yCenter = ((pos.yTop + pos.yBot) * 0.5) * this.sheetZoom;
+                                            const yCenter = ((pos.yTop + pos.yBot) * 0.5) * activeZoom;
                                             if (yCenter < sc.scrollTop + 40 || yCenter > sc.scrollTop + sc.clientHeight - 40) {
                                                 sc.scrollTo({ top: Math.max(0, yCenter - sc.clientHeight * 0.45), behavior: "smooth" });
                                             }
@@ -12086,28 +12493,24 @@
                 // =============================================================
                 // 5. BỘ KHẮC SHEET NHẠC ĐIỆN TỬ ĐA DÒNG ĐẦY ĐỦ KÝ HIỆU (ENGRAVER)
                 // =============================================================
-                renderStudioSvgOnly() {
-                    const wrap = document.getElementById("studioSvgHost");
-                    if (!wrap || !this.currentSheet) return;
+                buildEngravedSheetSvg(opts = {}) {
+                    if (!this.currentSheet) return null;
                     const C = window.MiraCore;
                     const sh = this.currentSheet;
                     const timeline = buildMeasureTimeline(sh);
                     const totalBars = timeline.length;
                     const keyFifths = parseKeyFifths(sh.keySig, sh.keyFifths);
-                    const isPage = this.sheetLayout !== "strip";
+                    const isPage = opts.forcePage ? true : (this.sheetLayout !== "strip");
+                    const forExport = Boolean(opts.forExport);
 
                     // Thông số khắc bản nhạc chuẩn (tỷ lệ giống bản in piano điện tử)
                     const ls = 10.5;
                     const hs = ls / 2;         // 5.25px mỗi bậc diatonic
                     const staffH = ls * 4;     // 42px (5 dòng kẻ)
-                    const staffGap = 74;       // khoảng giữa 2 khuôn rộng rãi cho dynamics, hairpins & dòng kẻ phụ
-                    const sysPadTop = 46;
-                    const sysPadBot = 56;
-                    const sysHeight = sysPadTop + staffH + staffGap + staffH + sysPadBot; // 260px
                     const headerH = isPage ? 74 : 36;
                     const marginL = 44;
                     const marginR = 26;
-                    const pageW = 1040;
+                    const pageW = 1080;
 
                     // Chuẩn bị clefChanges đã sắp xếp
                     const clefChanges = Array.isArray(sh.clefChanges)
@@ -12145,20 +12548,22 @@
                         });
                         const inlineClefs = clefChanges.filter(cc => cc.tick > m.startTick && cc.tick < m.endTick);
                         const slots = Math.max(2, onsetSet.size);
-                        const slotPx = minDur <= 3 ? 26 : (minDur <= 6 ? 26 : 34);
-                        const tsPrefixW = m.timeSigChanged ? 30 : 0;
-                        const repL = m.repeatStart ? 15 : 0;
-                        const repR = m.repeatEnd ? 15 : 0;
+                        // Nén hợp lý các ô nhịp dày móc kép (20 nốt 16th) để 3 ô/hệ vẫn nằm gọn trên 1 dòng
+                        const slotPx = minDur <= 3 ? 17 : (minDur <= 6 ? 22 : 31);
+                        const tsPrefixW = m.timeSigChanged ? 28 : 0;
+                        const repL = m.repeatStart ? 14 : 0;
+                        const repR = m.repeatEnd ? 14 : 0;
                         const minW = Math.max(
-                            148,
-                            tsPrefixW + repL + repR + 28 + slots * slotPx + inlineClefs.length * 24
+                            132,
+                            tsPrefixW + repL + repR + 22 + slots * slotPx + inlineClefs.length * 22
                         );
                         return { m, evsT, evsB, minW, tsPrefixW, repL, repR, inlineClefs };
                     });
 
-                    // Chia các ô nhịp thành nhiều hệ khuôn (systems) và căn đều mép phải
+                    // Chia các ô nhịp thành nhiều hệ khuôn (ưu tiên tôn trọng ngắt hệ gốc newSystem từ ảnh quét / MusicXML)
                     const keySigW = Math.abs(keyFifths) > 0 ? (Math.abs(keyFifths) * (ls * 0.82) + 8) : 0;
                     const sysHeaderWidth = (sysIdx) => 30 + keySigW + (sysIdx === 0 ? 28 : 0) + 12;
+                    const hasExplicitBreaks = measData.some((d, i) => i > 0 && d.m.newSystem);
 
                     const systems = [];
                     if (!isPage) {
@@ -12180,14 +12585,20 @@
                             let sumMin = 0;
                             while (idx < measData.length) {
                                 const d = measData[idx];
-                                if (row.length > 0 && (sumMin + d.minW > availW || row.length >= 4)) break;
+                                if (row.length > 0 && d.m.newSystem) break;
+                                if (!hasExplicitBreaks) {
+                                    if (row.length > 0 && (sumMin + d.minW > availW || row.length >= 4)) break;
+                                } else {
+                                    // Khi có ngắt hệ gốc từ bản in, giữ nguyên số ô/hệ (chỉ tự tách nếu quá dày bất thường)
+                                    if (row.length > 0 && (row.length >= 6 || sumMin + d.minW > availW * 1.48)) break;
+                                }
                                 row.push(d);
                                 sumMin += d.minW;
                                 idx++;
                             }
                             const isLast = idx >= measData.length;
-                            // Căn đều kín chiều ngang trang (trừ dòng cuối quá ít ô nhịp)
-                            const shouldJustify = !isLast || sumMin >= availW * 0.56 || row.length >= 2;
+                            // Căn đều kín chiều ngang trang (trừ dòng cuối chỉ có 1 ô nhịp ngắn)
+                            const shouldJustify = !isLast || sumMin >= availW * 0.52 || row.length >= 2;
                             const targetW = shouldJustify ? availW : Math.min(availW, Math.max(sumMin * 1.15, availW * 0.62));
                             const scale = sumMin > 0 ? (targetW / sumMin) : 1;
                             const items = row.map(d => ({ ...d, w: d.minW * scale }));
@@ -12195,9 +12606,77 @@
                         }
                     }
 
+                    // --- TÍNH CHIỀU CAO ĐỘNG CHO TỪNG HỆ KHUÔN (CHỐNG ĐÈ DÒNG KẺ PHỤ & ĐÈ HỆ TRÊN/DƯỚI) ---
+                    const fingExtra = this.showSheetFingering ? 14 : 0;
+                    let yCursor = headerH;
+                    systems.forEach((sys, sIdx) => {
+                        let maxRelT = 8, minRelT = 0, maxRelB = 8, minRelB = 0;
+                        let maxChordT = 1, maxChordB = 1;
+                        let hasVolta = false;
+                        const sysStartTick = sys.items[0].m.startTick;
+                        const sysEndTick = sys.items[sys.items.length - 1].m.endTick;
+
+                        sys.items.forEach(it => {
+                            if (it.m.volta) hasVolta = true;
+                            const scanStaff = (evs, sk) => {
+                                const accM = new Map();
+                                const byTick = new Map();
+                                evs.forEach(ev => {
+                                    if (ev.isRest || ev.midi === null) return;
+                                    byTick.set(ev.startTick, (byTick.get(ev.startTick) || 0) + 1);
+                                    const sp = spellMidiInMeasure(ev.midi, keyFifths, accM, ev.accidental);
+                                    const cl = getClefAt(sk, ev.startTick);
+                                    const rel = relForClef(sp.diatonicIndex, cl);
+                                    if (sk === "treble") {
+                                        if (rel > maxRelT) maxRelT = rel;
+                                        if (rel < minRelT) minRelT = rel;
+                                    } else {
+                                        if (rel > maxRelB) maxRelB = rel;
+                                        if (rel < minRelB) minRelB = rel;
+                                    }
+                                });
+                                byTick.forEach(cnt => {
+                                    if (sk === "treble" && cnt > maxChordT) maxChordT = cnt;
+                                    if (sk === "bass" && cnt > maxChordB) maxChordB = cnt;
+                                });
+                            };
+                            scanStaff(it.evsT, "treble");
+                            scanStaff(it.evsB, "bass");
+                        });
+
+                        const has8va = (sh.octaves || []).some(o => o.type !== "8vb" && o.startTick < sysEndTick && o.endTick > sysStartTick);
+                        const extraTop = Math.max(0, (maxRelT - 8) * hs);
+                        const extraBelowT = Math.max(0, (0 - minRelT) * hs);
+                        const extraAboveB = Math.max(0, (maxRelB - 8) * hs);
+                        const extraBelowB = Math.max(0, (0 - minRelB) * hs);
+                        const chordFingT = this.showSheetFingering ? Math.min(20, (maxChordT - 1) * 10) : 0;
+                        const chordFingB = this.showSheetFingering ? Math.min(20, (maxChordB - 1) * 10) : 0;
+
+                        sys.maxRelT = maxRelT;
+                        sys.minRelT = minRelT;
+                        sys.maxRelB = maxRelB;
+                        sys.minRelB = minRelB;
+                        sys.extraBelowT = extraBelowT;
+                        sys.extraAboveB = extraAboveB;
+                        sys.padTop = Math.max(
+                            (sIdx === 0 ? 52 : 38) + fingExtra,
+                            30 + extraTop + fingExtra + chordFingT + (hasVolta ? 12 : 0) + (has8va ? 14 : 0)
+                        );
+                        sys.staffGap = Math.max(
+                            78 + fingExtra,
+                            50 + extraBelowT + extraAboveB + fingExtra + chordFingB
+                        );
+                        sys.padBot = Math.max(54, 42 + extraBelowB);
+                        sys.height = sys.padTop + staffH + sys.staffGap + staffH + sys.padBot;
+                        sys.ySysTop = yCursor;
+                        yCursor += sys.height;
+                    });
+
                     const svgW = isPage ? pageW : Math.max(640, systems[0].totalW);
-                    const svgH = headerH + systems.length * sysHeight + 24;
-                    const zoom = Math.max(0.65, Math.min(1.6, Number(this.sheetZoom) || 1));
+                    const svgH = Math.ceil(yCursor + 24);
+                    const zoom = typeof opts.zoom === "number"
+                        ? Math.max(0.5, Math.min(2.2, opts.zoom))
+                        : Math.max(0.65, Math.min(1.8, Number(this.sheetZoom) || 1));
 
                     const svg = C.createSvgEl("svg", {
                         xmlns: C.SVG_NS,
@@ -12237,7 +12716,7 @@
                     }
 
                     // Tempo header phía trên hệ khuôn 1 (VD: Andante  ♩ = 72)
-                    const tempoY = isPage ? (headerH + 14) : 23;
+                    const tempoY = isPage ? (headerH + 16) : 23;
                     const tempoX = isPage ? (marginL + 26) : Math.min(svgW - 140, marginL + 310);
                     const tempoLabel = sh.tempoText ? (sh.tempoText + "  ") : "";
                     if (tempoLabel) {
@@ -12266,15 +12745,14 @@
                     svg.appendChild(bpmEl);
 
                     // --- TÍNH TỌA ĐỘ TỪNG HỆ KHUÔN & TỪNG Ô NHỊP ---
-                    const activeStaves = this.getActiveStaves();
+                    const activeStaves = forExport ? ["treble", "bass"] : this.getActiveStaves();
                     const measLayoutList = []; // dùng cho tickToPos, slurs, dynamics, pedals, 8va
                     const measLayoutByNum = new Map();
 
                     systems.forEach((sys, sIdx) => {
-                        const ySysTop = headerH + sIdx * sysHeight;
-                        const yTrebleTop = ySysTop + sysPadTop;
+                        const yTrebleTop = sys.ySysTop + sys.padTop;
                         const yTrebleBot = yTrebleTop + staffH;
-                        const yBassTop = yTrebleBot + staffGap;
+                        const yBassTop = yTrebleBot + sys.staffGap;
                         const yBassBot = yBassTop + staffH;
                         sys.yTrebleTop = yTrebleTop;
                         sys.yTrebleBot = yTrebleBot;
@@ -12302,11 +12780,11 @@
                             const x0 = curX;
                             const x1 = curX + w;
                             const isFirstInSys = mIdx === 0;
-                            const tsPref = (!isFirstInSys && it.m.timeSigChanged) ? 28 : (isFirstInSys && sIdx > 0 && it.m.timeSigChanged ? 28 : 0);
-                            const padL = 16 + tsPref + (it.m.repeatStart ? 12 : 0);
-                            const padR = 14 + (it.m.repeatEnd ? 12 : 0);
+                            const tsPref = (!isFirstInSys && it.m.timeSigChanged) ? 26 : (isFirstInSys && sIdx > 0 && it.m.timeSigChanged ? 26 : 0);
+                            const padL = 14 + tsPref + (it.m.repeatStart ? 12 : 0);
+                            const padR = 12 + (it.m.repeatEnd ? 12 : 0);
                             const contentX0 = x0 + padL;
-                            const contentX1 = Math.max(contentX0 + 36, x1 - padR);
+                            const contentX1 = Math.max(contentX0 + 34, x1 - padR);
                             const layout = {
                                 ...it,
                                 sys,
@@ -12344,8 +12822,10 @@
                             layout: target
                         };
                     };
-                    this.tickToPos = tickToPos;
-                    this.tickToX = (t) => tickToPos(t).x;
+                    if (!forExport) {
+                        this.tickToPos = tickToPos;
+                        this.tickToX = (t) => tickToPos(t).x;
+                    }
 
                     // Lưu tọa độ nốt đã vẽ để vẽ Slur & Tie chính xác
                     const noteCoords = { treble: new Map(), bass: new Map() };
@@ -12488,7 +12968,7 @@
                             }
 
                             // Số ô nhịp mờ trong chế độ Sửa để người dùng dễ thêm/sửa nốt
-                            if (this.studioMode === "edit" && !(sIdx > 0 && ml.isFirstInSys)) {
+                            if (!forExport && this.studioMode === "edit" && !(sIdx > 0 && ml.isFirstInSys)) {
                                 const bt = C.createSvgEl("text", {
                                     x: ml.x0 + 4, y: sys.yTrebleTop - 8, fill: "#94a3b8",
                                     "font-family": C.FONT_STACK, "font-size": 8.5, "font-weight": 700
@@ -12686,10 +13166,10 @@
 
                                     // Tính màu chung cho đuôi/hợp âm
                                     let slotColor = "#0f172a";
-                                    const anySel = notes.some(n => this.studioMode === "edit" && this.selStaff === sk && this.selEventId === n.ev.id);
-                                    const anyMiss = notes.some(n => n.ev._grade === "miss");
-                                    const anyClose = notes.some(n => n.ev._grade === "close");
-                                    const allPerf = notes.every(n => n.ev._grade === "perfect");
+                                    const anySel = !forExport && notes.some(n => this.studioMode === "edit" && this.selStaff === sk && this.selEventId === n.ev.id);
+                                    const anyMiss = !forExport && notes.some(n => n.ev._grade === "miss");
+                                    const anyClose = !forExport && notes.some(n => n.ev._grade === "close");
+                                    const allPerf = !forExport && notes.every(n => n.ev._grade === "perfect");
                                     if (anyMiss) slotColor = "#dc2626";
                                     else if (anyClose) slotColor = "#d97706";
                                     else if (allPerf) slotColor = "#16a34a";
@@ -12697,14 +13177,16 @@
                                     sl.color = slotColor;
 
                                     // Vẽ từng nốt trong hợp âm
-                                    notes.forEach(n => {
+                                    notes.forEach((n, noteIdx) => {
                                         const ev = n.ev;
-                                        const isSel = this.studioMode === "edit" && this.selStaff === sk && this.selEventId === ev.id;
-                                        const isWaitTarget = Boolean(waitStep && waitStep.items.some(wi => wi.ev.id === ev.id && !wi.hit));
+                                        const isSel = !forExport && this.studioMode === "edit" && this.selStaff === sk && this.selEventId === ev.id;
+                                        const isWaitTarget = !forExport && Boolean(waitStep && waitStep.items.some(wi => wi.ev.id === ev.id && !wi.hit));
                                         let fillCol = "#0f172a";
-                                        if (ev._grade === "perfect") fillCol = "#16a34a";
-                                        else if (ev._grade === "close") fillCol = "#d97706";
-                                        else if (ev._grade === "miss") fillCol = "#dc2626";
+                                        if (!forExport) {
+                                            if (ev._grade === "perfect") fillCol = "#16a34a";
+                                            else if (ev._grade === "close") fillCol = "#d97706";
+                                            else if (ev._grade === "miss") fillCol = "#dc2626";
+                                        }
                                         if (isSel) fillCol = "#0284c7";
 
                                         // Lưu tọa độ để vẽ Slur / Tie
@@ -12722,7 +13204,7 @@
                                             gTrack.appendChild(C.createSvgEl("circle", { cx: n.nx, cy: n.cy, r: 9.5, fill: "rgba(2,132,199,0.12)", stroke: "#f59e0b", "stroke-width": 1.7 }));
                                         }
 
-                                        const gN = C.createSvgEl("g", { class: this.studioMode === "edit" ? "studio-note-hit" : "" });
+                                        const gN = C.createSvgEl("g", { class: (!forExport && this.studioMode === "edit") ? "studio-note-hit" : "" });
 
                                         // Dấu hóa vector sắc nét
                                         if (n.sp.showAcc) {
@@ -12761,34 +13243,11 @@
 
                                         // Ký hiệu diễn tấu (staccato, accent, tenuto, marcato, fermata, trill)
                                         if (Array.isArray(ev.articulations) && ev.articulations.length) {
-                                            const placeAbove = (ev === highN && stemDir === 1) || (ev === highN && sk === "treble" && notes.length === 1 && ev.articulations.includes("fermata"));
-                                            const yRef = placeAbove ? Math.min(topY - 3, highN.cy - 6) : Math.max(botY + 3, lowN.cy + 6);
                                             ev.articulations.forEach((art, aIdx) => {
                                                 const above = (art === "fermata" || art === "trill") ? true : (stemDir === 1);
                                                 const yr = above ? (Math.min(topY - 2, highN.cy - 6) - aIdx * 8) : (Math.max(botY + 2, lowN.cy + 6) + aIdx * 8);
                                                 drawEngravedArticulation(gN, art, n.nx, yr, above, ls, fillCol);
                                             });
-                                        }
-
-                                        // Số ngón tay (1–5)
-                                        if (this.showSheetFingering && ev.finger >= 1 && ev.finger <= 5) {
-                                            const isManualF = ev.fingerManual >= 1 && ev.fingerManual <= 5;
-                                            const fCol = sk === "treble" ? "#0f766e" : "#6d28d9";
-                                            const fy = sk === "treble"
-                                                ? Math.min(topY - 6, highN.cy - (stemDir === -1 && !isWhole ? 32 : 12))
-                                                : Math.max(botY + 14, lowN.cy + (stemDir === 1 && !isWhole ? 36 : 16));
-                                            const ft = C.createSvgEl("text", {
-                                                x: n.nx, y: fy, fill: fCol,
-                                                "font-family": SERIF_FONT,
-                                                "font-size": isManualF ? 10.5 : 9.5,
-                                                "font-weight": isManualF ? 900 : 700,
-                                                "text-anchor": "middle"
-                                            });
-                                            ft.textContent = String(ev.finger);
-                                            gN.appendChild(ft);
-                                            if (isManualF) {
-                                                gN.appendChild(C.createSvgEl("line", { x1: n.nx - 3.5, y1: fy + 1.8, x2: n.nx + 3.5, y2: fy + 1.8, stroke: fCol, "stroke-width": 1.1 }));
-                                            }
                                         }
 
                                         // Nhãn chấm điểm Full Play / Rhythm
@@ -12907,6 +13366,7 @@
                                     // Vẽ tất cả các đuôi chạm đúng thanh nối
                                     grp.forEach(sl => {
                                         const by = beamYAt(sl.stemX);
+                                        if (dir === -1) sl.beamTopY = Math.min(by, beamYAt(sl.cx));
                                         gTrack.appendChild(C.createSvgEl("line", {
                                             x1: sl.stemX, y1: sl.stemAnchorY, x2: sl.stemX, y2: by,
                                             stroke: sl.color || "#0f172a", "stroke-width": 1.25
@@ -12941,6 +13401,43 @@
                                         i = j + 1;
                                     }
                                 });
+
+                                // --- VẼ SỐ NGÓN TAY (1–5) PHÍA TRÊN NỐT/KHUÔN/THANH NỐI CHO CẢ KHÓA SOL & KHÓA FA ---
+                                if (this.showSheetFingering) {
+                                    const fCol = sk === "treble" ? "#0f766e" : "#6d28d9";
+                                    slots.forEach(sl => {
+                                        if (!sl.spelledNotes.length) return;
+                                        const notes = sl.spelledNotes;
+                                        const highN = notes[notes.length - 1];
+                                        const isWholeSlot = sl.minDur >= 48;
+                                        const beamClearY = (sl.beamTopY !== undefined) ? (sl.beamTopY - 7) : Infinity;
+                                        const stemClearY = (sl.stemDir === -1 && !isWholeSlot) ? (highN.cy - 34) : (highN.cy - 12);
+                                        const baseFy = Math.min(topY - 7, stemClearY, beamClearY);
+                                        let stackIdx = 0;
+                                        notes.forEach(n => {
+                                            const ev = n.ev;
+                                            if (!(ev.finger >= 1 && ev.finger <= 5)) return;
+                                            const isManualF = ev.fingerManual >= 1 && ev.fingerManual <= 5;
+                                            const fy = baseFy - stackIdx * 10.2;
+                                            stackIdx++;
+                                            const ft = C.createSvgEl("text", {
+                                                x: sl.cx, y: fy, fill: fCol,
+                                                "font-family": SERIF_FONT,
+                                                "font-size": isManualF ? 10.5 : 9.5,
+                                                "font-weight": isManualF ? 900 : 700,
+                                                "text-anchor": "middle"
+                                            });
+                                            ft.textContent = String(ev.finger);
+                                            gTrack.appendChild(ft);
+                                            if (isManualF) {
+                                                gTrack.appendChild(C.createSvgEl("line", {
+                                                    x1: sl.cx - 3.5, y1: fy + 1.8, x2: sl.cx + 3.5, y2: fy + 1.8,
+                                                    stroke: fCol, "stroke-width": 1.1
+                                                }));
+                                            }
+                                        });
+                                    });
+                                }
                             });
 
                             // Nốt đỏ báo lỗi trong Wait Mode (hiển thị đúng hệ khuôn chứa bước hiện tại)
@@ -13016,12 +13513,17 @@
                         }
                     });
 
-                    // 6c) Dynamics & Hairpins (nằm gọn giữa 2 khuôn Sol & Fa)
+                    // 6c) Dynamics & Hairpins (nằm gọn ở hành lang an toàn giữa 2 khuôn Sol & Fa, tránh số ngón tay khóa Fa phía trên)
+                    const dynLaneY = (sysObj) => {
+                        const topBound = sysObj.yTrebleBot + (sysObj.extraBelowT || 0) + 10;
+                        const botBound = sysObj.yBassTop - (sysObj.extraAboveB || 0) - (this.showSheetFingering ? 22 : 10);
+                        return (topBound + botBound) / 2 + 4;
+                    };
                     (sh.dynamics || []).forEach(dy => {
                         const p1 = tickToPos(dy.tick);
                         const sys1 = systems[p1.sysIdx];
                         if (!sys1) return;
-                        const yMid = (sys1.yTrebleBot + sys1.yBassTop) / 2 + 4;
+                        const yMid = dynLaneY(sys1);
                         const hpType = dy.hairpin || dy.type;
                         if (hpType === "cresc" || hpType === "dim") {
                             const p2 = tickToPos(dy.endTick || (dy.tick + 24));
@@ -13038,7 +13540,7 @@
                             } else {
                                 drawWedge(p1.x, sys1.barEndX - 6, yMid - 4, hpType === "cresc");
                                 const sys2 = systems[p2.sysIdx];
-                                if (sys2) drawWedge(sys2.leftX + sys2.hdrW + 8, p2.x, (sys2.yTrebleBot + sys2.yBassTop) / 2, hpType === "cresc");
+                                if (sys2) drawWedge(sys2.leftX + sys2.hdrW + 8, p2.x, dynLaneY(sys2) - 4, hpType === "cresc");
                             }
                         } else if (dy.text) {
                             const dt = C.createSvgEl("text", {
@@ -13051,7 +13553,7 @@
                         }
                     });
 
-                    // 6d) Octave Brackets (8va---┐ / 8vb---┘)
+                    // 6d) Octave Brackets (8va---┐ / 8vb---┘) — né dòng kẻ phụ cao/thấp theo từng hệ
                     (sh.octaves || []).forEach(oc => {
                         const p1 = tickToPos(oc.startTick);
                         const p2 = tickToPos(oc.endTick);
@@ -13059,7 +13561,9 @@
                         const drawOctSeg = (sysIdx, xA, xB, showLabel, showHook) => {
                             const sys = systems[sysIdx];
                             if (!sys) return;
-                            const oy = isUp ? (sys.yTrebleTop - 24) : (sys.yBassBot + 28);
+                            const oy = isUp
+                                ? Math.min(sys.yTrebleTop - 24, sys.yFor("treble", sys.maxRelT || 8) - 22)
+                                : Math.max(sys.yBassBot + 28, sys.yFor("bass", sys.minRelB || 0) + 22);
                             let lx = xA;
                             if (showLabel) {
                                 const ot = C.createSvgEl("text", {
@@ -13095,13 +13599,13 @@
                         }
                     });
 
-                    // 6e) Sustain Pedal (Ped. ─── *)
+                    // 6e) Sustain Pedal (Ped. ─── *) — đặt gọn ở đáy hệ khuôn, không đè dòng kẻ phụ dưới khóa Fa
                     (sh.pedals || []).forEach(ped => {
                         const p1 = tickToPos(ped.startTick);
                         const p2 = tickToPos(ped.endTick);
                         const sys1 = systems[p1.sysIdx];
                         if (!sys1) return;
-                        const py1 = sys1.yBassBot + 45;
+                        const py1 = sys1.yBassBot + Math.max(40, (sys1.padBot || 54) - 12);
                         const pt = C.createSvgEl("text", {
                             x: p1.x, y: py1, fill: "#0f172a",
                             "font-family": SERIF_FONT, "font-style": "italic", "font-size": 12.5, "font-weight": 700
@@ -13111,7 +13615,7 @@
 
                         const sys2 = systems[p2.sysIdx];
                         if (sys2 && p2.x > p1.x + 18) {
-                            const py2 = sys2.yBassBot + 45;
+                            const py2 = sys2.yBassBot + Math.max(40, (sys2.padBot || 54) - 12);
                             const star = C.createSvgEl("text", {
                                 x: p2.x - 2, y: py2 + 1, fill: "#0f172a",
                                 "font-family": SERIF_FONT, "font-size": 14, "font-weight": 700, "text-anchor": "middle"
@@ -13124,24 +13628,48 @@
                     svg.appendChild(gMarks);
 
                     // --- 7. VẠCH CHẠY PLAYHEAD ĐA HỆ KHUÔN ---
-                    let ph = tickToPos(0);
-                    let phOp = "0";
-                    if (this.studioMode === "wait" && this.running && this.waitSteps[this.waitCursor]) {
-                        ph = tickToPos(this.waitSteps[this.waitCursor].startTick);
-                        phOp = "0.85";
-                    } else if (this.running && this.lastPlayheadPos) {
-                        ph = this.lastPlayheadPos;
-                        phOp = "0.88";
+                    let playhead = null;
+                    if (!forExport) {
+                        let ph = tickToPos(0);
+                        let phOp = "0";
+                        if (this.studioMode === "wait" && this.running && this.waitSteps[this.waitCursor]) {
+                            ph = tickToPos(this.waitSteps[this.waitCursor].startTick);
+                            phOp = "0.85";
+                        } else if (this.running && this.lastPlayheadPos) {
+                            ph = this.lastPlayheadPos;
+                            phOp = "0.88";
+                        }
+                        playhead = C.createSvgEl("line", {
+                            x1: ph.x, y1: ph.yTop, x2: ph.x, y2: ph.yBot,
+                            stroke: "#0284c7", "stroke-width": 2.4, "stroke-linecap": "round", opacity: phOp
+                        });
+                        svg.appendChild(playhead);
                     }
-                    const playhead = C.createSvgEl("line", {
-                        x1: ph.x, y1: ph.yTop, x2: ph.x, y2: ph.yBot,
-                        stroke: "#0284c7", "stroke-width": 2.4, "stroke-linecap": "round", opacity: phOp
-                    });
-                    svg.appendChild(playhead);
-                    this.svgPlayheadEl = playhead;
 
+                    return { svg, svgW, svgH, playhead, tickToPos, systems };
+                },
+
+                renderStudioSvgOnly() {
+                    const wrap = document.getElementById("studioSvgHost");
+                    if (!wrap || !this.currentSheet) return;
+                    const built = this.buildEngravedSheetSvg({ zoom: this.sheetZoom, forExport: false });
+                    if (!built) return;
+                    this.svgPlayheadEl = built.playhead;
                     wrap.innerHTML = "";
-                    wrap.appendChild(svg);
+                    wrap.appendChild(built.svg);
+                    if (this.fullscreenOpen) {
+                        this.renderFullscreenSheetSvg();
+                    }
+                },
+
+                renderFullscreenSheetSvg() {
+                    const host = document.getElementById("sheetFullSvgHost");
+                    if (!host || !this.currentSheet) return;
+                    const built = this.buildEngravedSheetSvg({ zoom: this.fullSheetZoom, forcePage: true, forExport: false });
+                    if (!built) return;
+                    this.fullPlayheadEl = built.playhead;
+                    host.innerHTML = "";
+                    host.appendChild(built.svg);
                 },
 
                 // Vẽ 2 khuôn thu gọn xem trước sau khi quét (chạm để loại/giữ nốt nhận nhầm)
@@ -13492,6 +14020,15 @@
                                     <button type="button" id="btnSheetZoomOut" class="opt-btn" style="padding:1px 5px;font-size:10.5px;border:none;">−</button>
                                     <button type="button" id="btnSheetZoomReset" class="opt-btn" style="padding:1px 5px;font-size:10px;border:none;font-weight:800;">${Math.round((this.sheetZoom || 1) * 100)}%</button>
                                     <button type="button" id="btnSheetZoomIn" class="opt-btn" style="padding:1px 5px;font-size:10.5px;border:none;">+</button>
+                                </div>
+                                <button type="button" id="btnSheetFullscreen" class="opt-btn selected-indigo" style="padding:2px 7px;font-size:10.5px;" title="Phóng to toàn màn hình để xem trọn bộ bản nhạc">⛶ Toàn trang</button>
+                                <div class="studio-dl-wrap">
+                                    <button type="button" id="btnSheetDownloadMenu" class="opt-btn" style="padding:2px 7px;font-size:10.5px;background:#0f172a;color:#ffffff;border-color:#0f172a;" title="Tải bản nhạc về máy (Ảnh PNG, PDF/In, MusicXML)">⬇ Tải ▾</button>
+                                    <div id="studioDlMenu" class="studio-dl-menu ${this.dlMenuOpen ? "" : "hidden"}">
+                                        <button type="button" id="btnDlSheetPng" class="studio-dl-item">🖼 Tải ảnh PNG nét căng (2x)</button>
+                                        <button type="button" id="btnDlSheetPdf" class="studio-dl-item">📄 In / Lưu file PDF (A4)</button>
+                                        <button type="button" id="btnDlSheetXml" class="studio-dl-item">🎼 Tải file MusicXML (.musicxml)</button>
+                                    </div>
                                 </div>
                                 <div class="pill-row">
                                     ${[50, 75, 100, 125].map(p => `<button type="button" class="opt-btn ${this.speedPct === p ? "selected-dark" : ""}" data-spct="${p}" style="padding:2px 5px;font-size:10.5px;">${p}%</button>`).join("")}
@@ -13910,7 +14447,28 @@
                         const bZReset = root.querySelector("#btnSheetZoomReset");
                         if (bZReset) bZReset.addEventListener("click", () => { this.sheetZoom = 1.0; this.render(); });
                         const bZIn = root.querySelector("#btnSheetZoomIn");
-                        if (bZIn) bZIn.addEventListener("click", () => { this.sheetZoom = Math.min(1.5, Math.round(((this.sheetZoom || 1) + 0.1) * 10) / 10); this.render(); });
+                        if (bZIn) bZIn.addEventListener("click", () => { this.sheetZoom = Math.min(1.6, Math.round(((this.sheetZoom || 1) + 0.1) * 10) / 10); this.render(); });
+
+                        const bFull = root.querySelector("#btnSheetFullscreen");
+                        if (bFull) bFull.addEventListener("click", () => {
+                            this.dlMenuOpen = false;
+                            this.openFullscreenSheet();
+                        });
+                        const bDlToggle = root.querySelector("#btnSheetDownloadMenu");
+                        const dlMenu = root.querySelector("#studioDlMenu");
+                        if (bDlToggle && dlMenu) {
+                            bDlToggle.addEventListener("click", e => {
+                                e.stopPropagation();
+                                this.dlMenuOpen = !this.dlMenuOpen;
+                                dlMenu.classList.toggle("hidden", !this.dlMenuOpen);
+                            });
+                        }
+                        const bDlPng = root.querySelector("#btnDlSheetPng");
+                        if (bDlPng) bDlPng.addEventListener("click", () => { this.dlMenuOpen = false; if (dlMenu) dlMenu.classList.add("hidden"); this.downloadSheetPng(); });
+                        const bDlPdf = root.querySelector("#btnDlSheetPdf");
+                        if (bDlPdf) bDlPdf.addEventListener("click", () => { this.dlMenuOpen = false; if (dlMenu) dlMenu.classList.add("hidden"); this.printSheetPdf(); });
+                        const bDlXml = root.querySelector("#btnDlSheetXml");
+                        if (bDlXml) bDlXml.addEventListener("click", () => { this.dlMenuOpen = false; if (dlMenu) dlMenu.classList.add("hidden"); this.downloadSheetMusicXml(); });
 
                         root.querySelectorAll("button[data-spct]").forEach(b => b.addEventListener("click", () => { this.speedPct = Number(b.getAttribute("data-spct")); this.render(); }));
                         root.querySelectorAll("button[data-shhand]").forEach(b => b.addEventListener("click", () => {
@@ -14076,8 +14634,395 @@
                             this.render();
                         });
                     }
+                },
+
+                // =============================================================
+                // 6. CHẾ ĐỘ PHÓNG TO TOÀN TRANG BẢN NHẠC & TẢI XUỐNG (PNG / PDF / MUSICXML)
+                // =============================================================
+                getSheetFileSlug() {
+                    const raw = (this.currentSheet && this.currentSheet.title) || "miravu-sheet";
+                    return raw
+                        .normalize("NFD")
+                        .replace(/[\u0300-\u036f]/g, "")
+                        .replace(/[^a-zA-Z0-9]+/g, "-")
+                        .replace(/^-+|-+$/g, "")
+                        .toLowerCase() || "miravu-sheet";
+                },
+
+                updateFullscreenHeader() {
+                    const sh = this.currentSheet;
+                    const titleEl = document.getElementById("sheetFullTitle");
+                    if (titleEl && sh) {
+                        titleEl.textContent = "📄 " + (sh.title || "Bản nhạc") + (sh.composer ? (" — " + sh.composer) : "");
+                    }
+                    const zBtn = document.getElementById("btnFullZoomReset");
+                    if (zBtn) zBtn.textContent = Math.round((this.fullSheetZoom || 1) * 100) + "%";
+                    const fBtn = document.getElementById("btnFullFingering");
+                    if (fBtn) {
+                        fBtn.style.background = this.showSheetFingering ? "rgba(13, 148, 136, 0.45)" : "rgba(255, 255, 255, 0.1)";
+                        fBtn.style.borderColor = this.showSheetFingering ? "#2dd4bf" : "rgba(255, 255, 255, 0.2)";
+                    }
+                    const pBtn = document.getElementById("btnFullPlay");
+                    if (pBtn) {
+                        const playing = this.running && this.studioMode === "playback";
+                        pBtn.textContent = playing ? "⏹ Dừng" : "▶ Nghe thử";
+                        pBtn.className = "sheet-full-btn " + (playing ? "stop" : "play");
+                    }
+                },
+
+                fitFullscreenZoom() {
+                    const sc = document.getElementById("sheetFullScrollEl");
+                    const availW = sc ? Math.max(320, sc.clientWidth - 52) : (window.innerWidth - 52);
+                    const fit = Math.max(0.55, Math.min(1.8, Math.round((availW / 1080) * 20) / 20));
+                    this.fullSheetZoom = fit;
+                    this.updateFullscreenHeader();
+                    this.renderFullscreenSheetSvg();
+                },
+
+                openFullscreenSheet() {
+                    if (!this.currentSheet) return;
+                    const modal = document.getElementById("sheetFullModal");
+                    if (!modal) return;
+                    this.fullscreenOpen = true;
+                    modal.classList.remove("hidden");
+                    this.fitFullscreenZoom();
+                },
+
+                closeFullscreenSheet() {
+                    const modal = document.getElementById("sheetFullModal");
+                    if (modal) modal.classList.add("hidden");
+                    this.fullscreenOpen = false;
+                    this.fullPlayheadEl = null;
+                },
+
+                async downloadSheetPng() {
+                    const C = window.MiraCore;
+                    if (!this.currentSheet) return;
+                    const built = this.buildEngravedSheetSvg({ forcePage: true, zoom: 1, forExport: true });
+                    if (!built) return;
+                    try {
+                        const xmlStr = new XMLSerializer().serializeToString(built.svg);
+                        const svgBlob = new Blob([xmlStr], { type: "image/svg+xml;charset=utf-8" });
+                        const url = URL.createObjectURL(svgBlob);
+                        const img = new Image();
+                        await new Promise((resolve, reject) => {
+                            img.onload = resolve;
+                            img.onerror = reject;
+                            img.src = url;
+                        });
+                        const scale = 2; // 2x sắc nét chuẩn in ấn
+                        const canvas = document.createElement("canvas");
+                        canvas.width = Math.round(built.svgW * scale);
+                        canvas.height = Math.round(built.svgH * scale);
+                        const ctx = canvas.getContext("2d");
+                        ctx.fillStyle = "#ffffff";
+                        ctx.fillRect(0, 0, canvas.width, canvas.height);
+                        ctx.scale(scale, scale);
+                        ctx.drawImage(img, 0, 0, built.svgW, built.svgH);
+                        URL.revokeObjectURL(url);
+
+                        const pngUrl = canvas.toDataURL("image/png");
+                        const a = document.createElement("a");
+                        a.href = pngUrl;
+                        a.download = this.getSheetFileSlug() + ".png";
+                        document.body.appendChild(a);
+                        a.click();
+                        a.remove();
+                        if (C) C.showToast("🖼 Đã tải ảnh bản nhạc PNG sắc nét (2x)!");
+                        return pngUrl;
+                    } catch (err) {
+                        if (C) C.showToast("Không xuất được PNG: " + (err && err.message ? err.message : "Lỗi trình duyệt"));
+                        return null;
+                    }
+                },
+
+                printSheetPdf() {
+                    const C = window.MiraCore;
+                    if (!this.currentSheet) return;
+                    const built = this.buildEngravedSheetSvg({ forcePage: true, zoom: 1, forExport: true });
+                    if (!built) return;
+                    const xmlStr = new XMLSerializer().serializeToString(built.svg);
+                    const win = window.open("", "_blank");
+                    if (!win) {
+                        if (C) C.showToast("Trình duyệt đang chặn cửa sổ In/PDF — hãy cho phép popup hoặc chọn Tải PNG.");
+                        return;
+                    }
+                    const safeTitle = String(this.currentSheet.title || "MiraVu Sheet").replace(/[<>]/g, "");
+                    win.document.open();
+                    win.document.write(`<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>${safeTitle}</title>
+<style>
+@page { size: A4 portrait; margin: 8mm; }
+html, body { margin: 0; padding: 0; background: #ffffff; }
+.wrap { width: 100%; display: flex; justify-content: center; }
+svg { width: 100%; height: auto; max-width: 1080px; display: block; }
+</style>
+</head>
+<body>
+<div class="wrap">${xmlStr}</div>
+<script>window.onload = function(){ setTimeout(function(){ window.focus(); window.print(); }, 180); };<\/script>
+</body>
+</html>`);
+                    win.document.close();
+                    if (C) C.showToast("📄 Đã mở bản in A4 — chọn 'Lưu dưới dạng PDF' để lưu file PDF!");
+                },
+
+                downloadSheetMusicXml() {
+                    const C = window.MiraCore;
+                    if (!this.currentSheet) return;
+                    const xml = exportSheetToMusicXml(this.currentSheet);
+                    const blob = new Blob([xml], { type: "application/vnd.recordare.musicxml+xml;charset=utf-8" });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = this.getSheetFileSlug() + ".musicxml";
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    setTimeout(() => URL.revokeObjectURL(url), 1000);
+                    if (C) C.showToast("🎼 Đã tải file bản nhạc chuẩn MusicXML (.musicxml)!");
+                    return xml;
                 }
             };
+
+            function exportSheetToMusicXml(sheet) {
+                const sh = normalizeSheet(sheet);
+                const timeline = buildMeasureTimeline(sh);
+                const keyFifths = parseKeyFifths(sh.keySig, sh.keyFifths);
+                const escXml = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+                const durToType = (ticks) => {
+                    if (ticks >= 48) return { type: "whole", dot: false };
+                    if (ticks === 36) return { type: "half", dot: true };
+                    if (ticks >= 24) return { type: "half", dot: false };
+                    if (ticks === 18) return { type: "quarter", dot: true };
+                    if (ticks >= 12) return { type: "quarter", dot: false };
+                    if (ticks === 9) return { type: "eighth", dot: true };
+                    if (ticks >= 6) return { type: "eighth", dot: false };
+                    return { type: "16th", dot: false };
+                };
+
+                const lines = [];
+                lines.push('<?xml version="1.0" encoding="UTF-8"?>');
+                lines.push('<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 3.1 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">');
+                lines.push('<score-partwise version="3.1">');
+                lines.push(`  <work><work-title>${escXml(sh.title)}</work-title></work>`);
+                lines.push('  <identification>');
+                if (sh.composer) lines.push(`    <creator type="composer">${escXml(sh.composer)}</creator>`);
+                lines.push('    <encoding><software>MiraVu Piano</software></encoding>');
+                lines.push('  </identification>');
+                lines.push('  <part-list>');
+                lines.push('    <score-part id="P1"><part-name>Piano</part-name></score-part>');
+                lines.push('  </part-list>');
+                lines.push('  <part id="P1">');
+
+                const clefChanges = (sh.clefChanges || []).slice().sort((a, b) => a.tick - b.tick);
+                const clefXml = (staffNum, clefName) => {
+                    if (clefName === "bass") return `        <clef number="${staffNum}"><sign>F</sign><line>4</line></clef>`;
+                    if (clefName === "treble_8va") return `        <clef number="${staffNum}"><sign>G</sign><line>2</line><clef-octave-change>1</clef-octave-change></clef>`;
+                    if (clefName === "treble_8vb") return `        <clef number="${staffNum}"><sign>G</sign><line>2</line><clef-octave-change>-1</clef-octave-change></clef>`;
+                    return `        <clef number="${staffNum}"><sign>G</sign><line>2</line></clef>`;
+                };
+
+                timeline.forEach((m, mIdx) => {
+                    lines.push(`    <measure number="${m.number}">`);
+                    if (m.newSystem && mIdx > 0) {
+                        lines.push('      <print new-system="yes"/>');
+                    }
+                    if (m.repeatStart || m.volta) {
+                        lines.push('      <barline location="left">');
+                        if (m.repeatStart) lines.push('        <repeat direction="forward"/>');
+                        if (m.volta) lines.push(`        <ending number="${escXml(m.volta.replace(/\./g, ""))}" type="start"/>`);
+                        lines.push('      </barline>');
+                    }
+
+                    const startClefs = clefChanges.filter(c => c.tick === m.startTick);
+                    if (mIdx === 0 || m.timeSigChanged || startClefs.length) {
+                        lines.push('      <attributes>');
+                        if (mIdx === 0) {
+                            lines.push('        <divisions>12</divisions>');
+                            lines.push(`        <key><fifths>${keyFifths}</fifths></key>`);
+                        }
+                        if (mIdx === 0 || m.timeSigChanged) {
+                            const symAttr = m.timeSig === "C" ? ' symbol="common"' : "";
+                            lines.push(`        <time${symAttr}><beats>${m.tsSpec.num}</beats><beat-type>${m.tsSpec.den}</beat-type></time>`);
+                        }
+                        if (mIdx === 0) {
+                            lines.push('        <staves>2</staves>');
+                            const cT = startClefs.find(c => c.staff === "treble");
+                            const cB = startClefs.find(c => c.staff === "bass");
+                            lines.push(clefXml(1, cT ? cT.clef : "treble"));
+                            lines.push(clefXml(2, cB ? cB.clef : "bass"));
+                        } else {
+                            startClefs.forEach(c => lines.push(clefXml(c.staff === "bass" ? 2 : 1, c.clef)));
+                        }
+                        lines.push('      </attributes>');
+                    }
+
+                    if (mIdx === 0) {
+                        lines.push('      <direction placement="above">');
+                        if (sh.tempoText) lines.push(`        <direction-type><words>${escXml(sh.tempoText)}</words></direction-type>`);
+                        lines.push(`        <sound tempo="${Math.round(sh.bpm || 90)}"/>`);
+                        lines.push('      </direction>');
+                    }
+
+                    // Dynamics trong ô nhịp
+                    (sh.dynamics || []).filter(d => d.tick >= m.startTick && d.tick < m.endTick && d.text).forEach(d => {
+                        const dt = d.text.replace(/[^a-z]/gi, "").toLowerCase();
+                        if (dt) lines.push(`      <direction placement="below"><direction-type><dynamics><${dt}/></dynamics></direction-type></direction>`);
+                    });
+
+                    // Xuất từng khuôn (1 = Treble, 2 = Bass)
+                    const emitStaff = (sk, staffNum, voiceNum) => {
+                        const evs = (sh.tracks[sk] || [])
+                            .filter(e => e.startTick >= m.startTick && e.startTick < m.endTick)
+                            .sort((a, b) => a.startTick - b.startTick || (a.midi || 0) - (b.midi || 0));
+                        if (!evs.length) {
+                            lines.push(`      <note><rest/><duration>${m.barTicks}</duration><voice>${voiceNum}</voice><staff>${staffNum}</staff></note>`);
+                            return;
+                        }
+                        const accMap = new Map();
+                        let cur = m.startTick;
+                        const grouped = new Map();
+                        evs.forEach(e => {
+                            if (!grouped.has(e.startTick)) grouped.set(e.startTick, []);
+                            grouped.get(e.startTick).push(e);
+                        });
+                        Array.from(grouped.keys()).sort((a, b) => a - b).forEach(t => {
+                            if (t > cur) {
+                                const gap = t - cur;
+                                const gt = durToType(gap);
+                                lines.push(`      <note><rest/><duration>${gap}</duration><voice>${voiceNum}</voice><type>${gt.type}</type>${gt.dot ? "<dot/>" : ""}<staff>${staffNum}</staff></note>`);
+                                cur = t;
+                            }
+                            const list = grouped.get(t);
+                            const notes = list.filter(e => !e.isRest && e.midi !== null);
+                            const rests = list.filter(e => e.isRest || e.midi === null);
+                            if (notes.length) {
+                                let stepDur = notes[0].durTicks;
+                                notes.forEach((ev, idx) => {
+                                    const sp = spellMidiInMeasure(ev.midi, keyFifths, accMap, ev.accidental);
+                                    const dt = durToType(ev.durTicks);
+                                    lines.push('      <note>');
+                                    if (idx > 0) lines.push('        <chord/>');
+                                    lines.push(`        <pitch><step>${sp.letter}</step>${sp.alter !== 0 ? `<alter>${sp.alter}</alter>` : ""}<octave>${sp.oct}</octave></pitch>`);
+                                    lines.push(`        <duration>${ev.durTicks}</duration>`);
+                                    if (ev.tied) lines.push('        <tie type="start"/>');
+                                    lines.push(`        <voice>${voiceNum}</voice>`);
+                                    lines.push(`        <type>${dt.type}</type>`);
+                                    if (dt.dot) lines.push('        <dot/>');
+                                    lines.push(`        <staff>${staffNum}</staff>`);
+                                    const hasNotations = ev.tied || (ev.finger >= 1 && ev.finger <= 5) || (ev.articulations && ev.articulations.length);
+                                    if (hasNotations) {
+                                        lines.push('        <notations>');
+                                        if (ev.tied) lines.push('          <tied type="start"/>');
+                                        if (ev.finger >= 1 && ev.finger <= 5) lines.push(`          <technical><fingering>${ev.finger}</fingering></technical>`);
+                                        if (ev.articulations && ev.articulations.length) {
+                                            lines.push('          <articulations>');
+                                            ev.articulations.forEach(a => {
+                                                if (a === "staccato" || a === "accent" || a === "tenuto") lines.push(`            <${a}/>`);
+                                                else if (a === "marcato") lines.push('            <strong-accent/>');
+                                            });
+                                            lines.push('          </articulations>');
+                                        }
+                                        lines.push('        </notations>');
+                                    }
+                                    lines.push('      </note>');
+                                    if (ev.durTicks < stepDur) stepDur = ev.durTicks;
+                                });
+                                cur = Math.min(m.endTick, t + stepDur);
+                            } else if (rests.length) {
+                                const r = rests[0];
+                                const dt = durToType(r.durTicks);
+                                lines.push(`      <note><rest/><duration>${r.durTicks}</duration><voice>${voiceNum}</voice><type>${dt.type}</type>${dt.dot ? "<dot/>" : ""}<staff>${staffNum}</staff></note>`);
+                                cur = Math.min(m.endTick, t + r.durTicks);
+                            }
+                        });
+                    };
+
+                    emitStaff("treble", 1, 1);
+                    lines.push(`      <backup><duration>${m.barTicks}</duration></backup>`);
+                    emitStaff("bass", 2, 2);
+
+                    if (m.repeatEnd) {
+                        lines.push('      <barline location="right"><repeat direction="backward"/></barline>');
+                    }
+                    lines.push('    </measure>');
+                });
+
+                lines.push('  </part>');
+                lines.push('</score-partwise>');
+                return lines.join("\n");
+            }
+
+            // Gắn sự kiện cố định cho Modal Xem Toàn Trang (Fullscreen Sheet Viewer)
+            (function bindSheetFullModalEvents() {
+                const byId = (id) => document.getElementById(id);
+                const bClose = byId("btnCloseSheetFull");
+                if (bClose) bClose.addEventListener("click", () => Studio.closeFullscreenSheet());
+                const bZOut = byId("btnFullZoomOut");
+                if (bZOut) bZOut.addEventListener("click", () => {
+                    Studio.fullSheetZoom = Math.max(0.55, Math.round(((Studio.fullSheetZoom || 1) - 0.1) * 100) / 100);
+                    Studio.updateFullscreenHeader();
+                    Studio.renderFullscreenSheetSvg();
+                });
+                const bZReset = byId("btnFullZoomReset");
+                if (bZReset) bZReset.addEventListener("click", () => {
+                    Studio.fullSheetZoom = 1.0;
+                    Studio.updateFullscreenHeader();
+                    Studio.renderFullscreenSheetSvg();
+                });
+                const bZIn = byId("btnFullZoomIn");
+                if (bZIn) bZIn.addEventListener("click", () => {
+                    Studio.fullSheetZoom = Math.min(1.8, Math.round(((Studio.fullSheetZoom || 1) + 0.1) * 100) / 100);
+                    Studio.updateFullscreenHeader();
+                    Studio.renderFullscreenSheetSvg();
+                });
+                const bZFit = byId("btnFullZoomFit");
+                if (bZFit) bZFit.addEventListener("click", () => Studio.fitFullscreenZoom());
+                const bFing = byId("btnFullFingering");
+                if (bFing) bFing.addEventListener("click", () => {
+                    Studio.showSheetFingering = !Studio.showSheetFingering;
+                    Studio.updateFullscreenHeader();
+                    Studio.renderStudioSvgOnly();
+                });
+                const bPlay = byId("btnFullPlay");
+                if (bPlay) bPlay.addEventListener("click", () => {
+                    if (!Studio.currentSheet) return;
+                    if (Studio.running) {
+                        Studio.stopAll();
+                        Studio.render();
+                    } else {
+                        Studio.studioMode = "playback";
+                        Studio.startTimedRun("playback");
+                    }
+                    Studio.updateFullscreenHeader();
+                });
+                const bPng = byId("btnFullDlPng");
+                if (bPng) bPng.addEventListener("click", () => Studio.downloadSheetPng());
+                const bPdf = byId("btnFullDlPdf");
+                if (bPdf) bPdf.addEventListener("click", () => Studio.printSheetPdf());
+                const bXml = byId("btnFullDlXml");
+                if (bXml) bXml.addEventListener("click", () => Studio.downloadSheetMusicXml());
+
+                window.addEventListener("keydown", e => {
+                    if (e.key === "Escape" && Studio.fullscreenOpen) {
+                        e.preventDefault();
+                        Studio.closeFullscreenSheet();
+                    }
+                });
+                document.addEventListener("click", e => {
+                    if (!Studio.dlMenuOpen) return;
+                    const wrap = e.target && e.target.closest ? e.target.closest(".studio-dl-wrap") : null;
+                    if (!wrap) {
+                        Studio.dlMenuOpen = false;
+                        const m = document.getElementById("studioDlMenu");
+                        if (m) m.classList.add("hidden");
+                    }
+                });
+            })();
 
             // Cho phép dán ảnh trực tiếp (Ctrl+V / Cmd+V) khi đang ở khu vực Sheet nhạc
             window.addEventListener("paste", async (e) => {
@@ -14117,7 +15062,8 @@
                 parseMxlArrayBuffer,
                 parseMidiFileBuffer,
                 sliceSheetImageIntoSystems,
-                assembleCompactBarsToSheet
+                assembleCompactBarsToSheet,
+                exportSheetToMusicXml
             };
         })();
     </script>
