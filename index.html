@@ -2170,6 +2170,831 @@
             background: #f1f5f9;
             color: #0f766e;
         }
+
+        /* =====================================================================
+           COMMERCIAL APP SHELL & UNIFIED 60-30-10 DESIGN SYSTEM
+           ===================================================================== */
+        :root {
+            --bg-page: #f8fafc;
+            --accent: #0d9488;
+            --accent-hover: #0f766e;
+            --accent-soft: #f0fdfa;
+            --accent-border: #99f6e4;
+            --sidebar-w: 228px;
+            --topbar-h: 54px;
+            --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
+            --shadow-card-hover: 0 8px 24px rgba(15, 23, 42, 0.08);
+            --music-serif: "Georgia", "Times New Roman", "Segoe UI Symbol", "Apple Symbols", "Noto Music", serif;
+        }
+
+        html, body {
+            background: var(--bg-page);
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+            line-height: 1.45;
+            overflow: hidden;
+        }
+
+        .app-shell {
+            display: flex;
+            flex: 1;
+            min-height: 0;
+            height: 100vh;
+            height: 100dvh;
+            width: 100%;
+            overflow: hidden;
+            background: var(--bg-page);
+        }
+
+        /* Left Sidebar (Desktop) */
+        .app-sidebar {
+            width: var(--sidebar-w);
+            flex-shrink: 0;
+            background: #ffffff;
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            padding: 14px 12px 12px;
+            gap: 14px;
+            z-index: 40;
+            user-select: none;
+        }
+
+        .app-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 4px 6px 8px;
+            border-bottom: 1px solid #f1f5f9;
+            cursor: pointer;
+        }
+
+        .app-brand-logo {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #0d9488, #0f766e);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(13, 148, 136, 0.28);
+        }
+
+        .app-brand-text {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .app-brand-name {
+            font-size: 14.5px;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+        }
+
+        .app-brand-sub {
+            font-size: 10.5px;
+            font-weight: 600;
+            color: #64748b;
+            line-height: 1.25;
+        }
+
+        .app-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex: 1;
+        }
+
+        .app-nav-section {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #94a3b8;
+            padding: 8px 10px 4px;
+        }
+
+        .app-nav-item {
+            appearance: none;
+            border: 1px solid transparent;
+            background: transparent;
+            color: #475569;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            height: 40px;
+            padding: 0 11px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align: left;
+            transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+            position: relative;
+        }
+
+        .app-nav-item svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.85;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .app-nav-item:hover {
+            background: #f8fafc;
+            color: #0f172a;
+        }
+
+        .app-nav-item.active {
+            background: var(--accent-soft);
+            color: var(--accent-hover);
+            border-color: #ccfbf1;
+            font-weight: 700;
+        }
+
+        .app-nav-badge {
+            margin-left: auto;
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 1px 7px;
+            border-radius: 999px;
+            background: #f1f5f9;
+            color: #475569;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .app-nav-item.active .app-nav-badge {
+            background: #ccfbf1;
+            color: #0f766e;
+        }
+
+        .app-sidebar-foot {
+            border-top: 1px solid #f1f5f9;
+            padding-top: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .app-sidebar-foot .live-stats-pill {
+            width: 100%;
+            justify-content: center;
+            height: auto;
+            padding: 6px 8px;
+            font-size: 10.5px;
+            flex-wrap: wrap;
+            gap: 3px 6px;
+        }
+        .app-sidebar-foot .live-stats-sep-total {
+            display: none;
+        }
+        .app-sidebar-foot .live-stats-total-wrap {
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Main column: TopBar + Content Stage */
+        .app-main {
+            flex: 1;
+            min-width: 0;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .app-topbar {
+            height: var(--topbar-h);
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            z-index: 35;
+        }
+
+        .app-topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .app-topbar-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.015em;
+            white-space: nowrap;
+        }
+
+        .app-subnav {
+            display: inline-flex;
+            align-items: center;
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 3px;
+            gap: 3px;
+        }
+
+        .app-subnav-btn {
+            appearance: none;
+            border: none;
+            background: transparent;
+            color: #475569;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            height: 28px;
+            padding: 0 12px;
+            border-radius: 7px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            transition: all 0.14s ease;
+        }
+
+        .app-subnav-btn svg {
+            width: 14px;
+            height: 14px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .app-subnav-btn:hover {
+            color: #0f172a;
+        }
+
+        .app-subnav-btn.active {
+            background: #ffffff;
+            color: var(--accent-hover);
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+        }
+
+        .app-topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .shell-status-btn {
+            appearance: none;
+            border: 1px solid var(--border-strong);
+            background: #ffffff;
+            color: #334155;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            height: 32px;
+            padding: 0 11px;
+            border-radius: 9px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            white-space: nowrap;
+            transition: all 0.14s ease;
+        }
+
+        .shell-status-btn svg {
+            width: 15px;
+            height: 15px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.9;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0;
+        }
+
+        .shell-status-btn:hover {
+            background: #f8fafc;
+            border-color: #94a3b8;
+            color: #0f172a;
+        }
+
+        .shell-status-btn.connected,
+        .shell-status-btn.is-synced {
+            background: #ecfdf5;
+            border-color: #6ee7b7;
+            color: #047857;
+        }
+
+        .app-stage {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Integrate #testView seamlessly inside App Shell; full-viewport only in active focus session */
+        #testView {
+            position: relative;
+            inset: auto;
+            z-index: auto;
+            flex: 1;
+            min-height: 0;
+            background: var(--bg-page);
+        }
+
+        #testView.is-focus-session {
+            position: fixed;
+            inset: 0;
+            z-index: 80;
+        }
+
+        #testTopHeader {
+            display: none !important;
+        }
+
+        /* Refine existing cards & buttons for cohesive commercial polish */
+        .card {
+            border-radius: 14px;
+            border-color: var(--border);
+            box-shadow: var(--shadow-card);
+        }
+
+        .btn-start-big {
+            background: linear-gradient(135deg, #0d9488, #0f766e);
+            box-shadow: 0 2px 8px rgba(13, 148, 136, 0.24);
+        }
+
+        .btn-start-big:hover:not(:disabled) {
+            background: linear-gradient(135deg, #0f766e, #115e59);
+        }
+
+        .toolbar-wrap {
+            position: relative;
+            background: #ffffff;
+            box-shadow: none;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* =====================================================================
+           DASHBOARD & SETTINGS HUB VIEWS
+           ===================================================================== */
+        .shell-scroll-view {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 20px 22px 36px;
+        }
+
+        .shell-container {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .dash-hero {
+            background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 58%, #e0f2fe 100%);
+            border: 1px solid #ccfbf1;
+            border-radius: 18px;
+            padding: 22px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+            box-shadow: var(--shadow-card);
+        }
+
+        .dash-hero-title {
+            margin: 0 0 6px;
+            font-size: 21px;
+            font-weight: 850;
+            color: #0f172a;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+        }
+
+        .dash-hero-sub {
+            margin: 0;
+            font-size: 13.5px;
+            color: #475569;
+            line-height: 1.5;
+            max-width: 560px;
+        }
+
+        .dash-hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary-cta {
+            appearance: none;
+            border: none;
+            background: var(--accent);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 700;
+            height: 42px;
+            padding: 0 18px;
+            border-radius: 11px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+            transition: background-color 0.14s ease, transform 0.08s ease;
+        }
+
+        .btn-primary-cta:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-primary-cta:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary-cta {
+            appearance: none;
+            border: 1px solid var(--border-strong);
+            background: #ffffff;
+            color: #0f172a;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            height: 42px;
+            padding: 0 15px;
+            border-radius: 11px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.14s ease;
+        }
+
+        .btn-secondary-cta:hover {
+            background: #f8fafc;
+            border-color: #94a3b8;
+        }
+
+        .btn-primary-cta svg,
+        .btn-secondary-cta svg {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .dash-section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: -8px;
+        }
+
+        .dash-section-title {
+            font-size: 14px;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.01em;
+        }
+
+        .dash-link-btn {
+            appearance: none;
+            border: none;
+            background: transparent;
+            color: var(--accent-hover);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 3px 6px;
+            border-radius: 6px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .dash-link-btn:hover {
+            background: var(--accent-soft);
+        }
+
+        .dash-metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .metric-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .metric-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .metric-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #64748b;
+        }
+
+        .metric-val {
+            font-size: 24px;
+            font-weight: 850;
+            color: #0f172a;
+            letter-spacing: -0.02em;
+            font-variant-numeric: tabular-nums;
+            line-height: 1.1;
+        }
+
+        .metric-sub {
+            font-size: 12px;
+            color: #475569;
+            line-height: 1.4;
+        }
+
+        .prog-track {
+            width: 100%;
+            height: 7px;
+            border-radius: 999px;
+            background: #e2e8f0;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .prog-seg-green { background: #16a34a; height: 100%; }
+        .prog-seg-amber { background: #f59e0b; height: 100%; }
+        .prog-seg-red { background: #ef4444; height: 100%; }
+        .prog-seg-teal { background: #0d9488; height: 100%; }
+
+        .dash-modules-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .module-card {
+            appearance: none;
+            text-align: left;
+            font-family: inherit;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            box-shadow: var(--shadow-card);
+            transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+        }
+
+        .module-card:hover {
+            border-color: var(--accent-border);
+            box-shadow: var(--shadow-card-hover);
+            transform: translateY(-2px);
+        }
+
+        .module-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: var(--accent-soft);
+            color: var(--accent-hover);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .module-icon svg {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.85;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .module-title {
+            font-size: 14px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .module-desc {
+            font-size: 12px;
+            color: #64748b;
+            line-height: 1.45;
+        }
+
+        .dash-sheets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+            gap: 12px;
+        }
+
+        .dash-sheet-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .settings-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .settings-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .settings-card-title {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 14.5px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .settings-card-title svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--accent-hover);
+            fill: none;
+            stroke-width: 1.9;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .status-chip {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .status-chip.ok {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        /* Responsive: Tablet Rail (<=1040px) & Mobile Bottom Nav (<=720px) */
+        @media (max-width: 1040px) {
+            :root { --sidebar-w: 70px; }
+            .app-sidebar {
+                padding: 12px 8px;
+                align-items: center;
+            }
+            .app-brand {
+                padding: 2px 0 8px;
+                justify-content: center;
+            }
+            .app-brand-text,
+            .app-nav-section,
+            .app-nav-label,
+            .app-nav-badge,
+            .app-sidebar-foot {
+                display: none;
+            }
+            .app-nav {
+                width: 100%;
+                align-items: center;
+            }
+            .app-nav-item {
+                width: 48px;
+                height: 44px;
+                padding: 0;
+                justify-content: center;
+            }
+            .dash-modules-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 720px) {
+            .app-shell {
+                flex-direction: column-reverse;
+            }
+            .app-sidebar {
+                width: 100%;
+                height: 60px;
+                flex-direction: row;
+                border-right: none;
+                border-top: 1px solid var(--border);
+                padding: 4px 6px;
+                gap: 0;
+                justify-content: space-around;
+                align-items: center;
+            }
+            .app-brand,
+            .app-nav-section,
+            .app-nav-badge,
+            .app-sidebar-foot {
+                display: none;
+            }
+            .app-nav {
+                flex-direction: row;
+                width: 100%;
+                justify-content: space-around;
+                gap: 2px;
+            }
+            .app-nav-item {
+                flex: 1;
+                width: auto;
+                height: 50px;
+                flex-direction: column;
+                justify-content: center;
+                gap: 3px;
+                padding: 4px 2px;
+                border-radius: 9px;
+            }
+            .app-nav-label {
+                display: block;
+                font-size: 10px;
+                font-weight: 700;
+                line-height: 1;
+                white-space: nowrap;
+            }
+            .app-topbar {
+                padding: 0 12px;
+                height: 50px;
+            }
+            .app-topbar-title {
+                font-size: 13.5px;
+            }
+            .shell-scroll-view {
+                padding: 14px 12px 24px;
+            }
+            .dash-metrics-grid,
+            .settings-grid {
+                grid-template-columns: 1fr;
+            }
+            .dash-modules-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .shell-status-text-hide-sm {
+                display: none;
+            }
+        }
     </style>
 </head>
 <body>
@@ -2177,154 +3002,233 @@
     <div id="bgScanBar" class="bg-scan-bar hidden" role="status" aria-live="polite"></div>
 
     <!-- =====================================================================
-         MÀN HÌNH CHÍNH: KHUÔN NHẠC 88 NỐT ("VỪA 1 KHE") + BẢN ĐỒ NHIỆT THỦ CÔNG
+         COMMERCIAL APP SHELL (SIDEBAR + TOP BAR + 5 MAIN DESTINATIONS)
          ===================================================================== -->
-    <div id="mainView">
-        <header class="toolbar-wrap">
-            <div class="toolbar">
-                <!-- HÀNG 1 -->
-                <div class="toolbar-row">
-                    <button type="button" id="btnOpenTest" class="btn test-cta">⚡ Luyện nốt</button>
-                    <button type="button" id="btnOpenRhythm" class="btn rhythm-cta">🥁 Luyện nhịp</button>
-                    <button type="button" id="btnOpenSymbols" class="btn symbols-cta" title="Kho 100+ ký hiệu nhạc piano: Học bài &amp; Test Flashcard / Ghép cặp / MIDI">🎼 Ký hiệu</button>
-                    <button type="button" id="btnOpenSheets" class="btn sheets-cta" title="Quét ảnh/PDF/MusicXML/MIDI &amp; Thư viện tập đàn theo Sheet">📄 Sheet nhạc</button>
-                    <button type="button" id="btnHeatmap" class="btn heatmap-btn" title="Xem &amp; đổi màu độ thành thạo trực tiếp trên 2 khuôn nhạc">🔥 Độ thành thạo</button>
-                    <button type="button" id="btnMidiMain" class="btn midi-main-btn" title="Kết nối &amp; kiểm tra tín hiệu đàn MIDI">
-                        <span class="midi-dot"></span>
-                        <span class="midi-label">🎹 MIDI</span>
-                    </button>
-                    <button type="button" id="btnCloudSync" class="btn cloud-btn" title="Đăng nhập &amp; đồng bộ tiến độ giữa Tab S7+, PC, điện thoại">☁ <span id="cloudSyncLabel">Đồng bộ</span></button>
-
-                    <div class="btn-group" role="group" aria-label="Chế độ phân bố nốt">
-                        <button type="button" class="btn active-teal" data-dist="hide">Thu gọn</button>
-                        <button type="button" class="btn" data-dist="splitC4">Chia C4</button>
-                        <button type="button" class="btn" data-dist="all">Đủ 88</button>
-                    </div>
-
-                    <div class="btn-group" role="group" aria-label="Số phím">
-                        <button type="button" id="btnAllKeys" class="btn active-teal">88</button>
-                        <button type="button" id="btnNatKeys" class="btn">52 trắng</button>
-                    </div>
-
-                    <div class="btn-group" role="group" aria-label="Dấu hóa">
-                        <button type="button" id="btnSharp" class="btn active-dark">♯</button>
-                        <button type="button" id="btnFlat" class="btn">♭</button>
-                    </div>
-
-                    <div class="slider-box" role="group" aria-label="Thu phóng">
-                        <button type="button" id="btnZoomOut" class="btn icon-btn" title="Thu nhỏ (-)">−</button>
-                        <input type="range" id="zoomSlider" class="ctrl-slider" min="20" max="300" step="5" value="100">
-                        <button type="button" id="btnZoomPct" class="btn pct-btn" title="Về 100% (Phím 0)">100%</button>
-                        <button type="button" id="btnZoomIn" class="btn icon-btn" title="Phóng to (+)">+</button>
-                        <button type="button" id="btnFitWidth" class="btn" title="Vừa chiều rộng">Rộng</button>
-                        <button type="button" id="btnFitPage" class="btn" title="Vừa toàn trang">Trang</button>
-                    </div>
-
-                    <button type="button" id="btnToggleRow2" class="btn chip" title="Thu gọn / mở rộng thanh tùy chỉnh khuôn nhạc">▴ Tùy chỉnh</button>
-                    <button type="button" id="btnExportPng" class="btn export-btn">⬇ PNG</button>
-                </div>
-
-                <!-- HÀNG 2 (TÙY CHỈNH KHUÔN NHẠC — CÓ THỂ THU GỌN) -->
-                <div id="mainToolbarRow2" class="toolbar-row">
-                    <div class="btn-group" role="group" aria-label="Cỡ nốt">
-                        <span class="group-label" style="padding:0 3px 0 5px;">Cỡ</span>
-                        <button type="button" class="btn" data-size="small">Nhỏ</button>
-                        <button type="button" class="btn active-teal" data-size="fit">1 khe</button>
-                        <button type="button" class="btn" data-size="large">Lớn</button>
-                    </div>
-
-                    <div class="btn-group" role="group" aria-label="Giới hạn dòng kẻ phụ">
-                        <span class="group-label" style="padding:0 3px 0 5px;">Dòng phụ</span>
-                        <button type="button" class="btn" data-limit="0">0</button>
-                        <button type="button" class="btn" data-limit="1">±1</button>
-                        <button type="button" class="btn" data-limit="2">±2</button>
-                        <button type="button" class="btn active-teal" data-limit="3">±3</button>
-                        <button type="button" class="btn" data-limit="4">±4</button>
-                        <button type="button" class="btn" data-limit="5">±5</button>
-                        <button type="button" class="btn" data-limit="6">±6</button>
-                        <button type="button" class="btn" data-limit="all">Đủ</button>
-                    </div>
-
-                    <div class="btn-group" role="group" aria-label="Kiểu vẽ dòng kẻ phụ">
-                        <button type="button" class="btn active-dark" data-style="compact">Gọn</button>
-                        <button type="button" class="btn" data-style="c_only">Chỉ C</button>
-                        <button type="button" class="btn" data-style="stacked">Xếp đủ</button>
-                    </div>
-
-                    <div class="slider-box">
-                        <span class="group-label">KC 2 khuôn</span>
-                        <input type="range" id="gapSlider" class="ctrl-slider" min="-100" max="120" step="2" value="28">
-                        <span id="gapVal" class="slider-val">28px</span>
-                    </div>
-
-                    <button type="button" id="btnMainNums" class="btn chip on-main">Số chính</button>
-                    <button type="button" id="btnLedgerNums" class="btn chip on-ledger">Số phụ</button>
-                    <button type="button" id="btnInlineNums" class="btn chip on-inline">Sát nốt</button>
-                    <button type="button" id="btnGuides" class="btn chip on-guide">Gióng</button>
-                    <button type="button" id="btnHoverReveal" class="btn chip on-hover">Rê chuột</button>
+    <div id="appShell" class="app-shell">
+        <aside id="appSidebar" class="app-sidebar" aria-label="Điều hướng chính">
+            <div id="appBrandHome" class="app-brand" role="button" tabindex="0" title="Về trang Tổng quan">
+                <span class="app-brand-logo" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <rect x="2" y="4" width="20" height="16" rx="3" fill="#ffffff"/>
+                        <line x1="7" y1="4" x2="7" y2="20" stroke="#cbd5e1" stroke-width="1.3"/>
+                        <line x1="12" y1="4" x2="12" y2="20" stroke="#cbd5e1" stroke-width="1.3"/>
+                        <line x1="17" y1="4" x2="17" y2="20" stroke="#cbd5e1" stroke-width="1.3"/>
+                        <rect x="5.2" y="4" width="3.4" height="9.5" rx="1" fill="#0f172a"/>
+                        <rect x="10.3" y="4" width="3.4" height="9.5" rx="1" fill="#0f172a"/>
+                        <rect x="15.4" y="4" width="3.4" height="9.5" rx="1" fill="#0f172a"/>
+                    </svg>
+                </span>
+                <div class="app-brand-text">
+                    <span class="app-brand-name">MiraVu Piano</span>
+                    <span class="app-brand-sub">Studio Luyện Đàn MIDI</span>
                 </div>
             </div>
 
-            <!-- Thanh công cụ đổi màu thủ công khi bật Độ thành thạo -->
-            <div id="heatmapBar" class="heatmap-bar hidden">
-                <div class="brush-group">
-                    <span style="font-weight:800;color:#9a3412;">🎨 Chế độ chạm nốt:</span>
-                    <button type="button" class="brush-btn active" data-brush="view">👁 Xem &amp; nghe</button>
-                    <button type="button" class="brush-btn" data-brush="green"><i class="legend-dot" style="background:#16a34a"></i>Tô Thành thạo</button>
-                    <button type="button" class="brush-btn" data-brush="amber"><i class="legend-dot" style="background:#d97706"></i>Tô Chậm / Quen</button>
-                    <button type="button" class="brush-btn" data-brush="red"><i class="legend-dot" style="background:#dc2626"></i>Tô Hay nhầm</button>
-                    <button type="button" class="brush-btn" data-brush="gray"><i class="legend-dot" style="background:#94a3b8"></i>Tô Chưa luyện</button>
-                    <button type="button" class="brush-btn" data-brush="auto">🔄 Về tự động</button>
-                </div>
-                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                    <span style="font-size:11px;color:#9a3412;">Chấm trắng góc trên = màu đặt thủ công</span>
-                    <button type="button" id="btnHeatmapUndo" class="opt-btn" style="padding:3px 8px;font-size:11px;" disabled title="Hoàn tác tô màu (Ctrl+Z)">↩ Undo</button>
-                    <button type="button" id="btnHeatmapRedo" class="opt-btn" style="padding:3px 8px;font-size:11px;" disabled title="Làm lại tô màu (Ctrl+Y)">↪ Redo</button>
-                    <button type="button" id="btnOpenMasteryModal" class="opt-btn" style="padding:3px 9px;font-size:11px;background:#ffffff;border-color:#ea580c;color:#c2410c;">⚙ Tiêu chuẩn thành thạo</button>
-                    <button type="button" id="btnClearOverrides" class="opt-btn" style="padding:3px 8px;font-size:11px;border-color:#fdba74;color:#9a3412;">Xóa màu thủ công</button>
-                </div>
-            </div>
+            <nav class="app-nav" aria-label="Khu vực học tập">
+                <div class="app-nav-section">Không gian học</div>
+                <button type="button" class="app-nav-item active" data-nav="home" title="Tổng quan tiến độ &amp; bài luyện hôm nay">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/></svg>
+                    <span class="app-nav-label">Tổng quan</span>
+                </button>
+                <button type="button" class="app-nav-item" data-nav="sheets" title="Thư viện bản nhạc, Quét AI &amp; Tập đàn MIDI">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                    <span class="app-nav-label">Bản nhạc</span>
+                    <span id="navBadgeSheets" class="app-nav-badge">0</span>
+                </button>
+                <button type="button" class="app-nav-item" data-nav="practice" title="Luyện đọc nốt, nhịp phách và 107 ký hiệu">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+                    <span class="app-nav-label">Luyện tập</span>
+                </button>
+                <button type="button" class="app-nav-item" data-nav="explorer" title="Bản đồ 88 nốt trên 2 khuôn nhạc &amp; độ thành thạo">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 4v9"/><path d="M12 4v9"/><path d="M16 4v9"/></svg>
+                    <span class="app-nav-label">Bản đồ 88 nốt</span>
+                </button>
 
-            <div class="status-bar">
-                <div class="status-info">
-                    <span id="summaryText">Đang khởi tạo...</span>
-                </div>
-                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto;">
-                    <span id="activeNoteWrap" style="display:none;align-items:center;gap:6px;flex-wrap:wrap;">
-                        <span id="activeNotePill" class="note-pill">C4</span>
-                        <span id="activeNoteDetail" style="color:#0f172a;font-weight:700;"></span>
-                        <span id="quickColorWrap" class="quick-color-btns hidden" title="Đổi màu thành thạo nhanh cho nốt vừa chọn">
-                            <button type="button" class="qc-dot" data-qc="green" style="background:#16a34a" title="Đặt Thành thạo (Xanh)"></button>
-                            <button type="button" class="qc-dot" data-qc="amber" style="background:#d97706" title="Đặt Đang quen / Chậm (Vàng)"></button>
-                            <button type="button" class="qc-dot" data-qc="red" style="background:#dc2626" title="Đặt Hay nhầm (Đỏ)"></button>
-                            <button type="button" class="qc-dot" data-qc="gray" style="background:#94a3b8" title="Đặt Chưa luyện (Xám)"></button>
-                            <button type="button" class="qc-dot" data-qc="auto" style="background:#ffffff;color:#0f172a" title="Về màu tự động theo thống kê">↺</button>
+                <div class="app-nav-section" style="margin-top:8px;">Hệ thống</div>
+                <button type="button" class="app-nav-item" data-nav="settings" title="Cài đặt MIDI, Đồng bộ đám mây, Tiêu chuẩn thuộc &amp; API Key">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <span class="app-nav-label">Cài đặt</span>
+                </button>
+            </nav>
+
+            <div class="app-sidebar-foot">
+                <div id="live-stats-pill" class="live-stats-pill" title="Thống kê truy cập thời gian thực">
+                    <span class="live-stats-online">
+                        <span class="live-dot-wrap">
+                            <span class="live-dot-ping"></span>
+                            <span class="live-dot-core"></span>
                         </span>
+                        <span>Trực tuyến:</span>
+                        <strong id="stat-online">1</strong>
                     </span>
-                    <div id="live-stats-pill" class="live-stats-pill" title="Thống kê truy cập thời gian thực">
-                        <span class="live-stats-online">
-                            <span class="live-dot-wrap">
-                                <span class="live-dot-ping"></span>
-                                <span class="live-dot-core"></span>
-                            </span>
-                            <span>Online:</span>
-                            <strong id="stat-online">1</strong>
-                        </span>
-                        <span class="live-stats-sep">|</span>
-                        <span title="Lượt ghé thăm trong ngày hôm nay">Hôm nay: <strong id="stat-today">—</strong></span>
-                        <span class="live-stats-sep live-stats-sep-total">|</span>
-                        <span class="live-stats-total-wrap" title="Tổng lượt ghé thăm từ trước đến nay">Tổng: <strong id="stat-total">—</strong></span>
-                    </div>
+                    <span class="live-stats-sep">|</span>
+                    <span title="Lượt ghé thăm hôm nay">Hôm nay: <strong id="stat-today">—</strong></span>
+                    <span class="live-stats-sep live-stats-sep-total">|</span>
+                    <span class="live-stats-total-wrap" title="Tổng lượt ghé thăm">Tổng: <strong id="stat-total">—</strong></span>
                 </div>
             </div>
-        </header>
+        </aside>
 
-        <main class="stage">
-            <div id="scrollArea" class="scroll-area">
-                <div id="sheetCard" class="sheet-card"></div>
-            </div>
-        </main>
-    </div>
+        <div class="app-main">
+            <header id="appTopBar" class="app-topbar">
+                <div class="app-topbar-left">
+                    <span id="appTopTitle" class="app-topbar-title">Tổng quan</span>
+                    <div id="appSubNavPractice" class="app-subnav hidden" role="tablist" aria-label="Chọn kỹ năng luyện tập">
+                        <button type="button" class="app-subnav-btn active" data-subpractice="pitch" role="tab">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                            <span>Đọc nốt</span>
+                        </button>
+                        <button type="button" class="app-subnav-btn" data-subpractice="rhythm" role="tab">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+                            <span>Nhịp phách</span>
+                        </button>
+                        <button type="button" class="app-subnav-btn" data-subpractice="symbols" role="tab">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                            <span>Ký hiệu</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="app-topbar-right">
+                    <button type="button" id="btnMidiMain" class="shell-status-btn" title="Kết nối &amp; kiểm tra tín hiệu đàn MIDI">
+                        <span class="midi-dot"></span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="7" y1="5" x2="7" y2="19"/><line x1="12" y1="5" x2="12" y2="19"/><line x1="17" y1="5" x2="17" y2="19"/></svg>
+                        <span class="midi-label">Kết nối MIDI</span>
+                    </button>
+                    <button type="button" id="btnCloudSync" class="shell-status-btn" title="Đăng nhập &amp; đồng bộ tiến độ giữa các thiết bị">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+                        <span id="cloudSyncLabel" class="shell-status-text-hide-sm">Đồng bộ</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="app-stage">
+                <!-- VIEW 1: TỔNG QUAN (COMMERCIAL DASHBOARD) -->
+                <section id="dashboardView" class="shell-scroll-view" aria-label="Tổng quan luyện tập"></section>
+
+                <!-- VIEW 2: BẢN ĐỒ 88 NỐT & ĐỘ THÀNH THẠO (EXPLORER) -->
+                <div id="mainView" class="hidden">
+                    <header class="toolbar-wrap">
+                        <div class="toolbar">
+                            <!-- HÀNG 1: GỌN GÀNG, TẬP TRUNG VÀO KHUÔN NHẠC -->
+                            <div class="toolbar-row">
+                                <button type="button" id="btnHeatmap" class="btn heatmap-btn" title="Xem &amp; đổi màu độ thành thạo trực tiếp trên 2 khuôn nhạc">Độ thành thạo</button>
+
+                                <div class="btn-group" role="group" aria-label="Chế độ phân bố nốt">
+                                    <button type="button" class="btn active-teal" data-dist="hide">Thu gọn</button>
+                                    <button type="button" class="btn" data-dist="splitC4">Chia tại C4</button>
+                                    <button type="button" class="btn" data-dist="all">Hiện đủ 88</button>
+                                </div>
+
+                                <div class="btn-group" role="group" aria-label="Loại phím hiển thị">
+                                    <button type="button" id="btnAllKeys" class="btn active-teal">88 phím</button>
+                                    <button type="button" id="btnNatKeys" class="btn">52 phím trắng</button>
+                                </div>
+
+                                <div class="btn-group" role="group" aria-label="Dấu hóa">
+                                    <button type="button" id="btnSharp" class="btn active-dark" title="Hiển thị dấu thăng">♯ Thăng</button>
+                                    <button type="button" id="btnFlat" class="btn" title="Hiển thị dấu giáng">♭ Giáng</button>
+                                </div>
+
+                                <div class="slider-box" role="group" aria-label="Thu phóng">
+                                    <button type="button" id="btnZoomOut" class="btn icon-btn" title="Thu nhỏ (-)">−</button>
+                                    <input type="range" id="zoomSlider" class="ctrl-slider" min="20" max="300" step="5" value="100">
+                                    <button type="button" id="btnZoomPct" class="btn pct-btn" title="Đặt lại 100% (Phím 0)">100%</button>
+                                    <button type="button" id="btnZoomIn" class="btn icon-btn" title="Phóng to (+)">+</button>
+                                    <button type="button" id="btnFitWidth" class="btn" title="Thu phóng vừa chiều rộng màn hình">Vừa rộng</button>
+                                    <button type="button" id="btnFitPage" class="btn" title="Thu phóng vừa trọn màn hình">Vừa trang</button>
+                                </div>
+
+                                <button type="button" id="btnToggleRow2" class="btn chip" title="Mở rộng / thu gọn tùy chỉnh hiển thị khuôn nhạc">▾ Tùy chỉnh khuôn</button>
+                                <button type="button" id="btnExportPng" class="btn export-btn" title="Tải xuống ảnh PNG sắc nét của khuôn nhạc">⬇ Tải ảnh PNG</button>
+                            </div>
+
+                            <!-- HÀNG 2 (TÙY CHỈNH NÂNG CAO — MẶC ĐỊNH THU GỌN ĐỂ CHỪA KHÔNG GIAN CHO KHUÔN NHẠC) -->
+                            <div id="mainToolbarRow2" class="toolbar-row hidden">
+                                <div class="btn-group" role="group" aria-label="Kích cỡ nốt">
+                                    <span class="group-label" style="padding:0 3px 0 5px;">Cỡ nốt</span>
+                                    <button type="button" class="btn" data-size="small">Nhỏ</button>
+                                    <button type="button" class="btn active-teal" data-size="fit">Vừa 1 khe</button>
+                                    <button type="button" class="btn" data-size="large">Lớn</button>
+                                </div>
+
+                                <div class="btn-group" role="group" aria-label="Giới hạn dòng kẻ phụ">
+                                    <span class="group-label" style="padding:0 3px 0 5px;">Dòng kẻ phụ</span>
+                                    <button type="button" class="btn" data-limit="0">0</button>
+                                    <button type="button" class="btn" data-limit="1">±1</button>
+                                    <button type="button" class="btn" data-limit="2">±2</button>
+                                    <button type="button" class="btn active-teal" data-limit="3">±3</button>
+                                    <button type="button" class="btn" data-limit="4">±4</button>
+                                    <button type="button" class="btn" data-limit="5">±5</button>
+                                    <button type="button" class="btn" data-limit="6">±6</button>
+                                    <button type="button" class="btn" data-limit="all">Tất cả</button>
+                                </div>
+
+                                <div class="btn-group" role="group" aria-label="Kiểu hiển thị dòng kẻ phụ">
+                                    <button type="button" class="btn active-dark" data-style="compact">Gọn gàng</button>
+                                    <button type="button" class="btn" data-style="c_only">Chỉ nốt Đô (C)</button>
+                                    <button type="button" class="btn" data-style="stacked">Đầy đủ</button>
+                                </div>
+
+                                <div class="slider-box">
+                                    <span class="group-label">Khoảng cách khuôn</span>
+                                    <input type="range" id="gapSlider" class="ctrl-slider" min="-100" max="120" step="2" value="28">
+                                    <span id="gapVal" class="slider-val">28px</span>
+                                </div>
+
+                                <button type="button" id="btnMainNums" class="btn chip on-main" title="Hiện số thứ tự 5 dòng chính (1–5)">Số dòng chính</button>
+                                <button type="button" id="btnLedgerNums" class="btn chip on-ledger" title="Hiện số thứ tự dòng kẻ phụ">Số dòng phụ</button>
+                                <button type="button" id="btnInlineNums" class="btn chip on-inline" title="Hiện nhãn dòng phụ sát ngay nốt nhạc">Nhãn sát nốt</button>
+                                <button type="button" id="btnGuides" class="btn chip on-guide" title="Hiện đường gióng mảnh kéo dài">Đường gióng</button>
+                                <button type="button" id="btnHoverReveal" class="btn chip on-hover" title="Tự hiện dòng kẻ phụ khi rê chuột qua nốt">Hiện khi rê chuột</button>
+                            </div>
+                        </div>
+
+                        <!-- Thanh công cụ đổi màu thủ công khi bật Độ thành thạo -->
+                        <div id="heatmapBar" class="heatmap-bar hidden">
+                            <div class="brush-group">
+                                <span style="font-weight:800;color:#9a3412;">Chế độ chạm nốt:</span>
+                                <button type="button" class="brush-btn active" data-brush="view">Xem &amp; nghe</button>
+                                <button type="button" class="brush-btn" data-brush="green"><i class="legend-dot" style="background:#16a34a"></i>Thành thạo</button>
+                                <button type="button" class="brush-btn" data-brush="amber"><i class="legend-dot" style="background:#d97706"></i>Đang quen / Chậm</button>
+                                <button type="button" class="brush-btn" data-brush="red"><i class="legend-dot" style="background:#dc2626"></i>Hay nhầm</button>
+                                <button type="button" class="brush-btn" data-brush="gray"><i class="legend-dot" style="background:#94a3b8"></i>Chưa luyện</button>
+                                <button type="button" class="brush-btn" data-brush="auto">Về tự động</button>
+                            </div>
+                            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                                <span style="font-size:11px;color:#9a3412;">Chấm trắng góc trên = màu đặt thủ công</span>
+                                <button type="button" id="btnHeatmapUndo" class="opt-btn" style="padding:3px 8px;font-size:11px;" disabled title="Hoàn tác tô màu (Ctrl+Z)">↩ Hoàn tác</button>
+                                <button type="button" id="btnHeatmapRedo" class="opt-btn" style="padding:3px 8px;font-size:11px;" disabled title="Làm lại tô màu (Ctrl+Y)">↪ Làm lại</button>
+                                <button type="button" id="btnOpenMasteryModal" class="opt-btn" style="padding:3px 9px;font-size:11px;background:#ffffff;border-color:#ea580c;color:#c2410c;">⚙ Tiêu chuẩn thành thạo</button>
+                                <button type="button" id="btnClearOverrides" class="opt-btn" style="padding:3px 8px;font-size:11px;border-color:#fdba74;color:#9a3412;">Xóa màu thủ công</button>
+                            </div>
+                        </div>
+
+                        <div class="status-bar">
+                            <div class="status-info">
+                                <span id="summaryText">Đang khởi tạo...</span>
+                            </div>
+                            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto;">
+                                <span id="activeNoteWrap" style="display:none;align-items:center;gap:6px;flex-wrap:wrap;">
+                                    <span id="activeNotePill" class="note-pill">C4</span>
+                                    <span id="activeNoteDetail" style="color:#0f172a;font-weight:700;"></span>
+                                    <span id="quickColorWrap" class="quick-color-btns hidden" title="Đổi màu thành thạo nhanh cho nốt vừa chọn">
+                                        <button type="button" class="qc-dot" data-qc="green" style="background:#16a34a" title="Đặt Thành thạo (Xanh)"></button>
+                                        <button type="button" class="qc-dot" data-qc="amber" style="background:#d97706" title="Đặt Đang quen / Chậm (Vàng)"></button>
+                                        <button type="button" class="qc-dot" data-qc="red" style="background:#dc2626" title="Đặt Hay nhầm (Đỏ)"></button>
+                                        <button type="button" class="qc-dot" data-qc="gray" style="background:#94a3b8" title="Đặt Chưa luyện (Xám)"></button>
+                                        <button type="button" class="qc-dot" data-qc="auto" style="background:#ffffff;color:#0f172a" title="Về màu tự động theo thống kê">↺</button>
+                                    </span>
+                                </span>
+                            </div>
+                        </div>
+                    </header>
+
+                    <main class="stage">
+                        <div id="scrollArea" class="scroll-area">
+                            <div id="sheetCard" class="sheet-card"></div>
+                        </div>
+                    </main>
+                </div>
 
     <!-- =====================================================================
          MÀN HÌNH LUYỆN TẬP / TEST MODE (PITCH + RHYTHM & METER)
@@ -2411,23 +3315,23 @@
                             <button type="button" class="opt-btn" data-tledger="4">±4</button>
                             <button type="button" class="opt-btn" data-tledger="5">±5</button>
                             <button type="button" class="opt-btn" data-tledger="6">±6</button>
-                            <button type="button" class="opt-btn" data-tledger="all">Đủ</button>
+                            <button type="button" class="opt-btn" data-tledger="all">Tất cả</button>
                         </div>
                     </div>
 
                     <!-- Khối Tự chấm nốt trực tiếp trên 2 khuôn nhạc -->
                     <div id="customPickerPanel" class="hidden" style="display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--border);padding-top:10px;">
                         <div class="pill-row" style="justify-content:space-between;">
-                            <span style="font-size:11.5px;font-weight:800;color:#0f766e;">Chạm trực tiếp vào nốt để bật/tắt đưa vào đề (tự lưu Cloud):</span>
+                            <span style="font-size:11.5px;font-weight:800;color:#0f766e;">Chạm trực tiếp vào nốt để thêm/bỏ khỏi bài luyện (tự đồng bộ):</span>
                             <span id="pickerCountBadge" class="note-pill" style="background:#0f766e;">0 nốt</span>
                         </div>
                         <div class="pill-row">
-                            <span style="font-size:11px;font-weight:700;color:#64748b;">Chọn theo quãng 8:</span>
-                            <button type="button" class="opt-btn" data-pickoct="2" style="padding:3px 7px;font-size:11px;">Q2</button>
-                            <button type="button" class="opt-btn" data-pickoct="3" style="padding:3px 7px;font-size:11px;">Q3</button>
-                            <button type="button" class="opt-btn" data-pickoct="4" style="padding:3px 7px;font-size:11px;">Q4</button>
-                            <button type="button" class="opt-btn" data-pickoct="5" style="padding:3px 7px;font-size:11px;">Q5</button>
-                            <button type="button" class="opt-btn" data-pickoct="6" style="padding:3px 7px;font-size:11px;">Q6</button>
+                            <span style="font-size:11px;font-weight:700;color:#64748b;">Chọn nhanh:</span>
+                            <button type="button" class="opt-btn" data-pickoct="2" style="padding:3px 7px;font-size:11px;">Quãng 2</button>
+                            <button type="button" class="opt-btn" data-pickoct="3" style="padding:3px 7px;font-size:11px;">Quãng 3</button>
+                            <button type="button" class="opt-btn" data-pickoct="4" style="padding:3px 7px;font-size:11px;">Quãng 4</button>
+                            <button type="button" class="opt-btn" data-pickoct="5" style="padding:3px 7px;font-size:11px;">Quãng 5</button>
+                            <button type="button" class="opt-btn" data-pickoct="6" style="padding:3px 7px;font-size:11px;">Quãng 6</button>
                             <button type="button" id="btnPickLedgerOnly" class="opt-btn" style="padding:3px 8px;font-size:11px;background:#f0fdfa;border-color:#5eead4;color:#0f766e;">Chỉ dòng phụ</button>
                             <button type="button" id="btnPickAllVisible" class="opt-btn" style="padding:3px 8px;font-size:11px;">Chọn hết khung</button>
                             <button type="button" id="btnPickClear" class="opt-btn" style="padding:3px 8px;font-size:11px;color:#b91c1c;border-color:#fecaca;">Bỏ chọn hết</button>
@@ -2438,7 +3342,7 @@
                     <!-- Khối riêng cho Tab Phạm vi ngẫu nhiên -->
                     <div id="randomScopeControls" class="hidden" style="display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--border);padding-top:10px;">
                         <div class="field-row">
-                            <span class="field-label">Số lượng nốt random</span>
+                            <span class="field-label">Số lượng nốt ngẫu nhiên</span>
                             <div class="pill-row" id="setupRandCountGroup">
                                 <button type="button" class="opt-btn" data-rcount="4">4</button>
                                 <button type="button" class="opt-btn" data-rcount="6">6</button>
@@ -2447,7 +3351,7 @@
                                 <button type="button" class="opt-btn" data-rcount="12">12</button>
                                 <button type="button" class="opt-btn" data-rcount="16">16</button>
                                 <button type="button" class="opt-btn" data-rcount="20">20</button>
-                                <input type="number" id="randCountInput" class="num-input" min="2" max="52" value="8" aria-label="Số lượng nốt random tùy chỉnh">
+                                <input type="number" id="randCountInput" class="num-input" min="2" max="52" value="8" aria-label="Số lượng nốt ngẫu nhiên tùy chỉnh">
                             </div>
                         </div>
 
@@ -2456,12 +3360,12 @@
                             <div class="pill-row" id="setupRandPatternGroup">
                                 <button type="button" class="opt-btn selected-dark" data-rpat="contiguous">Đoạn liên tiếp</button>
                                 <button type="button" class="opt-btn" data-rpat="scattered">Nốt rải rác</button>
-                                <button type="button" id="btnRerollScope" class="opt-btn" style="background:#0f766e;color:#fff;border-color:#0f766e;margin-left:auto;">🎲 Random phạm vi mới</button>
+                                <button type="button" id="btnRerollScope" class="opt-btn" style="background:#0f766e;color:#fff;border-color:#0f766e;margin-left:auto;">Tạo phạm vi mới</button>
                             </div>
                         </div>
 
                         <div class="preview-box">
-                            <span style="font-size:11.5px;font-weight:800;color:#0f766e;">👀 Xem trước phạm vi ngẫu nhiên (nhấn nốt để nghe thử)</span>
+                            <span style="font-size:11.5px;font-weight:800;color:#0f766e;">Xem trước phạm vi ngẫu nhiên (nhấn nốt để nghe thử)</span>
                             <div id="randomPreviewSvgWrap" class="preview-svg-wrap center-svg"></div>
                             <div id="randomPreviewSummary" class="preview-summary"></div>
                         </div>
@@ -2472,38 +3376,38 @@
                         <div class="field-row">
                             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
                                 <span class="field-label">Nhóm nốt muốn ôn tập (tính cả màu đặt thủ công)</span>
-                                <button type="button" id="btnOpenMasteryModalWeak" class="opt-btn" style="padding:3px 9px;font-size:11px;border-color:#ea580c;color:#c2410c;background:#fff7ed;">⚙ Sửa tiêu chuẩn thành thạo</button>
+                                <button type="button" id="btnOpenMasteryModalWeak" class="opt-btn" style="padding:3px 9px;font-size:11px;border-color:#ea580c;color:#c2410c;background:#fff7ed;">⚙ Tiêu chuẩn thành thạo</button>
                             </div>
                             <div class="pill-row">
-                                <button type="button" id="btnWeakRed" class="opt-btn selected-red">🔴 Hay nhầm / Chưa thuộc (<span id="cntWeakRed">0</span>)</button>
-                                <button type="button" id="btnWeakAmber" class="opt-btn selected-amber">🟠 Phản xạ chậm / Đang quen (<span id="cntWeakAmber">0</span>)</button>
-                                <button type="button" id="btnWeakGray" class="opt-btn">⚪ Chưa từng luyện (<span id="cntWeakGray">0</span>)</button>
+                                <button type="button" id="btnWeakRed" class="opt-btn selected-red">Hay nhầm / Chưa thuộc (<span id="cntWeakRed">0</span>)</button>
+                                <button type="button" id="btnWeakAmber" class="opt-btn selected-amber">Phản xạ chậm / Đang quen (<span id="cntWeakAmber">0</span>)</button>
+                                <button type="button" id="btnWeakGray" class="opt-btn">Chưa từng luyện (<span id="cntWeakGray">0</span>)</button>
                             </div>
                         </div>
                         <div id="weakRuleSummaryBar" style="font-size:11px;color:#475569;background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:6px 9px;"></div>
                         <div class="preview-box red-theme">
-                            <span style="font-size:11.5px;font-weight:800;color:#991b1b;">🎯 Danh sách nốt cần củng cố (ưu tiên nốt sai nhiều &amp; chậm nhất)</span>
+                            <span style="font-size:11.5px;font-weight:800;color:#991b1b;">Danh sách nốt cần củng cố (ưu tiên nốt sai nhiều &amp; chậm nhất)</span>
                             <div id="weakPreviewSvgWrap" class="preview-svg-wrap"></div>
                             <div id="weakPreviewSummary" class="preview-summary" style="color:#991b1b;"></div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Cột phải: Chế độ bài test & Tùy chọn thông minh -->
+                <!-- Cột phải: Chế độ luyện & Gợi ý -->
                 <div class="card">
-                    <div class="card-title"><span>2. Chế độ bài test &amp; Gợi ý</span></div>
+                    <div class="card-title"><span>2. Chế độ luyện &amp; Gợi ý</span></div>
 
                     <div class="field-row">
                         <span class="field-label">Kiểu ra đề</span>
                         <div class="pill-row" id="setupModeGroup">
-                            <button type="button" class="opt-btn selected" data-tmode="single">🎵 Từng nốt đơn</button>
-                            <button type="button" class="opt-btn" data-tmode="sequence">🎼 Chuỗi nhiều nốt</button>
-                            <button type="button" class="opt-btn" data-tmode="twohands">👐 Phối hợp 2 tay</button>
+                            <button type="button" class="opt-btn selected" data-tmode="single">Từng nốt đơn</button>
+                            <button type="button" class="opt-btn" data-tmode="sequence">Chuỗi nhiều nốt</button>
+                            <button type="button" class="opt-btn" data-tmode="twohands">Phối hợp 2 tay</button>
                         </div>
                     </div>
 
                     <div class="field-row hidden" id="setupSeqLenRow">
-                        <span class="field-label">Số nốt mỗi chuỗi (Sight-reading)</span>
+                        <span class="field-label">Số nốt mỗi chuỗi thị tấu</span>
                         <div class="pill-row" id="setupSeqLenGroup">
                             <button type="button" class="opt-btn" data-seqlen="4">4 nốt</button>
                             <button type="button" class="opt-btn selected-dark" data-seqlen="6">6 nốt</button>
@@ -2531,23 +3435,23 @@
                     </div>
 
                     <div class="field-row" style="border-top:1px solid var(--border);padding-top:10px;">
-                        <span class="field-label">Chế độ Gợi ý (Bật / Tắt toàn bộ gợi ý)</span>
+                        <span class="field-label">Chế độ gợi ý</span>
                         <div class="pill-row" id="setupHintModeGroup">
-                            <button type="button" class="opt-btn selected" data-thint="auto">💡 Tự động gợi ý khi bí</button>
-                            <button type="button" class="opt-btn" data-thint="manual">🖐 Chỉ hiện khi bấm</button>
-                            <button type="button" class="opt-btn" data-thint="off">🚫 Tắt hẳn gợi ý (Nghiêm ngặt)</button>
+                            <button type="button" class="opt-btn selected" data-thint="auto">Tự động khi bí</button>
+                            <button type="button" class="opt-btn" data-thint="manual">Chỉ hiện khi bấm</button>
+                            <button type="button" class="opt-btn" data-thint="off">Tắt hẳn (Nghiêm ngặt)</button>
                         </div>
-                        <span id="hintModeDesc" style="font-size:11px;color:#64748b;line-height:1.4;">Tự động gợi ý sau 4 giây hoặc khi bấm sai 2 lần. Có nút 💡 Gợi ý và phím rảnh tay A0.</span>
+                        <span id="hintModeDesc" style="font-size:11px;color:#64748b;line-height:1.4;">Tự động gợi ý sau 4 giây hoặc khi bấm sai 2 lần. Có nút Gợi ý và phím rảnh tay A0.</span>
                     </div>
 
                     <div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--border);padding-top:10px;">
                         <label class="check-row">
                             <input type="checkbox" id="chkWeighted" checked>
-                            <span>Ưu tiên nốt hay nhầm / phản xạ chậm (Weighted Random)</span>
+                            <span>Ưu tiên ra lại các nốt hay nhầm hoặc phản xạ chậm</span>
                         </label>
                         <label class="check-row">
                             <input type="checkbox" id="chkHandsFree" checked>
-                            <span>Rảnh tay trên đàn MIDI (<strong>A0</strong>: Gợi ý khi cho phép • <strong>C8</strong>: Bắt đầu lại)</span>
+                            <span>Điều khiển rảnh tay trên đàn MIDI (<strong>A0</strong>: Gợi ý • <strong>C8</strong>: Bắt đầu lại)</span>
                         </label>
                     </div>
                 </div>
@@ -2557,9 +3461,9 @@
             <div class="start-banner">
                 <div>
                     <div id="setupPoolSummary" style="font-size:13px;font-weight:800;color:#065f46;">Sẵn sàng luyện tập</div>
-                    <div id="setupPoolSub" style="font-size:11.5px;color:#047857;margin-top:2px;">Cắm cáp MIDI vào Tab S7+ hoặc dùng bàn phím ảo ở màn hình tiếp theo.</div>
+                    <div id="setupPoolSub" style="font-size:11.5px;color:#047857;margin-top:2px;">Cắm đàn MIDI qua USB hoặc dùng bàn phím ảo ngay ở màn hình tiếp theo.</div>
                 </div>
-                <button type="button" id="btnStartTest" class="btn-start-big">▶ Bắt đầu bài test</button>
+                <button type="button" id="btnStartTest" class="btn-start-big">▶ Bắt đầu luyện tập</button>
             </div>
         </div>
 
@@ -2569,24 +3473,24 @@
                 <!-- Cột trái: Chế độ, Loại nhịp, Trường độ & Ký hiệu -->
                 <div class="card">
                     <div class="card-title">
-                        <span>1. Chế độ &amp; Loại nhịp (Time Signature)</span>
+                        <span>1. Chế độ &amp; Số chỉ nhịp</span>
                         <span id="rhythmHistBadge" style="font-size:11px;color:#4f46e5;font-weight:700;"></span>
                     </div>
 
                     <div class="field-row">
                         <span class="field-label">Chế độ luyện nhịp</span>
                         <div class="pill-row" id="rhythmModeGroup">
-                            <button type="button" class="opt-btn selected-indigo" data-rmode="tap">🥁 Gõ nhịp thuần (Rhythm Tap)</button>
-                            <button type="button" class="opt-btn" data-rmode="sight">🎼 Thị tấu hoàn chỉnh (Cao độ + Nhịp)</button>
+                            <button type="button" class="opt-btn selected-indigo" data-rmode="tap">Gõ nhịp thuần</button>
+                            <button type="button" class="opt-btn" data-rmode="sight">Thị tấu hoàn chỉnh (Cao độ + Nhịp)</button>
                         </div>
                     </div>
 
                     <div class="field-row hidden" id="rhythmClefRow">
-                        <span class="field-label">Khuôn nhạc thị tấu (chế độ 2 tay tạo tiết tấu độc lập)</span>
+                        <span class="field-label">Khuôn nhạc thị tấu</span>
                         <div class="pill-row" id="rhythmClefGroup">
                             <button type="button" class="opt-btn selected-indigo" data-rclef="treble">Tay phải (Khóa Sol)</button>
                             <button type="button" class="opt-btn" data-rclef="bass">Tay trái (Khóa Fa)</button>
-                            <button type="button" class="opt-btn" data-rclef="both">👐 2 tay độc lập tiết tấu</button>
+                            <button type="button" class="opt-btn" data-rclef="both">2 tay độc lập tiết tấu</button>
                         </div>
                     </div>
 
@@ -2610,7 +3514,7 @@
                     </div>
 
                     <div class="field-row">
-                        <span class="field-label">Trường độ &amp; Ký hiệu (tích chọn theo trình độ)</span>
+                        <span class="field-label">Trường độ &amp; Ký hiệu (chọn theo trình độ)</span>
                         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px;">
                             <div class="sym-group-box">
                                 <div class="sym-group-title">Cơ bản</div>
@@ -2655,18 +3559,18 @@
 
                     <div class="field-row">
                         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                            <span class="field-label">Âm thanh bộ gõ Metronome vật lý</span>
+                            <span class="field-label">Âm thanh Metronome</span>
                             <button type="button" id="btnPreviewMetroKit" class="opt-btn" style="padding:3px 9px;font-size:11px;background:#eef2ff;border-color:#a5b4fc;color:#3730a3;">🔊 Nghe thử 4 phách</button>
                         </div>
                         <div class="pill-row" id="rhythmKitGroup">
-                            <button type="button" class="opt-btn selected-indigo" data-mkit="wittner">🪵 Metronome cơ (Wittner gỗ)</button>
-                            <button type="button" class="opt-btn" data-mkit="woodblock">🪘 Khối gỗ (Woodblock)</button>
-                            <button type="button" class="opt-btn" data-mkit="rimstick">🥁 Dùi trống (Rim Click)</button>
+                            <button type="button" class="opt-btn selected-indigo" data-mkit="wittner">Metronome cơ (Wittner gỗ)</button>
+                            <button type="button" class="opt-btn" data-mkit="woodblock">Khối gỗ (Woodblock)</button>
+                            <button type="button" class="opt-btn" data-mkit="rimstick">Dùi trống (Rim Click)</button>
                         </div>
                     </div>
 
                     <div class="field-row">
-                        <span class="field-label">Độ khắt khe dung sai vào phím (Attack Timing)</span>
+                        <span class="field-label">Độ chính xác nhịp vào</span>
                         <div class="pill-row" id="rhythmTolGroup">
                             <button type="button" class="opt-btn" data-rtol="easy">Dễ (±90ms)</button>
                             <button type="button" class="opt-btn selected-indigo" data-rtol="standard">Chuẩn (±60ms)</button>
@@ -2677,20 +3581,20 @@
                     <div style="display:flex;flex-direction:column;gap:9px;border-top:1px solid var(--border);padding-top:10px;">
                         <label class="check-row">
                             <input type="checkbox" id="chkRhythmSubdiv">
-                            <span>Chia nhỏ phách (<strong>Subdivision</strong>: gõ phụ "1-và-2-và")</span>
+                            <span>Chia nhỏ phách (gõ phụ "1-và-2-và")</span>
                         </label>
                         <label class="check-row">
                             <input type="checkbox" id="chkRhythmGap">
-                            <span><strong>Gap Click (Nâng cao)</strong>: 2 ô nhịp có tiếng, 1 ô nhịp tắt tiếng hẳn</span>
+                            <span><strong>Tự giữ nhịp ngầm (Gap Click)</strong>: 2 ô nhịp có tiếng, 1 ô nhịp tắt tiếng hẳn</span>
                         </label>
                         <label class="check-row">
                             <input type="checkbox" id="chkRhythmDuration" checked>
-                            <span>Chấm <strong>độ giữ phím (Duration)</strong> theo MIDI Note Off (báo nhả sớm / đè dấu lặng)</span>
+                            <span>Chấm <strong>độ ngân phím</strong> theo MIDI Note Off (báo nhả sớm hoặc đè dấu lặng)</span>
                         </label>
                     </div>
 
                     <div style="background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:10px;font-size:11.5px;color:#475569;line-height:1.5;">
-                        💡 <strong>Mẹo luyện nhịp:</strong> Luôn có <strong>1 ô nhịp đếm vào (Count-in)</strong> trước khi chấm điểm. Ở chế độ <em>Gõ nhịp thuần</em>, bạn có thể gõ bất kỳ phím đàn MIDI nào, nhấn <code>Space</code> hoặc chạm nút gõ lớn trên màn hình.
+                        <strong>Mẹo luyện nhịp:</strong> Luôn có <strong>1 ô nhịp đếm vào</strong> trước khi chấm điểm. Ở chế độ <em>Gõ nhịp thuần</em>, bạn có thể gõ bất kỳ phím đàn MIDI nào, nhấn <code>Space</code> hoặc chạm nút gõ lớn trên màn hình.
                     </div>
                 </div>
             </div>
@@ -2698,9 +3602,9 @@
             <div class="start-banner rhythm-banner">
                 <div>
                     <div id="rhythmSetupSummary" style="font-size:13px;font-weight:800;color:#312e81;">Sẵn sàng luyện nhịp 4/4 • 2 ô nhịp • 75 BPM</div>
-                    <div style="font-size:11.5px;color:#4338ca;margin-top:2px;">Vào màn hình luyện có thể bấm 🔊 Nghe mẫu trước khi tự đánh.</div>
+                    <div style="font-size:11.5px;color:#4338ca;margin-top:2px;">Vào màn hình luyện có thể bấm Nghe mẫu trước khi tự đánh.</div>
                 </div>
-                <button type="button" id="btnStartRhythm" class="btn-start-big indigo-btn">🥁 Vào luyện nhịp phách</button>
+                <button type="button" id="btnStartRhythm" class="btn-start-big indigo-btn">▶ Vào luyện nhịp phách</button>
             </div>
         </div>
 
@@ -2714,7 +3618,7 @@
                     </button>
                     <span id="hudProgress" class="hud-badge">Câu 1/20</span>
                     <span id="hudStreak" class="hud-badge streak">🔥 0</span>
-                    <span id="hudSpeed" class="hud-badge">0 nốt/phút • TB —</span>
+                    <span id="hudSpeed" class="hud-badge">0 nốt/phút • Trung bình —</span>
                 </div>
                 <div class="hud-group">
                     <button type="button" id="btnToggleAudio" class="header-btn-dark is-active" title="Bật/tắt tiếng piano phát từ loa máy">🔊 Loa máy</button>
@@ -2798,12 +3702,18 @@
         <!-- VIEW C: PITCH SUMMARY SCREEN -->
         <div id="testSummaryScreen" class="hidden summary-wrap"></div>
 
-        <!-- VIEW D: KHO KÝ HIỆU (100+ MỤC) — HỌC BÀI & TEST -->
+        <!-- VIEW D: KHO KÝ HIỆU (107 MỤC) — HỌC BÀI & TEST -->
         <div id="symbolsScreen" class="hidden test-setup-body" style="max-width:1300px;"></div>
 
         <!-- VIEW E: QUÉT SHEET, THƯ VIỆN SHEET & STUDIO TẬP ĐÀN -->
         <div id="sheetsScreen" class="hidden test-setup-body" style="max-width:1340px;"></div>
     </section>
+
+                <!-- VIEW 4: CÀI ĐẶT & ĐỒNG BỘ (SETTINGS HUB) -->
+                <section id="settingsView" class="shell-scroll-view hidden" aria-label="Cài đặt hệ thống và đồng bộ"></section>
+            </div>
+        </div>
+    </div>
 
     <!-- =====================================================================
          MODAL KẾT NỐI & CHẨN ĐOÁN MIDI (FIX LỖI KẾT NỐI MIDI)
@@ -2811,7 +3721,7 @@
     <div id="midiModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="midiModalTitle">
         <div class="modal-box">
             <div class="modal-head">
-                <span id="midiModalTitle">🎹 Kết nối &amp; Kiểm tra đàn MIDI</span>
+                <span id="midiModalTitle">Kết nối &amp; Kiểm tra đàn MIDI</span>
                 <button type="button" id="btnCloseMidiModal" class="btn icon-btn" style="border:none;font-size:16px;">✕</button>
             </div>
             <div class="modal-body">
@@ -2839,7 +3749,7 @@
                 </div>
 
                 <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:9px 11px;font-size:11.5px;color:#78350f;line-height:1.5;">
-                    <strong>Khắc phục sự cố MIDI trên Android / Samsung Tab S7+:</strong>
+                    <strong>Khắc phục sự cố MIDI trên Android / Máy tính bảng:</strong>
                     <ul style="margin:4px 0 0 16px;padding:0;">
                         <li><strong>Dùng Google Chrome</strong> (hoặc Edge) trên trang <strong>HTTPS</strong>. <strong>Samsung Internet</strong> thường không hiện hộp thoại cấp quyền Web MIDI hoặc chặn ngầm.</li>
                         <li><strong>Khi cấp quyền trên Chrome bị báo lỗi che khuất:</strong> Android tự khóa nút "Cho phép" nếu có <strong>bong bóng chat (Messenger/Zalo), Pop-up View, thanh cạnh Edge Panel hoặc app lọc ánh sáng xanh</strong> nổi trên màn hình. Hãy gạt tạm bong bóng chat đi, cấp quyền 1 lần duy nhất (sau đó Chrome sẽ tự nhớ cho các lần sau).</li>
@@ -2856,20 +3766,20 @@
          ===================================================================== -->
     <div id="sheetFullModal" class="sheet-full-modal hidden" role="dialog" aria-modal="true" aria-labelledby="sheetFullTitle">
         <div class="sheet-full-bar">
-            <div id="sheetFullTitle" class="sheet-full-title" style="max-width:240px;">📄 Toàn trang bản nhạc</div>
+            <div id="sheetFullTitle" class="sheet-full-title" style="max-width:240px;">Toàn trang bản nhạc</div>
             <div class="sheet-full-controls">
                 <!-- Chọn chế độ luyện ngay trong Toàn trang -->
                 <div style="display:inline-flex;align-items:center;gap:2px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);border-radius:8px;padding:2px;" title="Chọn chế độ nghe thử hoặc luyện đàn trực tiếp toàn trang">
-                    <button type="button" class="sheet-full-btn" data-fullmode="playback" style="height:24px;padding:0 8px;border:none;">🔊 Nghe</button>
-                    <button type="button" class="sheet-full-btn" data-fullmode="wait" style="height:24px;padding:0 8px;border:none;">🎯 Wait</button>
-                    <button type="button" class="sheet-full-btn" data-fullmode="rhythm" style="height:24px;padding:0 8px;border:none;">🥁 Nhịp</button>
-                    <button type="button" class="sheet-full-btn" data-fullmode="full" style="height:24px;padding:0 8px;border:none;">⚡ Full</button>
+                    <button type="button" class="sheet-full-btn" data-fullmode="playback" style="height:24px;padding:0 8px;border:none;">Nghe mẫu</button>
+                    <button type="button" class="sheet-full-btn" data-fullmode="wait" style="height:24px;padding:0 8px;border:none;">Từng nốt</button>
+                    <button type="button" class="sheet-full-btn" data-fullmode="rhythm" style="height:24px;padding:0 8px;border:none;">Luyện nhịp</button>
+                    <button type="button" class="sheet-full-btn" data-fullmode="full" style="height:24px;padding:0 8px;border:none;">Toàn bài</button>
                 </div>
                 <button type="button" id="btnFullPlay" class="sheet-full-btn play">▶ Bắt đầu</button>
                 <select id="selFullHand" class="sheet-full-btn" style="padding:0 6px;background:#1e293b;color:#f8fafc;cursor:pointer;" title="Chọn tay tập">
-                    <option value="both">👐 2 tay</option>
-                    <option value="treble">Phải (Sol)</option>
-                    <option value="bass">Trái (Fa)</option>
+                    <option value="both">Cả 2 tay</option>
+                    <option value="treble">Tay phải (Sol)</option>
+                    <option value="bass">Tay trái (Fa)</option>
                 </select>
                 <select id="selFullSpeed" class="sheet-full-btn" style="padding:0 6px;background:#1e293b;color:#f8fafc;cursor:pointer;" title="Tốc độ luyện tập">
                     <option value="50">50%</option>
@@ -2877,18 +3787,18 @@
                     <option value="100" selected>100%</option>
                     <option value="125">125%</option>
                 </select>
-                <button type="button" id="btnFullMetro" class="sheet-full-btn" title="Bật / tắt Metronome">🥁 Metronome</button>
-                <button type="button" id="btnFullFingering" class="sheet-full-btn" title="Bật / tắt số ngón tay 1–5">🔢 Ngón</button>
-                <button type="button" id="btnFullVkToggle" class="sheet-full-btn" title="Hiện / ẩn phím đàn ảo &amp; mô phỏng bàn tay bên dưới">⌨ Phím</button>
+                <button type="button" id="btnFullMetro" class="sheet-full-btn" title="Bật / tắt Metronome">Metronome</button>
+                <button type="button" id="btnFullFingering" class="sheet-full-btn" title="Bật / tắt số ngón tay 1–5">Số ngón</button>
+                <button type="button" id="btnFullVkToggle" class="sheet-full-btn" title="Hiện / ẩn phím đàn ảo &amp; mô phỏng bàn tay bên dưới">Phím ảo</button>
                 <div style="display:inline-flex;align-items:center;gap:2px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);border-radius:8px;padding:1px 3px;">
                     <button type="button" id="btnFullZoomOut" class="sheet-full-btn" style="border:none;background:transparent;height:24px;padding:0 6px;" title="Thu nhỏ">−</button>
                     <button type="button" id="btnFullZoomReset" class="sheet-full-btn" style="border:none;background:transparent;height:24px;padding:0 5px;min-width:40px;justify-content:center;" title="Về 100%">100%</button>
                     <button type="button" id="btnFullZoomIn" class="sheet-full-btn" style="border:none;background:transparent;height:24px;padding:0 6px;" title="Phóng to">+</button>
-                    <button type="button" id="btnFullZoomFit" class="sheet-full-btn" style="border:none;background:rgba(45,212,191,0.22);color:#99f6e4;height:24px;padding:0 7px;" title="Vừa chiều rộng màn hình">Vừa</button>
+                    <button type="button" id="btnFullZoomFit" class="sheet-full-btn" style="border:none;background:rgba(45,212,191,0.22);color:#99f6e4;height:24px;padding:0 7px;" title="Vừa chiều rộng màn hình">Vừa rộng</button>
                 </div>
-                <button type="button" id="btnFullDlPng" class="sheet-full-btn" title="Tải ảnh PNG sắc nét (2x)">🖼 PNG</button>
-                <button type="button" id="btnFullDlPdf" class="sheet-full-btn" title="In hoặc Lưu thành PDF (A4)">📄 PDF</button>
-                <button type="button" id="btnFullDlXml" class="sheet-full-btn" title="Tải file bản nhạc MusicXML (.musicxml)">🎼 XML</button>
+                <button type="button" id="btnFullDlPng" class="sheet-full-btn" title="Tải ảnh PNG sắc nét (2x)">PNG</button>
+                <button type="button" id="btnFullDlPdf" class="sheet-full-btn" title="In hoặc Lưu thành PDF (A4)">PDF</button>
+                <button type="button" id="btnFullDlXml" class="sheet-full-btn" title="Tải file bản nhạc MusicXML (.musicxml)">MusicXML</button>
                 <button type="button" id="btnCloseSheetFull" class="sheet-full-btn close" title="Đóng chế độ toàn trang (Esc)">✕ Đóng</button>
             </div>
         </div>
@@ -2899,7 +3809,7 @@
             </div>
         </div>
         <div id="sheetFullTapWrap" class="hidden" style="padding:8px 14px;background:#0f172a;border-top:1px solid rgba(255,255,255,0.12);display:flex;justify-content:center;flex-shrink:0;">
-            <button type="button" id="btnFullTapPad" class="tap-pad" style="max-width:680px;height:44px;font-size:13px;">🥁 GÕ NHỊP THEO SHEET (Phím Space / Bất kỳ phím đàn MIDI nào)</button>
+            <button type="button" id="btnFullTapPad" class="tap-pad" style="max-width:680px;height:44px;font-size:13px;">GÕ NHỊP THEO BẢN NHẠC (Phím Space hoặc bất kỳ phím MIDI nào)</button>
         </div>
         <div id="sheetFullVkWrap" class="hidden" style="padding:6px 10px;background:#ffffff;border-top:1px solid #cbd5e1;flex-shrink:0;">
             <div id="sheetFullMiniHands" class="mini-hands-strip hidden"></div>
@@ -2913,12 +3823,12 @@
     <div id="masteryModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="masteryModalTitle">
         <div class="modal-box" style="max-width:520px;">
             <div class="modal-head">
-                <span id="masteryModalTitle">⚙ Tiêu chuẩn Lên bậc &amp; Hạ bậc thành thạo</span>
+                <span id="masteryModalTitle">Tiêu chuẩn Lên bậc &amp; Hạ bậc Nốt nhạc</span>
                 <button type="button" id="btnCloseMasteryModal" class="btn icon-btn" style="border:none;font-size:16px;">✕</button>
             </div>
             <div class="modal-body">
                 <div class="field-row">
-                    <span class="field-label">Mức mẫu nhanh (Preset)</span>
+                    <span class="field-label">Chọn nhanh mức độ</span>
                     <div class="pill-row">
                         <button type="button" class="opt-btn" data-mpreset="relaxed">Cơ bản</button>
                         <button type="button" class="opt-btn selected" data-mpreset="strict">Chuẩn chặt (Mặc định)</button>
@@ -2943,7 +3853,7 @@
                             <input type="number" id="inpMasteryMinStreak" class="input-full" min="0" max="10" value="3">
                         </div>
                         <div class="field-row">
-                            <span class="field-label">Phản xạ TB tối đa (giây)</span>
+                            <span class="field-label">Phản xạ trung bình tối đa (giây)</span>
                             <input type="number" id="inpMasteryMaxSec" class="input-full" min="0.5" max="5.0" step="0.1" value="1.5">
                         </div>
                         <div class="field-row">
@@ -2959,18 +3869,18 @@
 
                 <!-- KHỐI 2: TIÊU CHUẨN HẠ BẬC KHỎI THÀNH THẠO -->
                 <div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:11px;padding:10px 11px;display:flex;flex-direction:column;gap:8px;">
-                    <div style="font-size:11.5px;font-weight:800;color:#c2410c;">🔻 Tiêu chuẩn hạ bậc khỏi Thành thạo (chạm 1 trong các ngưỡng sẽ hạ bậc)</div>
+                    <div style="font-size:11.5px;font-weight:800;color:#c2410c;">🔻 Tiêu chuẩn hạ bậc khỏi Thành thạo (chạm 1 ngưỡng sẽ hạ bậc)</div>
                     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:end;">
                         <div class="field-row">
-                            <span class="field-label">Sai liên tiếp ≥ (0=tắt)</span>
+                            <span class="field-label">Sai liên tiếp ≥ (0 = tắt)</span>
                             <input type="number" id="inpDemoteConsecWrong" class="input-full" min="0" max="5" value="2">
                         </div>
                         <div class="field-row">
-                            <span class="field-label">Đúng tụt dưới % (0=tắt)</span>
+                            <span class="field-label">Đúng tụt dưới % (0 = tắt)</span>
                             <input type="number" id="inpDemoteMinAcc" class="input-full" min="0" max="100" step="5" value="75">
                         </div>
                         <div class="field-row">
-                            <span class="field-label">TB chậm quá (s) (0=tắt)</span>
+                            <span class="field-label">Phản xạ chậm quá (giây, 0 = tắt)</span>
                             <input type="number" id="inpDemoteMaxSec" class="input-full" min="0" max="8.0" step="0.1" value="2.2">
                         </div>
                     </div>
@@ -3073,13 +3983,13 @@
     <div id="cloudAuthModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cloudModalTitle">
         <div class="modal-box">
             <div class="modal-head">
-                <span id="cloudModalTitle">☁ Đồng bộ đám mây (MiraVu Piano)</span>
+                <span id="cloudModalTitle">Đồng bộ đám mây (MiraVu Piano)</span>
                 <button type="button" id="btnCloseCloudModal" class="btn icon-btn" style="border:none;font-size:16px;">✕</button>
             </div>
             <div class="modal-body">
                 <!-- Chưa đăng nhập -->
                 <div id="cloudLoggedOutView" style="display:flex;flex-direction:column;gap:10px;">
-                    <p style="margin:0;line-height:1.5;">Đăng nhập để tự động đồng bộ tiến độ luyện nốt, nốt tự chấm, màu độ thành thạo thủ công và thống kê luyện nhịp giữa <strong>Tab S7+</strong>, PC và điện thoại.</p>
+                    <p style="margin:0;line-height:1.5;">Đăng nhập để tự động đồng bộ tiến độ 88 nốt, 107 ký hiệu, thư viện bản nhạc và thống kê luyện nhịp giữa <strong>máy tính bảng, máy tính và điện thoại</strong>.</p>
 
                     <button type="button" id="btnGoogleLogin" class="btn-full">
                         <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
@@ -3462,6 +4372,9 @@
                 if (window.MiraSheetStudio && typeof window.MiraSheetStudio.onRemoteSync === "function") {
                     window.MiraSheetStudio.onRemoteSync();
                 }
+                if (window.MiraAppShell && typeof window.MiraAppShell.refreshVisible === "function") {
+                    window.MiraAppShell.refreshVisible();
+                }
             }
 
             function getSymbolMasteryInfo(id, customRules = null) {
@@ -3823,10 +4736,10 @@
                 const demParts = [];
                 if (r.demoteConsecWrong > 0) demParts.push("sai liên tiếp ≥" + r.demoteConsecWrong);
                 if (r.demoteMinAcc > 0) demParts.push("đúng <" + r.demoteMinAcc + "%");
-                if (r.demoteMaxAvgMs > 0) demParts.push("TB >" + (r.demoteMaxAvgMs / 1000).toFixed(1) + "s");
+                if (r.demoteMaxAvgMs > 0) demParts.push("Phản xạ >" + (r.demoteMaxAvgMs / 1000).toFixed(1) + "s");
                 const demTxt = demParts.length ? demParts.join(" hoặc ") : "không tự hạ bậc";
                 return "Lên Xanh (" + winTxt + "): ≥" + r.minAttempts + " lần • Chuỗi ≥" + r.minStreak +
-                    " • Đúng ≥" + r.minAccuracy + "% • TB ≤" + (r.maxAvgMs / 1000).toFixed(1) + "s" +
+                    " • Đúng ≥" + r.minAccuracy + "% • Phản xạ ≤" + (r.maxAvgMs / 1000).toFixed(1) + "s" +
                     " | Hạ bậc: " + demTxt;
             }
 
@@ -4582,7 +5495,7 @@
                     pill.style.background = hm.color;
                     const statStr = hm.st
                         ? (hm.usedWindow ? ("Gần đây " + hm.evalCorrect + "/" + hm.evalAttempts) : ("Tổng " + hm.st.correct + "/" + hm.st.attempts)) +
-                          " (" + Math.round(hm.acc * 100) + "%) • Chuỗi " + hm.streak + " • TB " + (hm.avgMs / 1000).toFixed(2) + "s"
+                          " (" + Math.round(hm.acc * 100) + "%) • Chuỗi " + hm.streak + " • Phản xạ " + (hm.avgMs / 1000).toFixed(2) + "s"
                         : "Chưa có thống kê";
                     const tag = hm.isManual
                         ? " [Thủ công: " + hm.label + "]"
@@ -5002,10 +5915,17 @@
                         const lbl = p.querySelector(".midi-label");
                         if (lbl) {
                             const isMain = p.id === "btnMidiMain";
-                            lbl.textContent = hasConn ? ("🎹 " + this.connectedName) : (isMain ? "🎹 MIDI" : "🎹 Kết nối MIDI");
+                            if (isMain) {
+                                lbl.textContent = hasConn ? this.connectedName : "Kết nối MIDI";
+                            } else {
+                                lbl.textContent = hasConn ? ("🎹 " + this.connectedName) : "🎹 Kết nối MIDI";
+                            }
                         }
                     });
                     this.renderModalState();
+                    if (window.MiraAppShell && typeof window.MiraAppShell.refreshVisible === "function") {
+                        window.MiraAppShell.refreshVisible();
+                    }
                 },
 
                 openModal() {
@@ -5031,7 +5951,7 @@
                         banner.style.background = "#fef2f2";
                         banner.style.borderColor = "#fca5a5";
                         banner.style.color = "#991b1b";
-                        banner.textContent = "⚠ Trình duyệt hiện tại không hỗ trợ Web MIDI API. Hãy mở bằng Google Chrome trên Tab S7+ hoặc PC.";
+                        banner.textContent = "⚠ Trình duyệt hiện tại không hỗ trợ Web MIDI API. Hãy mở bằng Google Chrome trên máy tính bảng Android hoặc máy tính.";
                     } else if (this.lastError) {
                         banner.style.background = "#fef2f2";
                         banner.style.borderColor = "#fca5a5";
@@ -5723,8 +6643,14 @@
                     testPrefs.practiceArea = area;
                     if (scopeTabOverride) testPrefs.scopeTab = scopeTabOverride;
 
+                    const dash = document.getElementById("dashboardView");
+                    const sett = document.getElementById("settingsView");
+                    if (dash) dash.classList.add("hidden");
+                    if (sett) sett.classList.add("hidden");
                     document.getElementById("mainView").classList.add("hidden");
-                    document.getElementById("testView").classList.remove("hidden");
+                    const tv = document.getElementById("testView");
+                    tv.classList.remove("hidden");
+                    tv.classList.remove("is-focus-session");
                     document.getElementById("testTopHeader").classList.remove("hidden");
                     document.getElementById("testActiveScreen").classList.add("hidden");
                     document.getElementById("rhythmActiveScreen").classList.add("hidden");
@@ -5737,6 +6663,9 @@
                     this.active = false;
                     this.clearTimers();
                     syncAreaSwitcherUI();
+                    if (window.MiraAppShell) {
+                        window.MiraAppShell.syncNav(area === "sheets" ? "sheets" : "practice", area);
+                    }
 
                     if (area === "rhythm") {
                         document.getElementById("rhythmSetupScreen").classList.remove("hidden");
@@ -5758,6 +6687,9 @@
                         if (testPrefs.scopeTab === "manual" && testPrefs.manualSubMode === "picker") renderCustomNotePicker();
                         updateSetupPoolSummary();
                     }
+                    if (window.MiraSheetStudio && typeof window.MiraSheetStudio.updateBgScanBar === "function") {
+                        window.MiraSheetStudio.updateBgScanBar();
+                    }
                 },
 
                 exitToMain() {
@@ -5765,11 +6697,20 @@
                     this.clearTimers();
                     RhythmEngine.stopAll();
                     if (window.MiraSheetStudio && typeof window.MiraSheetStudio.stopAll === "function") window.MiraSheetStudio.stopAll();
-                    document.getElementById("testView").classList.add("hidden");
+                    const dash = document.getElementById("dashboardView");
+                    const sett = document.getElementById("settingsView");
+                    if (dash) dash.classList.add("hidden");
+                    if (sett) sett.classList.add("hidden");
+                    const tv = document.getElementById("testView");
+                    tv.classList.add("hidden");
+                    tv.classList.remove("is-focus-session");
                     document.getElementById("mainView").classList.remove("hidden");
+                    if (window.MiraAppShell) window.MiraAppShell.syncNav("explorer");
                     renderStaves();
-                    updateWeakQuickBadge();
                     requestAnimationFrame(fitPage);
+                    if (window.MiraSheetStudio && typeof window.MiraSheetStudio.updateBgScanBar === "function") {
+                        window.MiraSheetStudio.updateBgScanBar();
+                    }
                 },
 
                 onMidiConnected(connected) {
@@ -5821,8 +6762,14 @@
                     this.audioEnabled = !MidiEngine.connectedName;
                     this.vkVisible = !MidiEngine.connectedName;
 
+                    const dash = document.getElementById("dashboardView");
+                    const sett = document.getElementById("settingsView");
+                    if (dash) dash.classList.add("hidden");
+                    if (sett) sett.classList.add("hidden");
                     document.getElementById("mainView").classList.add("hidden");
-                    document.getElementById("testView").classList.remove("hidden");
+                    const tv = document.getElementById("testView");
+                    tv.classList.remove("hidden");
+                    tv.classList.add("is-focus-session");
                     document.getElementById("testTopHeader").classList.add("hidden");
                     document.getElementById("testSetupScreen").classList.add("hidden");
                     document.getElementById("rhythmSetupScreen").classList.add("hidden");
@@ -6154,7 +7101,7 @@
                         const mins = Math.max(0.05, (Date.now() - this.sessionStartAt) / 60000);
                         const npm = Math.round(this.correctCount / mins);
                         const avgS = this.answeredTotal ? (this.totalReactionMs / this.answeredTotal / 1000).toFixed(1) + "s" : "—";
-                        spEl.textContent = npm + " nốt/phút • TB " + avgS;
+                        spEl.textContent = npm + " nốt/phút • Trung bình " + avgS;
                     }
                 },
 
@@ -6285,6 +7232,7 @@
                     this.active = false;
                     this.clearTimers();
                     saveLocalData(true, true);
+                    document.getElementById("testView").classList.remove("is-focus-session");
                     document.getElementById("testTopHeader").classList.remove("hidden");
                     document.getElementById("testActiveScreen").classList.add("hidden");
                     const sumEl = document.getElementById("testSummaryScreen");
@@ -6294,18 +7242,18 @@
                     const acc = total ? Math.round((this.correctCount / total) * 100) : 0;
                     const mins = Math.max(0.05, (Date.now() - this.sessionStartAt) / 60000);
                     const npm = Math.round(this.correctCount / mins);
-                    const avgS = this.answeredTotal ? (this.totalReactionMs / this.answeredTotal / 1000).toFixed(2) + "s" : "—";
+                    const avgS = this.answeredTotal ? (this.totalReactionMs / this.answeredTotal / 1000).toFixed(2) + " giây" : "—";
                     const missedArr = Array.from(this.sessionMissed.values());
 
                     const shCtx = this.sheetReturnCtx;
                     const escH = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
                     sumEl.innerHTML =
-                        (shCtx ? ('<div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;"><span style="font-size:12.5px;font-weight:800;color:#1d4ed8;">📄 Kết quả luyện nốt riêng bài: ' + escH(shCtx.title) + '</span><button type="button" id="btnReturnToSheetTop" class="opt-btn selected-blue" style="padding:4px 10px;font-size:11.5px;">← Quay lại bài nhạc</button></div>') : '') +
+                        (shCtx ? ('<div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;"><span style="font-size:12.5px;font-weight:800;color:#1d4ed8;">Kết quả luyện nốt riêng bài: ' + escH(shCtx.title) + '</span><button type="button" id="btnReturnToSheetTop" class="opt-btn selected-blue" style="padding:4px 10px;font-size:11.5px;">← Quay lại bài nhạc</button></div>') : '') +
                         '<div class="stat-grid">' +
                             '<div class="stat-box"><div class="lbl">Độ chính xác</div><div class="val" style="color:#059669">' + acc + '%</div></div>' +
                             '<div class="stat-box"><div class="lbl">Đúng / Tổng</div><div class="val">' + this.correctCount + '/' + total + '</div></div>' +
-                            '<div class="stat-box"><div class="lbl">Tốc độ • Phản xạ TB</div><div class="val" style="font-size:17px;color:#0284c7">' + npm + ' n/p • ' + avgS + '</div></div>' +
-                            '<div class="stat-box"><div class="lbl">Max Streak</div><div class="val" style="color:#d97706">🔥 ' + this.maxStreak + '</div></div>' +
+                            '<div class="stat-box"><div class="lbl">Tốc độ • Phản xạ trung bình</div><div class="val" style="font-size:16px;color:#0284c7">' + npm + ' nốt/phút • ' + avgS + '</div></div>' +
+                            '<div class="stat-box"><div class="lbl">Chuỗi đúng dài nhất</div><div class="val" style="color:#d97706">' + this.maxStreak + '</div></div>' +
                         '</div>' +
                         '<div class="card">' +
                             '<div class="card-title"><span>' + (missedArr.length ? ('Nốt cần ôn thêm (' + missedArr.length + ') — nhấn để nghe lại') : '🎉 Xuất sắc! Bạn không bấm nhầm nốt nào!') + '</span></div>' +
@@ -6470,6 +7418,7 @@
 
                 enterActiveScreen() {
                     saveLocalData(true);
+                    document.getElementById("testView").classList.add("is-focus-session");
                     document.getElementById("testTopHeader").classList.add("hidden");
                     document.getElementById("testSetupScreen").classList.add("hidden");
                     document.getElementById("rhythmSetupScreen").classList.add("hidden");
@@ -7570,7 +8519,7 @@
                 if (histEl) {
                     if (rhythmStats.sessions > 0 && rhythmStats.totalNotes > 0) {
                         const acc = Math.round(((rhythmStats.perfect + rhythmStats.close * 0.5) / rhythmStats.totalNotes) * 100);
-                        histEl.textContent = "Đã tập " + rhythmStats.sessions + " lượt • TB " + acc + "%";
+                        histEl.textContent = "Đã tập " + rhythmStats.sessions + " lượt • Trung bình " + acc + "%";
                     } else {
                         histEl.textContent = "";
                     }
@@ -7612,6 +8561,7 @@
                                 renderStaves();
                                 if (window.MiraSymbolTrainer && typeof window.MiraSymbolTrainer.onRemoteSync === "function") window.MiraSymbolTrainer.onRemoteSync();
                                 if (window.MiraSheetStudio && typeof window.MiraSheetStudio.onRemoteSync === "function") window.MiraSheetStudio.onRemoteSync();
+                                if (window.MiraAppShell && typeof window.MiraAppShell.refreshVisible === "function") window.MiraAppShell.refreshVisible();
                                 showToast("Đã nhập dữ liệu dự phòng thành công!");
                             } catch (_) {
                                 showToast("File JSON không hợp lệ.");
@@ -7624,18 +8574,22 @@
             }
 
             function bindEvents() {
-                // Main Explorer buttons
-                document.getElementById("btnOpenTest").addEventListener("click", () => TestEngine.openSetup("pitch"));
-                document.getElementById("btnOpenRhythm").addEventListener("click", () => TestEngine.openSetup("rhythm"));
-                document.getElementById("btnOpenSymbols").addEventListener("click", () => TestEngine.openSetup("symbols"));
-                document.getElementById("btnOpenSheets").addEventListener("click", () => TestEngine.openSetup("sheets"));
+                // Main Explorer buttons (null-safe for legacy launcher IDs moved into AppShell)
+                const bOpenTest = document.getElementById("btnOpenTest");
+                if (bOpenTest) bOpenTest.addEventListener("click", () => TestEngine.openSetup("pitch"));
+                const bOpenRhythm = document.getElementById("btnOpenRhythm");
+                if (bOpenRhythm) bOpenRhythm.addEventListener("click", () => TestEngine.openSetup("rhythm"));
+                const bOpenSym = document.getElementById("btnOpenSymbols");
+                if (bOpenSym) bOpenSym.addEventListener("click", () => TestEngine.openSetup("symbols"));
+                const bOpenSh = document.getElementById("btnOpenSheets");
+                if (bOpenSh) bOpenSh.addEventListener("click", () => TestEngine.openSetup("sheets"));
                 const btnToggleRow2 = document.getElementById("btnToggleRow2");
                 if (btnToggleRow2) {
                     btnToggleRow2.addEventListener("click", () => {
                         const r2 = document.getElementById("mainToolbarRow2");
                         if (!r2) return;
                         const hidden = r2.classList.toggle("hidden");
-                        btnToggleRow2.textContent = hidden ? "▾ Tùy chỉnh" : "▴ Tùy chỉnh";
+                        btnToggleRow2.textContent = hidden ? "▾ Tùy chỉnh khuôn" : "▴ Thu gọn tùy chỉnh";
                         btnToggleRow2.classList.toggle("on-main", !hidden);
                         updateOverflowAlign();
                     });
@@ -7971,6 +8925,7 @@
                     syncTestSetupUI();
                     renderStaves();
                     updateSetupPoolSummary();
+                    if (window.MiraAppShell && typeof window.MiraAppShell.refreshVisible === "function") window.MiraAppShell.refreshVisible();
                     document.getElementById("masteryModal").classList.add("hidden");
                     showToast("Đã cập nhật tiêu chuẩn Lên bậc & Hạ bậc & đồng bộ Cloud!");
                 });
@@ -8235,6 +9190,446 @@
                 });
             }
 
+            // =================================================================
+            // 12. COMMERCIAL APP SHELL (NAVIGATION + DASHBOARD + SETTINGS HUB)
+            // =================================================================
+            const AppShell = {
+                currentRoute: "home",        // "home" | "sheets" | "practice" | "explorer" | "settings"
+                lastPracticeArea: "pitch",   // "pitch" | "rhythm" | "symbols"
+
+                esc(s) {
+                    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+                },
+
+                getSheetsSafe() {
+                    if (window.MiraSheetStudio && typeof window.MiraSheetStudio.ensureSeededLibrary === "function") {
+                        return window.MiraSheetStudio.ensureSeededLibrary();
+                    }
+                    return Array.isArray(sheetLibrary) ? sheetLibrary : [];
+                },
+
+                syncNav(route, practiceSub = null) {
+                    if (route) this.currentRoute = route;
+                    if (practiceSub && ["pitch", "rhythm", "symbols"].includes(practiceSub)) {
+                        this.lastPracticeArea = practiceSub;
+                    }
+                    document.querySelectorAll(".app-nav-item[data-nav]").forEach(btn => {
+                        btn.classList.toggle("active", btn.getAttribute("data-nav") === this.currentRoute);
+                    });
+
+                    const titleEl = document.getElementById("appTopTitle");
+                    const subNavEl = document.getElementById("appSubNavPractice");
+                    const titles = {
+                        home: "Tổng quan",
+                        sheets: "Thư viện & Tập Bản nhạc",
+                        practice: "Phòng Luyện tập",
+                        explorer: "Bản đồ 88 nốt & Độ thành thạo",
+                        settings: "Cài đặt & Đồng bộ"
+                    };
+                    if (titleEl) titleEl.textContent = titles[this.currentRoute] || "MiraVu Piano";
+                    if (subNavEl) {
+                        subNavEl.classList.toggle("hidden", this.currentRoute !== "practice");
+                        subNavEl.querySelectorAll(".app-subnav-btn[data-subpractice]").forEach(b => {
+                            b.classList.toggle("active", b.getAttribute("data-subpractice") === this.lastPracticeArea);
+                        });
+                    }
+                    const badge = document.getElementById("navBadgeSheets");
+                    if (badge) {
+                        const sheets = this.getSheetsSafe();
+                        badge.textContent = String(sheets.length);
+                    }
+                },
+
+                navigate(route, subArea = null) {
+                    if (route === "sheets") {
+                        TestEngine.openSetup("sheets");
+                        return;
+                    }
+                    if (route === "practice") {
+                        const targetArea = (subArea && ["pitch", "rhythm", "symbols"].includes(subArea)) ? subArea : this.lastPracticeArea;
+                        TestEngine.openSetup(targetArea);
+                        return;
+                    }
+                    if (route === "explorer") {
+                        TestEngine.exitToMain();
+                        return;
+                    }
+
+                    // Stop any active drill/audio before switching to Home or Settings
+                    TestEngine.active = false;
+                    TestEngine.clearTimers();
+                    RhythmEngine.stopAll();
+                    if (window.MiraSheetStudio && typeof window.MiraSheetStudio.stopAll === "function") {
+                        window.MiraSheetStudio.stopAll();
+                    }
+
+                    const tv = document.getElementById("testView");
+                    if (tv) { tv.classList.add("hidden"); tv.classList.remove("is-focus-session"); }
+                    document.getElementById("mainView").classList.add("hidden");
+                    document.getElementById("dashboardView").classList.toggle("hidden", route !== "home");
+                    document.getElementById("settingsView").classList.toggle("hidden", route !== "settings");
+
+                    this.syncNav(route);
+                    if (route === "home") this.renderDashboard();
+                    else if (route === "settings") this.renderSettings();
+
+                    if (window.MiraSheetStudio && typeof window.MiraSheetStudio.updateBgScanBar === "function") {
+                        window.MiraSheetStudio.updateBgScanBar();
+                    }
+                },
+
+                refreshVisible() {
+                    const badge = document.getElementById("navBadgeSheets");
+                    if (badge) badge.textContent = String(this.getSheetsSafe().length);
+                    if (this.currentRoute === "home" && !document.getElementById("dashboardView").classList.contains("hidden")) {
+                        this.renderDashboard();
+                    } else if (this.currentRoute === "settings" && !document.getElementById("settingsView").classList.contains("hidden")) {
+                        this.renderSettings();
+                    }
+                },
+
+                renderDashboard() {
+                    const root = document.getElementById("dashboardView");
+                    if (!root) return;
+                    const esc = (s) => this.esc(s);
+
+                    const noteSum = getWeakNotesSummary("both", "all", "3", state.accidental);
+                    const totalNotes = Math.max(1, noteSum.green.length + noteSum.amber.length + noteSum.red.length + noteSum.gray.length);
+                    const weakNotesCount = noteSum.red.length + noteSum.amber.length;
+                    const greenPct = Math.round((noteSum.green.length / totalNotes) * 100);
+                    const amberPct = Math.round((noteSum.amber.length / totalNotes) * 100);
+                    const redPct = Math.round((noteSum.red.length / totalNotes) * 100);
+
+                    const catalog = Array.isArray(window.MiraSymbolCatalog) ? window.MiraSymbolCatalog : [];
+                    const symTotal = catalog.length || 107;
+                    const symMastered = catalog.length
+                        ? catalog.filter(s => symbolStats[s.id] && symbolStats[s.id].mastered).length
+                        : Object.values(symbolStats || {}).filter(x => x && x.mastered).length;
+                    const symPct = Math.round((symMastered / Math.max(1, symTotal)) * 100);
+
+                    const rSess = Number(rhythmStats.sessions) || 0;
+                    const rAcc = (rhythmStats.totalNotes > 0)
+                        ? Math.round(((rhythmStats.perfect + rhythmStats.close * 0.5) / rhythmStats.totalNotes) * 100)
+                        : null;
+
+                    const sheets = this.getSheetsSafe();
+                    const topSheets = sheets.slice(0, 4);
+
+                    const primaryCtaText = weakNotesCount > 0
+                        ? ("Ôn ngay " + weakNotesCount + " nốt cần củng cố")
+                        : "Bắt đầu luyện đọc nốt";
+
+                    root.innerHTML = `
+                        <div class="shell-container">
+                            <div class="dash-hero">
+                                <div>
+                                    <h1 class="dash-hero-title">Không gian luyện Piano thông minh</h1>
+                                    <p class="dash-hero-sub">
+                                        Luyện thị tấu 88 nốt, giữ nhịp chuẩn Metronome, làm chủ ${symTotal} ký hiệu nhạc và tập đàn trực tiếp theo bản nhạc với đàn MIDI hoặc phím ảo.
+                                    </p>
+                                </div>
+                                <div class="dash-hero-actions">
+                                    <button type="button" id="dashPrimaryCta" class="btn-primary-cta">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none"/></svg>
+                                        <span>${primaryCtaText}</span>
+                                    </button>
+                                    <button type="button" id="dashQuickScan" class="btn-secondary-cta">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                        <span>Quét / Nhập bản nhạc</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="dash-metrics-grid">
+                                <div class="metric-card">
+                                    <div class="metric-top">
+                                        <span class="metric-label">Tiến độ đọc nốt (±3 dòng phụ)</span>
+                                        <button type="button" class="dash-link-btn" data-dashgo="heatmap">Bản đồ nhiệt →</button>
+                                    </div>
+                                    <div class="metric-val">${noteSum.green.length}<span style="font-size:14px;font-weight:700;color:#64748b;"> / ${totalNotes} nốt</span></div>
+                                    <div class="prog-track" title="Thành thạo ${noteSum.green.length} • Đang quen ${noteSum.amber.length} • Hay nhầm ${noteSum.red.length}">
+                                        <div class="prog-seg-green" style="width:${greenPct}%"></div>
+                                        <div class="prog-seg-amber" style="width:${amberPct}%"></div>
+                                        <div class="prog-seg-red" style="width:${redPct}%"></div>
+                                    </div>
+                                    <div class="metric-sub">
+                                        <strong style="color:#16a34a;">${noteSum.green.length}</strong> thành thạo •
+                                        <strong style="color:#d97706;">${noteSum.amber.length}</strong> đang quen •
+                                        <strong style="color:#dc2626;">${noteSum.red.length}</strong> hay nhầm
+                                    </div>
+                                </div>
+
+                                <div class="metric-card">
+                                    <div class="metric-top">
+                                        <span class="metric-label">Kho ký hiệu piano toàn cục</span>
+                                        <button type="button" class="dash-link-btn" data-dashgo="symbols">Học &amp; kiểm tra →</button>
+                                    </div>
+                                    <div class="metric-val">${symMastered}<span style="font-size:14px;font-weight:700;color:#64748b;"> / ${symTotal} mục</span></div>
+                                    <div class="prog-track">
+                                        <div class="prog-seg-teal" style="width:${symPct}%"></div>
+                                    </div>
+                                    <div class="metric-sub">Hoàn thành <strong>${symPct}%</strong> • Đồng bộ tự động giữa Kho ký hiệu và từng bản nhạc.</div>
+                                </div>
+
+                                <div class="metric-card">
+                                    <div class="metric-top">
+                                        <span class="metric-label">Nhịp phách &amp; Thư viện</span>
+                                        <button type="button" class="dash-link-btn" data-dashgo="rhythm">Luyện nhịp →</button>
+                                    </div>
+                                    <div class="metric-val">${rSess}<span style="font-size:14px;font-weight:700;color:#64748b;"> lượt nhịp</span></div>
+                                    <div class="prog-track">
+                                        <div class="prog-seg-teal" style="width:${rAcc !== null ? rAcc : 0}%"></div>
+                                    </div>
+                                    <div class="metric-sub">
+                                        ${rAcc !== null ? ("Độ chính xác trung bình: <strong>" + rAcc + "%</strong> • ") : "Chưa có lượt luyện nhịp • "}
+                                        <strong>${sheets.length}</strong> bản nhạc trong thư viện
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="dash-section-head">
+                                <span class="dash-section-title">Chọn kỹ năng luyện tập</span>
+                            </div>
+                            <div class="dash-modules-grid">
+                                <button type="button" class="module-card" data-dashgo="pitch">
+                                    <span class="module-icon">
+                                        <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                                    </span>
+                                    <span class="module-title">Đọc nốt thị tấu</span>
+                                    <span class="module-desc">Luyện từng nốt đơn, chuỗi thị tấu hoặc phối hợp 2 tay qua đàn MIDI &amp; phím ảo.</span>
+                                </button>
+                                <button type="button" class="module-card" data-dashgo="rhythm">
+                                    <span class="module-icon" style="background:#eef2ff;color:#4f46e5;">
+                                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+                                    </span>
+                                    <span class="module-title">Nhịp &amp; Phách</span>
+                                    <span class="module-desc">Tập gõ nhịp chuẩn với Metronome vật lý, đo độ lệch mili-giây và độ ngân phím.</span>
+                                </button>
+                                <button type="button" class="module-card" data-dashgo="symbols">
+                                    <span class="module-icon" style="background:#fffbeb;color:#b45309;">
+                                        <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                                    </span>
+                                    <span class="module-title">Kho ${symTotal} Ký hiệu</span>
+                                    <span class="module-desc">Sổ tay 8 nhóm ký hiệu, Flashcard, Trắc nghiệm, Ghép cặp và kiểm tra trực tiếp bằng MIDI.</span>
+                                </button>
+                                <button type="button" class="module-card" data-dashgo="explorer">
+                                    <span class="module-icon" style="background:#ecfdf5;color:#047857;">
+                                        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 4v9"/><path d="M12 4v9"/><path d="M16 4v9"/></svg>
+                                    </span>
+                                    <span class="module-title">Bản đồ 88 nốt</span>
+                                    <span class="module-desc">Tra cứu vị trí toàn bộ 88 phím đàn trên 2 khuôn nhạc và theo dõi độ thành thạo.</span>
+                                </button>
+                            </div>
+
+                            <div class="dash-section-head">
+                                <span class="dash-section-title">Thư viện bản nhạc của bạn (${sheets.length})</span>
+                                <button type="button" class="dash-link-btn" data-dashgo="sheets">Mở toàn bộ thư viện →</button>
+                            </div>
+                            <div class="dash-sheets-grid">
+                                ${topSheets.length ? topSheets.map(sh => `
+                                    <div class="dash-sheet-card">
+                                        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                                            <div style="font-size:13.5px;font-weight:800;color:#0f172a;line-height:1.3;">${esc(sh.title)}</div>
+                                            <span class="status-chip">${esc(sh.timeSig || "4/4")}</span>
+                                        </div>
+                                        <div style="font-size:11.5px;color:#64748b;">
+                                            ${Number(sh.bpm) || 90} BPM • ${Number(sh.bars) || 1} ô nhịp • ${(sh.symbols || []).length} ký hiệu
+                                        </div>
+                                        <div class="pill-row" style="margin-top:auto;padding-top:4px;">
+                                            <button type="button" class="opt-btn selected" data-dashsheet="${esc(sh.id)}" style="flex:1;padding:5px 10px;">Tập đàn</button>
+                                            <button type="button" class="opt-btn" data-dashsheet-prac="${esc(sh.id)}" style="padding:5px 9px;">Ôn nốt</button>
+                                        </div>
+                                    </div>
+                                `).join("") : `
+                                    <div class="dash-sheet-card" style="grid-column:1/-1;align-items:center;text-align:center;padding:24px;">
+                                        <div style="font-size:13.5px;font-weight:700;color:#334155;">Chưa có bản nhạc nào trong thư viện</div>
+                                        <button type="button" class="btn-secondary-cta" data-dashgo="scanner" style="height:36px;">Quét ảnh / Nhập MusicXML &amp; MIDI</button>
+                                    </div>
+                                `}
+                            </div>
+                        </div>
+                    `;
+
+                    const btnPrimary = root.querySelector("#dashPrimaryCta");
+                    if (btnPrimary) btnPrimary.addEventListener("click", () => {
+                        TestEngine.openSetup("pitch", weakNotesCount > 0 ? "weak" : "manual");
+                    });
+                    const btnScan = root.querySelector("#dashQuickScan");
+                    if (btnScan) btnScan.addEventListener("click", () => {
+                        TestEngine.openSetup("sheets");
+                        if (window.MiraSheetStudio) {
+                            window.MiraSheetStudio.subView = "scanner";
+                            window.MiraSheetStudio.render();
+                        }
+                    });
+
+                    root.querySelectorAll("[data-dashgo]").forEach(el => el.addEventListener("click", () => {
+                        const target = el.getAttribute("data-dashgo");
+                        if (target === "heatmap") {
+                            state.heatmapMode = true;
+                            syncMainUI();
+                            this.navigate("explorer");
+                        } else if (target === "scanner") {
+                            TestEngine.openSetup("sheets");
+                            if (window.MiraSheetStudio) {
+                                window.MiraSheetStudio.subView = "scanner";
+                                window.MiraSheetStudio.render();
+                            }
+                        } else if (target === "explorer") {
+                            this.navigate("explorer");
+                        } else if (target === "sheets") {
+                            this.navigate("sheets");
+                        } else {
+                            this.navigate("practice", target);
+                        }
+                    }));
+
+                    root.querySelectorAll("button[data-dashsheet]").forEach(b => b.addEventListener("click", () => {
+                        const sid = b.getAttribute("data-dashsheet");
+                        const sh = sheets.find(x => x.id === sid);
+                        if (sh && window.MiraSheetStudio) {
+                            TestEngine.openSetup("sheets");
+                            window.MiraSheetStudio.openSheetInStudio(sh, "wait");
+                        }
+                    }));
+                    root.querySelectorAll("button[data-dashsheet-prac]").forEach(b => b.addEventListener("click", () => {
+                        const sid = b.getAttribute("data-dashsheet-prac");
+                        const sh = sheets.find(x => x.id === sid);
+                        if (sh && window.MiraSheetStudio) {
+                            TestEngine.openSetup("sheets");
+                            window.MiraSheetStudio.openSheetPractice(sh, "notes");
+                        }
+                    }));
+                },
+
+                renderSettings() {
+                    const root = document.getElementById("settingsView");
+                    if (!root) return;
+                    const esc = (s) => this.esc(s);
+                    const midiName = MidiEngine.connectedName || "";
+                    const cloudSynced = document.getElementById("btnCloudSync")?.classList.contains("is-synced");
+                    const cloudEmail = document.getElementById("cloudUserEmail")?.textContent || "";
+                    const hasKey = Boolean(geminiApiKey);
+
+                    root.innerHTML = `
+                        <div class="shell-container" style="max-width:1000px;">
+                            <div class="settings-grid">
+                                <!-- CARD 1: MIDI -->
+                                <div class="settings-card">
+                                    <div class="settings-card-head">
+                                        <span class="settings-card-title">
+                                            <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="7" y1="5" x2="7" y2="19"/><line x1="12" y1="5" x2="12" y2="19"/><line x1="17" y1="5" x2="17" y2="19"/></svg>
+                                            <span>Thiết bị đàn MIDI</span>
+                                        </span>
+                                        <span class="status-chip ${midiName ? "ok" : ""}">${midiName ? ("Đã kết nối: " + esc(midiName)) : "Chưa kết nối"}</span>
+                                    </div>
+                                    <p style="margin:0;font-size:12.5px;color:#475569;line-height:1.5;">
+                                        Kết nối piano điện qua cáp USB-MIDI để chấm điểm cao độ, lực bấm (Velocity), độ giữ phím và bàn đạp Sustain tự động.
+                                    </p>
+                                    <div class="pill-row">
+                                        <button type="button" id="btnSettMidi" class="opt-btn selected">Kết nối &amp; Kiểm tra cổng MIDI</button>
+                                    </div>
+                                </div>
+
+                                <!-- CARD 2: CLOUD SYNC -->
+                                <div class="settings-card">
+                                    <div class="settings-card-head">
+                                        <span class="settings-card-title">
+                                            <svg viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+                                            <span>Đồng bộ đám mây &amp; Sao lưu</span>
+                                        </span>
+                                        <span class="status-chip ${cloudSynced ? "ok" : ""}">${cloudSynced ? "Đang đồng bộ" : "Chưa đăng nhập"}</span>
+                                    </div>
+                                    <p style="margin:0;font-size:12.5px;color:#475569;line-height:1.5;">
+                                        ${cloudSynced && cloudEmail ? ("Tài khoản hiện tại: <strong>" + esc(cloudEmail) + "</strong>. Dữ liệu tự động đồng bộ giữa máy tính bảng, điện thoại và máy tính.") : "Đăng nhập tài khoản để đồng bộ toàn bộ tiến độ 88 nốt, 107 ký hiệu, thư viện bản nhạc hoặc xuất/nhập file JSON."}
+                                    </p>
+                                    <div class="pill-row">
+                                        <button type="button" id="btnSettCloud" class="opt-btn selected">Quản lý tài khoản &amp; Sao lưu JSON</button>
+                                    </div>
+                                </div>
+
+                                <!-- CARD 3: MASTERY RULES (NOTES + SYMBOLS) -->
+                                <div class="settings-card" style="grid-column:1/-1;">
+                                    <div class="settings-card-head">
+                                        <span class="settings-card-title">
+                                            <svg viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+                                            <span>Tiêu chuẩn Lên bậc &amp; Hạ bậc thành thạo</span>
+                                        </span>
+                                    </div>
+                                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;">
+                                        <div style="background:#f8fafc;border:1px solid var(--border);border-radius:11px;padding:12px;display:flex;flex-direction:column;gap:8px;">
+                                            <div style="font-size:13px;font-weight:800;color:#0f172a;">Tiêu chuẩn Nốt nhạc (88 phím)</div>
+                                            <div style="font-size:11.5px;color:#475569;line-height:1.5;">${esc(formatMasteryRuleSummary(testPrefs.masteryRules))}</div>
+                                            <div><button type="button" id="btnSettNoteRules" class="opt-btn">Chỉnh tiêu chuẩn nốt nhạc</button></div>
+                                        </div>
+                                        <div style="background:#f8fafc;border:1px solid var(--border);border-radius:11px;padding:12px;display:flex;flex-direction:column;gap:8px;">
+                                            <div style="font-size:13px;font-weight:800;color:#0f172a;">Tiêu chuẩn Ký hiệu (107 mục toàn cục)</div>
+                                            <div style="font-size:11.5px;color:#475569;line-height:1.5;">${esc(formatSymbolMasterySummary(testPrefs.symbolMasteryRules))}</div>
+                                            <div><button type="button" id="btnSettSymRules" class="opt-btn">Chỉnh tiêu chuẩn ký hiệu</button></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- CARD 4: GEMINI API KEY -->
+                                <div class="settings-card" style="grid-column:1/-1;">
+                                    <div class="settings-card-head">
+                                        <span class="settings-card-title">
+                                            <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                            <span>Trợ lý AI quét bản nhạc (Gemini API Key)</span>
+                                        </span>
+                                        <span class="status-chip ${hasKey ? "ok" : ""}">${hasKey ? "Đã lưu an toàn" : "Chưa thiết lập"}</span>
+                                    </div>
+                                    <p style="margin:0;font-size:12.5px;color:#475569;line-height:1.5;">
+                                        Chỉ cần thiết lập nếu bạn muốn quét ảnh chụp hoặc file PDF bản nhạc bằng AI. Khóa được ẩn hoàn toàn trên trình duyệt (file <code>.musicxml</code>, <code>.mxl</code>, <code>.mid</code> chạy ngoại tuyến không cần API Key).
+                                    </p>
+                                    <div style="display:flex;gap:8px;flex-wrap:wrap;max-width:560px;">
+                                        <input type="password" id="inpSettGeminiKey" class="input-full" style="flex:1;min-width:220px;" placeholder="${hasKey ? "•••••••••••••••••••••••• (Đã lưu — nhập mới để thay thế)" : "Nhập Gemini API Key (AIzaSy...)..."}" value="" autocomplete="new-password" spellcheck="false">
+                                        <button type="button" id="btnSettSaveKey" class="opt-btn selected">Lưu khóa</button>
+                                        ${hasKey ? `<button type="button" id="btnSettClearKey" class="opt-btn" style="color:#b91c1c;border-color:#fecaca;">Xóa khóa</button>` : ""}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                    root.querySelector("#btnSettMidi")?.addEventListener("click", () => MidiEngine.openModal());
+                    root.querySelector("#btnSettCloud")?.addEventListener("click", () => document.getElementById("btnCloudSync")?.click());
+                    root.querySelector("#btnSettNoteRules")?.addEventListener("click", () => document.getElementById("btnOpenMasteryModal")?.click());
+                    root.querySelector("#btnSettSymRules")?.addEventListener("click", () => {
+                        if (typeof window._openSymMasteryModalInternal === "function") window._openSymMasteryModalInternal();
+                    });
+                    root.querySelector("#btnSettSaveKey")?.addEventListener("click", () => {
+                        const val = String(document.getElementById("inpSettGeminiKey")?.value || "").trim();
+                        if (!val) { showToast("Vui lòng nhập Gemini API Key trước khi lưu."); return; }
+                        geminiApiKey = val;
+                        saveLocalData(true, true);
+                        this.renderSettings();
+                        showToast("Đã lưu Gemini API Key an toàn.");
+                    });
+                    root.querySelector("#btnSettClearKey")?.addEventListener("click", () => {
+                        geminiApiKey = "";
+                        saveLocalData(true, true);
+                        this.renderSettings();
+                        showToast("Đã xóa Gemini API Key khỏi máy.");
+                    });
+                },
+
+                bindShellEvents() {
+                    const brand = document.getElementById("appBrandHome");
+                    if (brand) {
+                        brand.addEventListener("click", () => this.navigate("home"));
+                        brand.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); this.navigate("home"); } });
+                    }
+                    document.querySelectorAll(".app-nav-item[data-nav]").forEach(btn => {
+                        btn.addEventListener("click", () => this.navigate(btn.getAttribute("data-nav")));
+                    });
+                    document.querySelectorAll(".app-subnav-btn[data-subpractice]").forEach(btn => {
+                        btn.addEventListener("click", () => this.navigate("practice", btn.getAttribute("data-subpractice")));
+                    });
+                }
+            };
+            window.MiraAppShell = AppShell;
+
             window.MiraCore = {
                 SVG_NS,
                 FONT_STACK,
@@ -8267,12 +9662,13 @@
                 setSymbolManualMastered,
                 openSymbolMasteryModal: () => { if (typeof window._openSymMasteryModalInternal === "function") window._openSymMasteryModalInternal(); },
                 getSheets: () => sheetLibrary,
-                setSheets: (next, flush = true) => { sheetLibrary = Array.isArray(next) ? next : []; saveLocalData(true, flush); },
+                setSheets: (next, flush = true) => { sheetLibrary = Array.isArray(next) ? next : []; saveLocalData(true, flush); if (window.MiraAppShell) window.MiraAppShell.refreshVisible(); },
                 getGeminiKey: () => geminiApiKey,
-                setGeminiKey: (k) => { geminiApiKey = String(k || "").trim(); saveLocalData(true, true); },
+                setGeminiKey: (k) => { geminiApiKey = String(k || "").trim(); saveLocalData(true, true); if (window.MiraAppShell) window.MiraAppShell.refreshVisible(); },
                 isMidiConnected: () => Boolean(MidiEngine.connectedName),
                 openMidiModal: () => MidiEngine.openModal(),
                 openPracticeArea: (area) => TestEngine.openSetup(area),
+                navigateShell: (route, sub) => AppShell.navigate(route, sub),
                 startPitchTestWithPool: (pool, modeOverride = null, sheetCtx = null) => {
                     if (modeOverride) testPrefs.mode = modeOverride;
                     if (modeOverride === "twohands") testPrefs.clef = "both";
@@ -8283,13 +9679,16 @@
             function init() {
                 loadLocalData();
                 bindEvents();
+                AppShell.bindShellEvents();
                 syncMainUI();
                 syncTestSetupUI();
                 syncRhythmSetupUI();
                 renderStaves();
                 syncHeatmapUndoBtns();
                 MidiEngine.tryAutoConnectSilent();
-                requestAnimationFrame(fitPage);
+                AppShell.navigate("home");
+                // Re-render Dashboard once Scripts 2 & 3 finish registering symbol catalog & demo sheets
+                requestAnimationFrame(() => AppShell.refreshVisible());
             }
 
             if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
@@ -8482,14 +9881,14 @@
                 } else if (k.startsWith("ts:")) {
                     const [n, d] = k.slice(3).split("/");
                     body = staff5(16, 7.5) +
-                        `<text x="${w / 2}" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="19" font-weight="900" fill="#0f172a">${n}</text>` +
-                        `<text x="${w / 2}" y="46" text-anchor="middle" font-family="Georgia,serif" font-size="19" font-weight="900" fill="#0f172a">${d}</text>`;
+                        `<text x="${w / 2}" y="30" text-anchor="middle" font-family="Georgia,'Times New Roman','Segoe UI Symbol','Apple Symbols','Noto Music',serif" font-size="19" font-weight="900" fill="#0f172a">${n}</text>` +
+                        `<text x="${w / 2}" y="46" text-anchor="middle" font-family="Georgia,'Times New Roman','Segoe UI Symbol','Apple Symbols','Noto Music',serif" font-size="19" font-weight="900" fill="#0f172a">${d}</text>`;
                 } else if (k === "cut_time") {
                     body = staff5(16, 7.5) +
-                        `<text x="${w / 2}" y="41" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="900" fill="#0f172a">C</text>` +
+                        `<text x="${w / 2}" y="41" text-anchor="middle" font-family="Georgia,'Times New Roman','Segoe UI Symbol','Apple Symbols','Noto Music',serif" font-size="30" font-weight="900" fill="#0f172a">C</text>` +
                         `<line x1="${w / 2 + 1}" y1="13" x2="${w / 2 + 1}" y2="49" stroke="#0f172a" stroke-width="2.4"/>`;
                 } else if (k.startsWith("text_sym:")) {
-                    body = staff5(16, 7.5) + `<text x="${w / 2}" y="41" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="900" fill="#0f172a">${k.slice(9)}</text>`;
+                    body = staff5(16, 7.5) + `<text x="${w / 2}" y="41" text-anchor="middle" font-family="Georgia,'Times New Roman','Segoe UI Symbol','Apple Symbols','Noto Music',serif" font-size="30" font-weight="900" fill="#0f172a">${k.slice(9)}</text>`;
                 } else if (k.startsWith("acc:")) {
                     const a = k.slice(4);
                     body = staff5(16, 7.5) + (a === "x"
@@ -8549,13 +9948,13 @@
                         `<text x="${w / 2 + 4}" y="13" text-anchor="middle" font-size="12" font-weight="900" fill="#4f46e5">${cnt}</text>`;
                 } else if (k === "tempo_bpm") {
                     body = `<ellipse cx="${w / 2 - 26}" cy="38" rx="6.5" ry="4.8" transform="rotate(-18 ${w / 2 - 26} 38)" fill="#0f172a"/><line x1="${w / 2 - 20}" y1="38" x2="${w / 2 - 20}" y2="14" stroke="#0f172a" stroke-width="2"/>` +
-                        `<text x="${w / 2 + 12}" y="38" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-weight="800" fill="#0f172a">= 120</text>`;
+                        `<text x="${w / 2 + 12}" y="38" text-anchor="middle" font-family="Georgia,'Times New Roman','Segoe UI Symbol','Apple Symbols','Noto Music',serif" font-size="22" font-weight="800" fill="#0f172a">= 120</text>`;
                 } else if (k.startsWith("word:")) {
-                    body = `<text x="${w / 2}" y="${midY + 7}" text-anchor="middle" font-family="Georgia,serif" font-size="${k.length > 14 ? 17 : 21}" font-weight="800" fill="#0f172a">${k.slice(5)}</text>`;
+                    body = `<text x="${w / 2}" y="${midY + 7}" text-anchor="middle" font-family="Georgia,'Times New Roman','Segoe UI Symbol','Apple Symbols','Noto Music',serif" font-size="${k.length > 14 ? 17 : 21}" font-weight="800" fill="#0f172a">${k.slice(5)}</text>`;
                 } else if (k.startsWith("word_it:")) {
-                    body = `<text x="${w / 2}" y="${midY + 7}" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="${k.length > 16 ? 18 : 22}" font-weight="700" fill="#0f172a">${k.slice(8)}</text>`;
+                    body = `<text x="${w / 2}" y="${midY + 7}" text-anchor="middle" font-family="Georgia,'Times New Roman','Segoe UI Symbol','Apple Symbols','Noto Music',serif" font-style="italic" font-size="${k.length > 16 ? 18 : 22}" font-weight="700" fill="#0f172a">${k.slice(8)}</text>`;
                 } else if (k.startsWith("dyn:")) {
-                    body = `<text x="${w / 2}" y="${midY + 10}" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="30" font-weight="900" fill="#b91c1c">${k.slice(4)}</text>`;
+                    body = `<text x="${w / 2}" y="${midY + 10}" text-anchor="middle" font-family="Georgia,'Times New Roman','Segoe UI Symbol','Apple Symbols','Noto Music',serif" font-style="italic" font-size="30" font-weight="900" fill="#b91c1c">${k.slice(4)}</text>`;
                 } else if (k === "hairpin_cresc") {
                     body = `<path d="M ${w - 28} 20 L 28 ${midY} L ${w - 28} 42" fill="none" stroke="#b91c1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
                 } else if (k === "hairpin_decresc") {
@@ -8586,7 +9985,7 @@
                         `<line x1="${cx - 24}" y1="24" x2="${cx - 13}" y2="18" stroke="#9333ea" stroke-width="1.5"/>` +
                         `<ellipse cx="${cx}" cy="36" rx="7" ry="5" transform="rotate(-18 ${cx} 36)" fill="#0f172a"/><line x1="${cx + 6}" y1="36" x2="${cx + 6}" y2="14" stroke="#0f172a" stroke-width="1.9"/>`;
                 } else if (k === "orn_trill") {
-                    body = `<text x="${w / 2 - 20}" y="38" font-family="Georgia,serif" font-style="italic" font-size="24" font-weight="900" fill="#9333ea">tr</text>` +
+                    body = `<text x="${w / 2 - 20}" y="38" font-family="Georgia,'Times New Roman','Segoe UI Symbol','Apple Symbols','Noto Music',serif" font-style="italic" font-size="24" font-weight="900" fill="#9333ea">tr</text>` +
                         `<path d="M ${w / 2 + 2} 32 q 5 -6 10 0 t 10 0 t 10 0 t 10 0" fill="none" stroke="#9333ea" stroke-width="2.2"/>`;
                 } else if (k === "orn_mordent") {
                     body = `<path d="M ${w / 2 - 22} 34 L ${w / 2 - 12} 24 L ${w / 2 - 2} 36 L ${w / 2 + 8} 24 L ${w / 2 + 18} 34" fill="none" stroke="#9333ea" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="${w / 2 - 2}" y1="16" x2="${w / 2 - 2}" y2="44" stroke="#9333ea" stroke-width="2"/>`;
@@ -8603,16 +10002,16 @@
                         `<path d="M 24 26 L 24 12 L ${w / 2 - 4} 12" fill="none" stroke="#15803d" stroke-width="2"/><text x="31" y="23" font-size="11" font-weight="800" fill="#15803d">1.</text>` +
                         `<path d="M ${w / 2 + 4} 26 L ${w / 2 + 4} 12 L ${w - 22} 12" fill="none" stroke="#15803d" stroke-width="2"/><text x="${w / 2 + 11}" y="23" font-size="11" font-weight="800" fill="#15803d">2.</text>`;
                 } else if (k === "rep_segno") {
-                    body = `<text x="${w / 2}" y="42" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="34" font-weight="900" fill="#15803d">S</text>` +
+                    body = `<text x="${w / 2}" y="42" text-anchor="middle" font-family="Georgia,'Times New Roman','Segoe UI Symbol','Apple Symbols','Noto Music',serif" font-style="italic" font-size="34" font-weight="900" fill="#15803d">S</text>` +
                         `<line x1="${w / 2 - 14}" y1="44" x2="${w / 2 + 14}" y2="16" stroke="#15803d" stroke-width="2.4"/><circle cx="${w / 2 - 12}" cy="26" r="2.6" fill="#15803d"/><circle cx="${w / 2 + 12}" cy="34" r="2.6" fill="#15803d"/>`;
                 } else if (k === "rep_coda") {
                     body = `<ellipse cx="${w / 2}" cy="${midY}" rx="11" ry="14" fill="none" stroke="#15803d" stroke-width="2.6"/><line x1="${w / 2}" y1="10" x2="${w / 2}" y2="52" stroke="#15803d" stroke-width="2.2"/><line x1="${w / 2 - 17}" y1="${midY}" x2="${w / 2 + 17}" y2="${midY}" stroke="#15803d" stroke-width="2.2"/>`;
                 } else if (k.startsWith("oct:")) {
                     const lbl = k.slice(4);
-                    body = `<text x="34" y="34" font-family="Georgia,serif" font-style="italic" font-size="22" font-weight="900" fill="#15803d">${lbl}</text>` +
+                    body = `<text x="34" y="34" font-family="Georgia,'Times New Roman','Segoe UI Symbol','Apple Symbols','Noto Music',serif" font-style="italic" font-size="22" font-weight="900" fill="#15803d">${lbl}</text>` +
                         `<line x1="76" y1="28" x2="${w - 18}" y2="28" stroke="#15803d" stroke-width="2" stroke-dasharray="5 4"/><line x1="${w - 18}" y1="28" x2="${w - 18}" y2="38" stroke="#15803d" stroke-width="2"/>`;
                 } else if (k === "ped_sustain") {
-                    body = `<text x="44" y="39" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="24" font-weight="900" fill="#15803d">Ped.</text>` +
+                    body = `<text x="44" y="39" text-anchor="middle" font-family="Georgia,'Times New Roman','Segoe UI Symbol','Apple Symbols','Noto Music',serif" font-style="italic" font-size="24" font-weight="900" fill="#15803d">Ped.</text>` +
                         `<line x1="72" y1="35" x2="${w - 40}" y2="35" stroke="#15803d" stroke-width="1.6" stroke-dasharray="4 4"/>` +
                         `<text x="${w - 24}" y="42" text-anchor="middle" font-size="28" font-weight="900" fill="#15803d">*</text>`;
                 } else if (k === "fingering") {
@@ -9009,12 +10408,15 @@
                     let html = `
                         <div class="card" style="gap:10px;">
                             <div class="card-title" style="flex-wrap:wrap;">
-                                <span>🎼 Kho Ký Hiệu Piano Toàn Diện (${SYMBOLS_CATALOG.length} ký hiệu • 8 nhóm) — Đã thuộc: <strong style="color:#16a34a;">${masteredTotal}/${SYMBOLS_CATALOG.length}</strong></span>
+                                <span style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                                    <span>Kho Ký Hiệu Piano (${SYMBOLS_CATALOG.length} mục)</span>
+                                    <span class="status-chip ok">Đã thuộc ${masteredTotal}/${SYMBOLS_CATALOG.length}</span>
+                                </span>
                                 <div class="pill-row">
-                                    <button type="button" class="opt-btn ${this.viewMode === "study" ? "selected-amber" : ""}" data-sview="study">📚 Học bài</button>
-                                    <button type="button" class="opt-btn ${this.viewMode === "quiz" ? "selected" : ""}" data-sview="quiz">📝 Trắc nghiệm</button>
-                                    <button type="button" class="opt-btn ${this.viewMode === "match" ? "selected-indigo" : ""}" data-sview="match">⚡ Ghép cặp tốc độ</button>
-                                    <button type="button" class="opt-btn ${this.viewMode === "midi" ? "selected-dark" : ""}" data-sview="midi">🎹 Test bằng MIDI (${midiCompatCount || 15})</button>
+                                    <button type="button" class="opt-btn ${this.viewMode === "study" ? "selected-amber" : ""}" data-sview="study">Học bài</button>
+                                    <button type="button" class="opt-btn ${this.viewMode === "quiz" ? "selected" : ""}" data-sview="quiz">Trắc nghiệm</button>
+                                    <button type="button" class="opt-btn ${this.viewMode === "match" ? "selected-indigo" : ""}" data-sview="match">Ghép cặp</button>
+                                    <button type="button" class="opt-btn ${this.viewMode === "midi" ? "selected-dark" : ""}" data-sview="midi">Kiểm tra MIDI (${midiCompatCount || 15})</button>
                                     <button type="button" id="btnOpenSymMasteryModal" class="opt-btn" style="padding:4px 9px;font-size:11px;border-color:#cbd5e1;" title="Tùy chỉnh tiêu chuẩn lên bậc &amp; hạ bậc ký hiệu toàn cục">⚙ Tiêu chuẩn thuộc</button>
                                 </div>
                             </div>
@@ -11640,7 +13042,7 @@
             // =================================================================
             // 3B. BỘ VẼ KHẮC BẢN NHẠC ĐIỆN TỬ (PURE SVG ENGRAVING PRIMITIVES)
             // =================================================================
-            const SERIF_FONT = "Georgia, 'Times New Roman', serif";
+            const SERIF_FONT = "Georgia, 'Times New Roman', 'Segoe UI Symbol', 'Apple Symbols', 'Noto Music', serif";
 
             // Dấu hóa vector thuần SVG (không phụ thuộc font nhạc hệ thống)
             function drawVectorAccidental(parent, kind, cx, cy, color = "#0f172a", scale = 1) {
@@ -12741,7 +14143,7 @@
                     this.abEndBar = this.currentSheet.bars;
                     this.selEventId = null;
                     this.resultSummaryHtml = "";
-                    this.feedbackText = "Chọn chế độ Sửa, Nghe thử, Wait Mode, Rhythm-only hoặc Full Play.";
+                    this.feedbackText = "Chọn chế độ Sửa nốt, Nghe mẫu, Từng nốt, Luyện nhịp hoặc Toàn bài.";
                     this.feedbackType = "";
                     this.resetSheetGrades();
                     if (mode === "wait") this.startWaitMode();
@@ -12880,7 +14282,7 @@
                         this.feedbackType = "err";
                     } else {
                         const first = this.waitSteps[0];
-                        this.feedbackText = "🎯 Wait Mode: Đánh đúng " + first.items.map(x => window.MiraCore.getNoteByMidi(x.ev.midi).label).join(" + ") + " để đi tiếp.";
+                        this.feedbackText = "Chế độ Từng nốt: Đánh đúng " + first.items.map(x => window.MiraCore.getNoteByMidi(x.ev.midi).label).join(" + ") + " để đi tiếp.";
                         this.feedbackType = "";
                     }
                     this.render();
@@ -13234,7 +14636,7 @@
                                         return;
                                     }
                                     this.running = false;
-                                    this.feedbackText = "🎉 Hoàn thành Wait Mode! Đúng " + this.waitCorrect + " nốt • Nhầm " + this.waitWrong + " lần.";
+                                    this.feedbackText = "🎉 Hoàn thành chế độ Từng nốt! Đúng " + this.waitCorrect + " nốt • Nhầm " + this.waitWrong + " lần.";
                                     this.feedbackType = "ok";
                                 } else {
                                     const nxt = this.waitSteps[this.waitCursor];
@@ -15187,7 +16589,7 @@
                     return `
                         <div class="card" style="gap:12px;">
                             <div class="pill-row" style="justify-content:space-between;">
-                                <span style="font-size:12px;color:#475569;">Mở bài nhạc để chỉnh sửa từng nốt, nghe mẫu, tập Wait Mode / Rhythm-only / Full Play qua MIDI hoặc ôn tập nốt &amp; ký hiệu riêng của bài.</span>
+                                <span style="font-size:12px;color:#475569;">Mở bản nhạc để chỉnh sửa từng nốt, nghe mẫu, tập chế độ Từng nốt / Luyện nhịp / Toàn bài qua MIDI hoặc ôn tập nốt &amp; ký hiệu riêng của bài.</span>
                                 <div class="pill-row">
                                     <button type="button" id="btnNewBlankSheet" class="opt-btn">✏ Tạo Sheet trống</button>
                                     <button type="button" id="btnGoScanner" class="btn-start-big" style="background:linear-gradient(135deg,#0284c7,#2563eb);padding:7px 16px;font-size:12.5px;">📷 Quét ảnh / PDF / Nhập MusicXML &amp; MIDI</button>
@@ -15270,7 +16672,7 @@
                                         <div class="page-thumb-row">
                                             ${this.stagedFiles.map((f, i) => `
                                                 <div class="page-thumb" title="${esc(f.name || ("Trang " + (i + 1)))}">
-                                                    <span class="page-thumb-badge">T${i + 1}</span>
+                                                    <span class="page-thumb-badge">Trang ${i + 1}</span>
                                                     <button type="button" class="page-thumb-del" data-rmstaged="${i}" aria-label="Xóa trang ${i + 1}" title="Xóa trang ${i + 1}">✕</button>
                                                     ${f.previewUrl ? `<img src="${f.previewUrl}" alt="Trang ${i + 1}">` : `<div style="font-size:26px;flex:1;display:flex;align-items:center;justify-content:center;">📑</div>`}
                                                     <div class="page-thumb-foot">
@@ -15395,40 +16797,40 @@
                             <!-- Hàng 1: Chế độ tập + Bắt đầu + Điều khiển nhanh -->
                             <div class="studio-compact-row" style="justify-content:space-between;">
                                 <div class="pill-row">
-                                    <button type="button" class="opt-btn ${this.studioMode === "edit" ? "selected-blue" : ""}" data-smode="edit" style="padding:4px 8px;font-size:11px;">✏ Sửa</button>
-                                    <button type="button" class="opt-btn ${this.studioMode === "playback" ? "selected-indigo" : ""}" data-smode="playback" style="padding:4px 8px;font-size:11px;">🔊 Nghe thử</button>
-                                    <button type="button" class="opt-btn ${this.studioMode === "wait" ? "selected" : ""}" data-smode="wait" style="padding:4px 8px;font-size:11px;">🎯 Wait</button>
-                                    <button type="button" class="opt-btn ${this.studioMode === "rhythm" ? "selected-amber" : ""}" data-smode="rhythm" style="padding:4px 8px;font-size:11px;">🥁 Nhịp</button>
-                                    <button type="button" class="opt-btn ${this.studioMode === "full" ? "selected-red" : ""}" data-smode="full" style="padding:4px 8px;font-size:11px;">⚡ Full</button>
+                                    <button type="button" class="opt-btn ${this.studioMode === "edit" ? "selected-blue" : ""}" data-smode="edit" style="padding:4px 8px;font-size:11px;">Sửa nốt</button>
+                                    <button type="button" class="opt-btn ${this.studioMode === "playback" ? "selected-indigo" : ""}" data-smode="playback" style="padding:4px 8px;font-size:11px;">Nghe mẫu</button>
+                                    <button type="button" class="opt-btn ${this.studioMode === "wait" ? "selected" : ""}" data-smode="wait" style="padding:4px 8px;font-size:11px;">Từng nốt</button>
+                                    <button type="button" class="opt-btn ${this.studioMode === "rhythm" ? "selected-amber" : ""}" data-smode="rhythm" style="padding:4px 8px;font-size:11px;">Luyện nhịp</button>
+                                    <button type="button" class="opt-btn ${this.studioMode === "full" ? "selected-red" : ""}" data-smode="full" style="padding:4px 8px;font-size:11px;">Toàn bài</button>
                                     <span class="studio-compact-sep"></span>
                                     ${this.studioMode !== "edit" ? `
                                         <label class="check-row" style="font-size:11px;"><input type="checkbox" id="chkStudioMetro" ${this.metroOn ? "checked" : ""}> Metronome</label>
                                         <button type="button" id="btnStudioGo" class="btn-start-big" style="padding:4px 14px;font-size:12px;">${this.running ? "⏹ Dừng" : "▶ Bắt đầu"}</button>
                                     ` : `
-                                        <button type="button" id="btnStudioUndo" class="opt-btn" style="padding:4px 8px;font-size:11px;" ${this.undoStack.length ? "" : "disabled"} title="Hoàn tác chỉnh sửa (Ctrl+Z)">↩ Undo</button>
-                                        <button type="button" id="btnStudioRedo" class="opt-btn" style="padding:4px 8px;font-size:11px;" ${this.redoStack.length ? "" : "disabled"} title="Làm lại chỉnh sửa (Ctrl+Y)">↪ Redo</button>
+                                        <button type="button" id="btnStudioUndo" class="opt-btn" style="padding:4px 8px;font-size:11px;" ${this.undoStack.length ? "" : "disabled"} title="Hoàn tác chỉnh sửa (Ctrl+Z)">↩ Hoàn tác</button>
+                                        <button type="button" id="btnStudioRedo" class="opt-btn" style="padding:4px 8px;font-size:11px;" ${this.redoStack.length ? "" : "disabled"} title="Làm lại chỉnh sửa (Ctrl+Y)">↪ Làm lại</button>
                                         <button type="button" id="btnAddBar" class="opt-btn" style="padding:4px 8px;font-size:11px;">+ Ô nhịp</button>
-                                        <button type="button" id="btnToggleMidiCompose" class="opt-btn ${this.midiInputCompose ? "selected-amber" : ""}" style="padding:4px 8px;font-size:11px;">🎹 MIDI: ${this.midiInputCompose ? "BẬT" : "Tắt"}</button>
-                                        <button type="button" id="btnAutoRefinger" class="opt-btn" style="padding:4px 8px;font-size:11px;" title="Tự động xếp lại ngón 1–5 cho toàn bộ bài theo cỡ tay">✨ Xếp ngón</button>
+                                        <button type="button" id="btnToggleMidiCompose" class="opt-btn ${this.midiInputCompose ? "selected-amber" : ""}" style="padding:4px 8px;font-size:11px;">Nhập MIDI: ${this.midiInputCompose ? "Bật" : "Tắt"}</button>
+                                        <button type="button" id="btnAutoRefinger" class="opt-btn" style="padding:4px 8px;font-size:11px;" title="Tự động xếp lại ngón 1–5 cho toàn bộ bài theo cỡ tay">Tự xếp ngón</button>
                                     `}
                                 </div>
                                 <div class="pill-row">
-                                    <button type="button" id="btnToggleSheetFingering" class="opt-btn ${this.showSheetFingering ? "selected" : ""}" style="padding:4px 8px;font-size:11px;" title="Hiện / ẩn số ngón tay 1–5 trên khuôn nhạc">🔢 Ngón</button>
+                                    <button type="button" id="btnToggleSheetFingering" class="opt-btn ${this.showSheetFingering ? "selected" : ""}" style="padding:4px 8px;font-size:11px;" title="Hiện / ẩn số ngón tay 1–5 trên khuôn nhạc">Số ngón</button>
                                     <div class="pill-row" style="background:#f1f5f9;border:1px solid var(--border);border-radius:7px;padding:1px 2px;gap:2px;" title="Chế độ hiển thị bàn tay mô phỏng trên phím ảo (Tay trắng tô màu riêng từng khóa khi bấm)">
-                                        <span style="font-size:10.5px;font-weight:800;color:#475569;padding:0 3px;">🖐</span>
-                                        ${[["overlay","Tay mờ"],["solid","Tay trắng"],["mini","Mini"],["numbers","Chỉ số"],["off","Tắt"]].map(([hm, lbl]) =>
+                                        <span style="font-size:10.5px;font-weight:700;color:#475569;padding:0 4px;">Bàn tay</span>
+                                        ${[["overlay","Mờ"],["solid","Trắng"],["mini","Thu gọn"],["numbers","Chỉ số"],["off","Tắt"]].map(([hm, lbl]) =>
                                             `<button type="button" class="opt-btn ${this.handDisplayMode === hm ? "selected-dark" : ""}" data-hmode="${hm}" style="padding:2px 6px;font-size:10.5px;border:none;">${lbl}</button>`
                                         ).join("")}
                                     </div>
                                     <div class="pill-row" style="background:#f8fafc;border:1px solid var(--border);border-radius:7px;padding:1px 2px;gap:2px;" title="Cỡ bàn tay cho thuật toán tự xếp ngón">
-                                        ${[["small","S"],["medium","M"],["large","L"]].map(([hs, lbl]) =>
-                                            `<button type="button" class="opt-btn ${this.handSize === hs ? "selected-indigo" : ""}" data-hsize="${hs}" style="padding:2px 5px;font-size:10.5px;border:none;">${lbl}</button>`
+                                        ${[["small","Nhỏ"],["medium","Vừa"],["large","Lớn"]].map(([hs, lbl]) =>
+                                            `<button type="button" class="opt-btn ${this.handSize === hs ? "selected-indigo" : ""}" data-hsize="${hs}" style="padding:2px 6px;font-size:10.5px;border:none;">${lbl}</button>`
                                         ).join("")}
                                     </div>
-                                    <button type="button" id="btnStudioToggleVk" class="opt-btn ${this.showVk ? "selected-dark" : ""}" style="padding:4px 8px;font-size:11px;">⌨ Phím</button>
-                                    <button type="button" id="btnStudioJumpNotes" class="opt-btn" style="padding:4px 7px;font-size:11px;" title="Ôn &amp; Test đọc nốt riêng của bài này">🎵 Ôn nốt</button>
-                                    <button type="button" id="btnStudioJumpSyms" class="opt-btn" style="padding:4px 7px;font-size:11px;" title="Ôn &amp; Test ký hiệu riêng của bài này">🎼 Ký hiệu</button>
-                                    <button type="button" id="btnStudioSave" class="opt-btn selected" style="padding:4px 9px;font-size:11px;">💾 Lưu</button>
+                                    <button type="button" id="btnStudioToggleVk" class="opt-btn ${this.showVk ? "selected-dark" : ""}" style="padding:4px 8px;font-size:11px;">Phím ảo</button>
+                                    <button type="button" id="btnStudioJumpNotes" class="opt-btn" style="padding:4px 7px;font-size:11px;" title="Ôn &amp; kiểm tra đọc nốt riêng của bài này">Ôn nốt</button>
+                                    <button type="button" id="btnStudioJumpSyms" class="opt-btn" style="padding:4px 7px;font-size:11px;" title="Ôn &amp; kiểm tra ký hiệu riêng của bài này">Ký hiệu</button>
+                                    <button type="button" id="btnStudioSave" class="opt-btn selected" style="padding:4px 9px;font-size:11px;">Lưu</button>
                                     <button type="button" id="btnCloseOpenSheet" class="opt-btn" style="padding:4px 8px;font-size:11px;color:#b91c1c;border-color:#fecaca;background:#fef2f2;" title="Đóng bản nhạc hiện tại và về Thư viện">✕ Đóng</button>
                                 </div>
                             </div>
@@ -15446,8 +16848,8 @@
                                     BPM <input type="number" id="inpStudioBpm" class="num-input" style="width:46px;height:25px;font-size:10.5px;padding:0 4px;" min="36" max="200" value="${Number(sh.bpm) || 90}">
                                 </label>
                                 <div class="pill-row" style="background:#f1f5f9;border:1px solid var(--border);border-radius:7px;padding:1px 2px;gap:2px;" title="Bố cục hiển thị bản nhạc">
-                                    <button type="button" class="opt-btn ${this.sheetLayout !== "strip" ? "selected-dark" : ""}" data-shlayout="page" style="padding:2px 6px;font-size:10.5px;border:none;">📄 Trang</button>
-                                    <button type="button" class="opt-btn ${this.sheetLayout === "strip" ? "selected-dark" : ""}" data-shlayout="strip" style="padding:2px 6px;font-size:10.5px;border:none;">↔ Ngang</button>
+                                    <button type="button" class="opt-btn ${this.sheetLayout !== "strip" ? "selected-dark" : ""}" data-shlayout="page" style="padding:2px 6px;font-size:10.5px;border:none;">Dạng trang</button>
+                                    <button type="button" class="opt-btn ${this.sheetLayout === "strip" ? "selected-dark" : ""}" data-shlayout="strip" style="padding:2px 6px;font-size:10.5px;border:none;">Cuộn ngang</button>
                                 </div>
                                 <div class="pill-row" style="background:#f8fafc;border:1px solid var(--border);border-radius:7px;padding:1px 2px;gap:1px;" title="Thu phóng trang bản nhạc">
                                     <button type="button" id="btnSheetZoomOut" class="opt-btn" style="padding:1px 5px;font-size:10.5px;border:none;">−</button>
@@ -15456,24 +16858,24 @@
                                 </div>
                                 <button type="button" id="btnSheetFullscreen" class="opt-btn selected-indigo" style="padding:2px 7px;font-size:10.5px;" title="Phóng to toàn màn hình để xem trọn bộ bản nhạc">⛶ Toàn trang</button>
                                 <div class="studio-dl-wrap">
-                                    <button type="button" id="btnSheetDownloadMenu" class="opt-btn" style="padding:2px 7px;font-size:10.5px;background:#0f172a;color:#ffffff;border-color:#0f172a;" title="Tải bản nhạc về máy (Ảnh PNG, PDF/In, MusicXML)">⬇ Tải ▾</button>
+                                    <button type="button" id="btnSheetDownloadMenu" class="opt-btn" style="padding:2px 7px;font-size:10.5px;background:#0f172a;color:#ffffff;border-color:#0f172a;" title="Tải bản nhạc về máy (Ảnh PNG, PDF/In, MusicXML)">⬇ Tải xuống ▾</button>
                                     <div id="studioDlMenu" class="studio-dl-menu ${this.dlMenuOpen ? "" : "hidden"}">
-                                        <button type="button" id="btnDlSheetPng" class="studio-dl-item">🖼 Tải ảnh PNG nét căng (2x)</button>
-                                        <button type="button" id="btnDlSheetPdf" class="studio-dl-item">📄 In / Lưu file PDF (A4)</button>
-                                        <button type="button" id="btnDlSheetXml" class="studio-dl-item">🎼 Tải file MusicXML (.musicxml)</button>
+                                        <button type="button" id="btnDlSheetPng" class="studio-dl-item">Tải ảnh PNG sắc nét (2x)</button>
+                                        <button type="button" id="btnDlSheetPdf" class="studio-dl-item">In / Lưu file PDF (A4)</button>
+                                        <button type="button" id="btnDlSheetXml" class="studio-dl-item">Tải file MusicXML (.musicxml)</button>
                                     </div>
                                 </div>
                                 <div class="pill-row">
                                     ${[50, 75, 100, 125].map(p => `<button type="button" class="opt-btn ${this.speedPct === p ? "selected-dark" : ""}" data-spct="${p}" style="padding:2px 5px;font-size:10.5px;">${p}%</button>`).join("")}
                                 </div>
                                 <div class="pill-row">
-                                    <button type="button" class="opt-btn ${this.handFilter === "treble" ? "selected" : ""}" data-shhand="treble" style="padding:2px 6px;font-size:10.5px;">Phải</button>
-                                    <button type="button" class="opt-btn ${this.handFilter === "bass" ? "selected" : ""}" data-shhand="bass" style="padding:2px 6px;font-size:10.5px;">Trái</button>
-                                    <button type="button" class="opt-btn ${this.handFilter === "both" ? "selected" : ""}" data-shhand="both" style="padding:2px 6px;font-size:10.5px;">👐 2 tay</button>
+                                    <button type="button" class="opt-btn ${this.handFilter === "treble" ? "selected" : ""}" data-shhand="treble" style="padding:2px 6px;font-size:10.5px;">Tay phải</button>
+                                    <button type="button" class="opt-btn ${this.handFilter === "bass" ? "selected" : ""}" data-shhand="bass" style="padding:2px 6px;font-size:10.5px;">Tay trái</button>
+                                    <button type="button" class="opt-btn ${this.handFilter === "both" ? "selected" : ""}" data-shhand="both" style="padding:2px 6px;font-size:10.5px;">2 tay</button>
                                 </div>
                                 <div class="pill-row" style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:7px;padding:1px 5px;margin-left:auto;">
                                     <label class="check-row" style="font-size:10.5px;font-weight:800;color:#0369a1;">
-                                        <input type="checkbox" id="chkAbLoop" ${this.abEnabled ? "checked" : ""}> A–B
+                                        <input type="checkbox" id="chkAbLoop" ${this.abEnabled ? "checked" : ""}> Lặp ô
                                     </label>
                                     <input type="number" id="inpAbA" class="num-input" style="width:36px;height:21px;font-size:10.5px;padding:0 3px;" min="1" max="${sh.bars}" value="${this.abStartBar}">
                                     <span style="font-size:10px;">→</span>
@@ -15485,45 +16887,45 @@
                             ${this.studioMode === "edit" ? `
                                 <div class="studio-compact-row" style="border-top:1px solid var(--border);padding-top:5px;background:#f8fafc;margin:2px -10px -6px;padding:5px 10px 6px;border-radius:0 0 10px 10px;">
                                     ${selEv ? `
-                                        <span style="font-size:11.5px;font-weight:800;color:#0369a1;">${this.selStaff === "treble" ? "Sol" : "Fa"}: ${selEv.isRest ? "Lặng" : C.getNoteByMidi(selEv.midi).label}</span>
+                                        <span style="font-size:11.5px;font-weight:800;color:#0369a1;">${this.selStaff === "treble" ? "Khóa Sol" : "Khóa Fa"}: ${selEv.isRest ? "Dấu lặng" : C.getNoteByMidi(selEv.midi).label}</span>
                                         ${!selEv.isRest ? `
-                                            <button type="button" id="btnNoteUp" class="opt-btn" style="padding:2px 7px;font-size:11px;">▲</button>
-                                            <button type="button" id="btnNoteDown" class="opt-btn" style="padding:2px 7px;font-size:11px;">▼</button>
+                                            <button type="button" id="btnNoteUp" class="opt-btn" style="padding:2px 7px;font-size:11px;" title="Tăng nửa cung">▲</button>
+                                            <button type="button" id="btnNoteDown" class="opt-btn" style="padding:2px 7px;font-size:11px;" title="Giảm nửa cung">▼</button>
                                         ` : ""}
                                         <div class="pill-row">
-                                            ${[[48,"Tròn"],[24,"Trắng"],[18,"Đen."],[12,"Đen"],[6,"Đơn"],[3,"Kép"]].map(([d, l]) =>
+                                            ${[[48,"Tròn"],[24,"Trắng"],[18,"Đen chấm"],[12,"Đen"],[6,"Móc đơn"],[3,"Móc kép"]].map(([d, l]) =>
                                                 `<button type="button" class="opt-btn ${selEv.durTicks === d ? "selected-dark" : ""}" data-edur="${d}" style="padding:2px 6px;font-size:10.5px;">${l}</button>`
                                             ).join("")}
                                         </div>
                                         ${!selEv.isRest ? `
                                             <div class="pill-row" style="border-left:1px solid var(--border);padding-left:6px;">
                                                 <span style="font-size:10.5px;font-weight:800;color:#475569;">Ngón:</span>
-                                                <button type="button" class="opt-btn ${selEv.fingerManual === undefined ? "selected" : ""}" data-efinger="auto" style="padding:2px 5px;font-size:10.5px;">Tự</button>
+                                                <button type="button" class="opt-btn ${selEv.fingerManual === undefined ? "selected" : ""}" data-efinger="auto" style="padding:2px 5px;font-size:10.5px;">Tự động</button>
                                                 ${[1,2,3,4,5].map(f =>
                                                     `<button type="button" class="opt-btn ${selEv.fingerManual === f ? "selected-indigo" : ""}" data-efinger="${f}" style="padding:2px 6px;font-size:10.5px;">${f}</button>`
                                                 ).join("")}
                                                 <button type="button" class="opt-btn ${selEv.fingerManual === 0 ? "selected-dark" : ""}" data-efinger="0" style="padding:2px 5px;font-size:10.5px;">Ẩn</button>
                                             </div>
                                         ` : ""}
-                                        <button type="button" id="btnToggleRest" class="opt-btn" style="padding:2px 7px;font-size:10.5px;">${selEv.isRest ? "→ Nốt" : "→ Lặng"}</button>
-                                        <button type="button" id="btnDelNote" class="opt-btn selected-red" style="padding:2px 7px;font-size:10.5px;">🗑</button>
+                                        <button type="button" id="btnToggleRest" class="opt-btn" style="padding:2px 7px;font-size:10.5px;">${selEv.isRest ? "Đổi sang nốt" : "Đổi sang lặng"}</button>
+                                        <button type="button" id="btnDelNote" class="opt-btn selected-red" style="padding:2px 7px;font-size:10.5px;" title="Xóa nốt đang chọn">Xóa</button>
                                     ` : `
-                                        <span style="font-size:11px;color:#475569;">💡 Chạm nốt để sửa cao độ/trường độ/ngón tay, kéo dọc trên khuôn, hoặc Ctrl+Z/Ctrl+Y để hoàn tác.</span>
+                                        <span style="font-size:11px;color:#475569;">Chạm vào một nốt nhạc để sửa cao độ, trường độ, số ngón tay, kéo lên/xuống trên khuôn hoặc nhấn Ctrl+Z để hoàn tác.</span>
                                     `}
                                     <div class="pill-row" style="margin-left:auto;border-left:1px solid var(--border);padding-left:8px;">
-                                        <select id="selAddStaff" class="num-input" style="width:66px;height:24px;font-size:10.5px;padding:0 3px;">
-                                            <option value="treble" ${this.addStaff === "treble" ? "selected" : ""}>Sol</option>
-                                            <option value="bass" ${this.addStaff === "bass" ? "selected" : ""}>Fa</option>
+                                        <select id="selAddStaff" class="num-input" style="width:74px;height:24px;font-size:10.5px;padding:0 3px;">
+                                            <option value="treble" ${this.addStaff === "treble" ? "selected" : ""}>Khóa Sol</option>
+                                            <option value="bass" ${this.addStaff === "bass" ? "selected" : ""}>Khóa Fa</option>
                                         </select>
                                         <input type="number" id="inpAddBar" class="num-input" style="width:40px;height:24px;font-size:10.5px;padding:0 4px;" min="1" max="${sh.bars}" value="${this.addBar}" title="Ô nhịp">
                                         <input type="number" id="inpAddBeat" class="num-input" style="width:40px;height:24px;font-size:10.5px;padding:0 4px;" min="1" max="8" step="0.5" value="${this.addBeat}" title="Phách">
-                                        <select id="selAddDur" class="num-input" style="width:58px;height:24px;font-size:10.5px;padding:0 3px;">
-                                            ${[[48,"Tròn"],[24,"Trắng"],[18,"Đen."],[12,"Đen"],[6,"Đơn"],[3,"Kép"]].map(([d, l]) => `<option value="${d}" ${this.addDur === d ? "selected" : ""}>${l}</option>`).join("")}
+                                        <select id="selAddDur" class="num-input" style="width:74px;height:24px;font-size:10.5px;padding:0 3px;">
+                                            ${[[48,"Tròn"],[24,"Trắng"],[18,"Đen chấm"],[12,"Đen"],[6,"Móc đơn"],[3,"Móc kép"]].map(([d, l]) => `<option value="${d}" ${this.addDur === d ? "selected" : ""}>${l}</option>`).join("")}
                                         </select>
                                         <select id="selAddPitch" class="num-input" style="width:58px;height:24px;font-size:10.5px;padding:0 3px;">
                                             ${Array.from({ length: 49 }, (_, i) => 36 + i).map(m => `<option value="${m}" ${this.addMidi === m ? "selected" : ""}>${C.getNoteByMidi(m).label}</option>`).join("")}
                                         </select>
-                                        <button type="button" id="btnAddNoteConfirm" class="opt-btn selected" style="padding:2px 8px;font-size:10.5px;">+ Nốt</button>
+                                        <button type="button" id="btnAddNoteConfirm" class="opt-btn selected" style="padding:2px 8px;font-size:10.5px;">+ Thêm nốt</button>
                                     </div>
                                 </div>
                             ` : ""}
@@ -15538,7 +16940,7 @@
 
                         ${this.studioMode === "rhythm" ? `
                             <div class="tap-pad-wrap">
-                                <button type="button" id="btnStudioTapPad" class="tap-pad">🥁 GÕ NHỊP THEO SHEET (Phím Space / Bất kỳ phím đàn MIDI nào)</button>
+                                <button type="button" id="btnStudioTapPad" class="tap-pad">GÕ NHỊP THEO BẢN NHẠC (Phím Space hoặc bất kỳ phím MIDI nào)</button>
                             </div>
                         ` : ""}
 
@@ -17212,6 +18614,9 @@ svg { width: 100%; height: auto; max-width: 1080px; display: block; }
                 if (lblTest) lblTest.textContent = "Đồng bộ";
                 if (outView) outView.classList.remove("hidden");
                 if (inView) inView.classList.add("hidden");
+            }
+            if (window.MiraAppShell && typeof window.MiraAppShell.refreshVisible === "function") {
+                window.MiraAppShell.refreshVisible();
             }
         }
 
