@@ -1852,17 +1852,100 @@
         .vk-finger-badge.rh { background: #0f766e; }
         .vk-finger-badge.lh { background: #6d28d9; }
 
-        /* Phủ bàn tay SVG bán trong suốt trực tiếp trên phím ảo (tỷ lệ tay người lớn thực tế) */
-        .vk-scroll.with-ghost-hands { padding-bottom: 96px; }
+        .vk-white.vk-lit-rh,
+        .vk-white.vk-lit-lh,
+        .vk-white.vk-lit-both {
+            transform: translateY(1.8px);
+            box-shadow: inset 0 4px 8px rgba(15, 23, 42, 0.16);
+            transition: transform 0.05s ease, background-color 0.06s ease;
+        }
+        .vk-black.vk-lit-rh,
+        .vk-black.vk-lit-lh,
+        .vk-black.vk-lit-both {
+            transform: translateY(1.8px);
+            transition: transform 0.05s ease, background-color 0.06s ease;
+        }
+
+        /* Phủ bàn tay 3D giải phẫu trực tiếp trên phím ảo (tỷ lệ tay người lớn thực tế) */
+        .vk-scroll.with-ghost-hands { padding-bottom: 108px; }
         .vk-ghost-hands-svg {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
-            height: 202px;
+            height: 214px;
             pointer-events: none;
             z-index: 7;
             overflow: visible;
+        }
+
+        /* Thanh điều khiển Studio tối giản + Bảng Tùy chọn phân nhóm khoa học */
+        .studio-clean-bar {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 7px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+            flex-shrink: 0;
+        }
+        .studio-primary-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .studio-mode-seg {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 2px;
+        }
+        .studio-mode-seg .opt-btn {
+            padding: 4px 8px;
+            font-size: 11px;
+            border-radius: 7px;
+        }
+        .studio-mode-seg .opt-btn:not(.selected):not(.selected-indigo):not(.selected-amber):not(.selected-red):not(.selected-blue):not(.selected-dark) {
+            border-color: transparent;
+            background: transparent;
+        }
+        .studio-mode-seg .opt-btn:not(.selected):not(.selected-indigo):not(.selected-amber):not(.selected-red):not(.selected-blue):not(.selected-dark):hover {
+            background: rgba(255, 255, 255, 0.8);
+        }
+        .studio-options-drawer {
+            border-top: 1px solid var(--border);
+            padding-top: 9px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+        }
+        @media (max-width: 980px) {
+            .studio-options-drawer {
+                grid-template-columns: 1fr;
+            }
+        }
+        .studio-opt-section {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 8px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+        .studio-opt-title {
+            font-size: 10.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #64748b;
         }
 
         /* Bàn tay Mini 2 bên phía trên phím đàn */
@@ -3075,6 +3158,7 @@
         }
 
         .studio-compact-bar button.opt-btn::before,
+        .studio-clean-bar button.opt-btn::before,
         .sheet-full-bar button.sheet-full-btn::before {
             width: 11.5px;
             height: 11.5px;
@@ -3336,15 +3420,9 @@
                 <div id="mainView" class="hidden">
                     <header class="toolbar-wrap">
                         <div class="toolbar">
-                            <!-- HÀNG 1: GỌN GÀNG, TẬP TRUNG VÀO KHUÔN NHẠC -->
+                            <!-- HÀNG 1: GỌN GÀNG TRÊN 1 DÒNG, TẬP TRUNG VÀO KHUÔN NHẠC -->
                             <div class="toolbar-row">
                                 <button type="button" id="btnHeatmap" class="btn heatmap-btn" title="Xem &amp; đổi màu độ thành thạo trực tiếp trên 2 khuôn nhạc">Độ thành thạo</button>
-
-                                <div class="btn-group" role="group" aria-label="Chế độ phân bố nốt">
-                                    <button type="button" class="btn active-teal" data-dist="hide">Thu gọn</button>
-                                    <button type="button" class="btn" data-dist="splitC4">Chia tại C4</button>
-                                    <button type="button" class="btn" data-dist="all">Hiện đủ 88</button>
-                                </div>
 
                                 <div class="btn-group" role="group" aria-label="Loại phím hiển thị">
                                     <button type="button" id="btnAllKeys" class="btn active-teal">88 phím</button>
@@ -3365,12 +3443,19 @@
                                     <button type="button" id="btnFitPage" class="btn" title="Thu phóng vừa trọn màn hình">Vừa trang</button>
                                 </div>
 
-                                <button type="button" id="btnToggleRow2" class="btn chip" title="Mở rộng / thu gọn tùy chỉnh hiển thị khuôn nhạc">▾ Tùy chỉnh khuôn</button>
+                                <button type="button" id="btnToggleRow2" class="btn chip" title="Mở rộng / thu gọn tùy chỉnh phân bố &amp; hiển thị khuôn nhạc">▾ Tùy chỉnh khuôn</button>
                                 <button type="button" id="btnExportPng" class="btn export-btn" title="Tải xuống ảnh PNG sắc nét của khuôn nhạc">⬇ Tải ảnh PNG</button>
                             </div>
 
                             <!-- HÀNG 2 (TÙY CHỈNH NÂNG CAO — MẶC ĐỊNH THU GỌN ĐỂ CHỪA KHÔNG GIAN CHO KHUÔN NHẠC) -->
                             <div id="mainToolbarRow2" class="toolbar-row hidden">
+                                <div class="btn-group" role="group" aria-label="Chế độ phân bố nốt">
+                                    <span class="group-label" style="padding:0 3px 0 5px;">Phân bố</span>
+                                    <button type="button" class="btn active-teal" data-dist="hide">Thu gọn</button>
+                                    <button type="button" class="btn" data-dist="splitC4">Chia tại C4</button>
+                                    <button type="button" class="btn" data-dist="all">Hiện đủ 88</button>
+                                </div>
+
                                 <div class="btn-group" role="group" aria-label="Kích cỡ nốt">
                                     <span class="group-label" style="padding:0 3px 0 5px;">Cỡ nốt</span>
                                     <button type="button" class="btn" data-size="small">Nhỏ</button>
@@ -10308,6 +10393,7 @@
                 useCustomPick: false,
                 onlyUnmastered: false,
                 searchQuery: "",
+                showGroupFilter: false,
                 sheetFilterTitle: "",
                 sheetFilterIds: null,
 
@@ -10632,8 +10718,11 @@
                         ? window.MiraCore.formatSymbolMasterySummary()
                         : "";
 
+                    const selGrpCount = this.selectedGroups.size;
+                    const filterActive = this.showGroupFilter || (!this.useCustomPick && selGrpCount < SYMBOL_GROUPS.length);
+
                     let html = `
-                        <div class="card" style="gap:10px;">
+                        <div class="card" style="gap:8px;padding:10px 14px;">
                             <div class="card-title" style="flex-wrap:wrap;">
                                 <span style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;">
                                     <span>Kho Ký Hiệu Piano (${SYMBOLS_CATALOG.length} mục)</span>
@@ -10647,7 +10736,6 @@
                                     <button type="button" id="btnOpenSymMasteryModal" class="opt-btn" style="padding:4px 9px;font-size:11px;border-color:#cbd5e1;" title="Tùy chỉnh tiêu chuẩn lên bậc &amp; hạ bậc ký hiệu toàn cục">⚙ Tiêu chuẩn thuộc</button>
                                 </div>
                             </div>
-                            ${ruleSummary ? `<div style="font-size:11px;color:#475569;background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:5px 9px;">${ruleSummary}</div>` : ""}
 
                             ${this.sheetFilterIds ? `
                                 <div style="background:#eff6ff;border:1px solid #93c5fd;border-radius:10px;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:#1e3a8a;">
@@ -10656,25 +10744,31 @@
                                 </div>
                             ` : `
                                 <div style="display:flex;flex-direction:column;gap:8px;">
-                                    <div class="pill-row">
-                                        <span class="field-label" style="margin-right:4px;">Nhóm ký hiệu:</span>
-                                        ${SYMBOL_GROUPS.map(g => {
-                                            const cnt = SYMBOLS_CATALOG.filter(s => s.g === g.id).length;
-                                            const on = !this.useCustomPick && this.selectedGroups.has(g.id);
-                                            return `<button type="button" class="opt-btn ${on ? "selected-amber" : ""}" data-sgroup="${g.id}" style="padding:4px 8px;font-size:11px;">${g.short} (${cnt})</button>`;
-                                        }).join("")}
-                                        <button type="button" id="btnSymAllGrp" class="opt-btn" style="padding:4px 8px;font-size:11px;">Tất cả</button>
-                                        <button type="button" id="btnSymNoneGrp" class="opt-btn" style="padding:4px 8px;font-size:11px;">Bỏ chọn</button>
-                                    </div>
                                     <div class="pill-row" style="justify-content:space-between;">
                                         <div class="pill-row">
-                                            <input type="text" id="symSearchInput" class="input-full" style="width:210px;height:28px;font-size:11.5px;" placeholder="Tìm ký hiệu (vd: staccato, 8va, ff)..." value="${this.searchQuery.replace(/"/g, "&quot;")}">
+                                            <input type="text" id="symSearchInput" class="input-full" style="width:200px;height:28px;font-size:11.5px;" placeholder="Tìm ký hiệu (vd: staccato, 8va, ff)..." value="${this.searchQuery.replace(/"/g, "&quot;")}">
+                                            <button type="button" id="btnSymToggleFilter" class="opt-btn ${filterActive ? "selected-amber" : ""}" style="padding:4px 9px;font-size:11px;" title="Mở / thu gọn bộ lọc theo 8 nhóm ký hiệu">🎛 Lọc nhóm (${selGrpCount}/${SYMBOL_GROUPS.length}) ${this.showGroupFilter ? "▴" : "▾"}</button>
                                             <button type="button" id="btnSymToggleCustom" class="opt-btn ${this.useCustomPick ? "selected-amber" : ""}" style="padding:4px 9px;font-size:11px;">🎯 Tập tự chọn (${this.customPickedIds.size})</button>
                                             <button type="button" id="btnSymOnlyUnm" class="opt-btn ${this.onlyUnmastered ? "selected-red" : ""}" style="padding:4px 9px;font-size:11px;">Chỉ chưa thuộc</button>
                                             ${this.customPickedIds.size ? `<button type="button" id="btnSymClearPick" class="opt-btn" style="padding:4px 8px;font-size:11px;color:#b91c1c;">Xóa chọn riêng</button>` : ""}
                                         </div>
                                         <span style="font-size:11.5px;font-weight:700;color:#475569;">Đang chọn: <strong>${pool.length}</strong> ký hiệu</span>
                                     </div>
+                                    ${this.showGroupFilter ? `
+                                        <div style="background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:7px;">
+                                            <div class="pill-row">
+                                                <span class="field-label" style="margin-right:4px;">Nhóm ký hiệu:</span>
+                                                ${SYMBOL_GROUPS.map(g => {
+                                                    const cnt = SYMBOLS_CATALOG.filter(s => s.g === g.id).length;
+                                                    const on = !this.useCustomPick && this.selectedGroups.has(g.id);
+                                                    return `<button type="button" class="opt-btn ${on ? "selected-amber" : ""}" data-sgroup="${g.id}" style="padding:4px 8px;font-size:11px;">${g.short} (${cnt})</button>`;
+                                                }).join("")}
+                                                <button type="button" id="btnSymAllGrp" class="opt-btn" style="padding:4px 8px;font-size:11px;">Tất cả</button>
+                                                <button type="button" id="btnSymNoneGrp" class="opt-btn" style="padding:4px 8px;font-size:11px;">Bỏ chọn</button>
+                                            </div>
+                                            ${ruleSummary ? `<div style="font-size:11px;color:#475569;">${ruleSummary}</div>` : ""}
+                                        </div>
+                                    ` : ""}
                                 </div>
                             `}
                         </div>
@@ -10996,6 +11090,12 @@
 
                     const clrSheet = root.querySelector("#btnClearSheetSymFilter");
                     if (clrSheet) clrSheet.addEventListener("click", () => { this.sheetFilterIds = null; this.sheetFilterTitle = ""; this.render(); });
+
+                    const bTogFilter = root.querySelector("#btnSymToggleFilter");
+                    if (bTogFilter) bTogFilter.addEventListener("click", () => {
+                        this.showGroupFilter = !this.showGroupFilter;
+                        this.render();
+                    });
 
                     root.querySelectorAll("button[data-sgroup]").forEach(b => b.addEventListener("click", () => {
                         const gid = b.getAttribute("data-sgroup");
@@ -14131,7 +14231,8 @@
                 fullPlayheadEl: null,
                 fullShowVk: false,
                 dlMenuOpen: false,
-                handDisplayMode: "overlay", // "overlay" (Tay mờ) | "solid" (Tay trắng) | "mini" (Mini 2 bên) | "numbers" (Chỉ số) | "off" (Tắt)
+                studioOptionsOpen: false,  // Mở/đóng bảng Cài đặt & Tùy chọn Studio (giảm rối màn hình)
+                handDisplayMode: "solid",  // "solid" (Tay thật 3D) | "overlay" (Tay trong suốt) | "mini" (Thu gọn) | "numbers" (Chỉ số) | "off" (Tắt)
                 showSheetFingering: true,
                 handSize: "medium",        // "small" | "medium" | "large"
                 vkKeyMap: null,            // Map<midi, { el, cx, isBlack }>
@@ -14142,9 +14243,13 @@
                 playheadTickToPos: null,   // Ánh xạ mượt liên tục qua vạch nhịp cho vạch chạy Playhead
                 lastPlayheadPos: null,
                 lastScrolledSysIdx: -1,
+                handAnimRaf: null,
+                handAnimLastMs: 0,
+                handLatestActive: { rh: [], lh: [] },
+                handLatestUpcoming: { rh: [], lh: [] },
                 handAnimState: {
-                    rh: { wristX: null, anchorMidi: 64 },
-                    lh: { wristX: null, anchorMidi: 48 }
+                    rh: { wristX: null, targetWristX: null, wristY: 0, targetWristY: 0, tilt: 0, targetTilt: 0, anchorMidi: 64, fingers: {} },
+                    lh: { wristX: null, targetWristX: null, wristY: 0, targetWristY: 0, tilt: 0, targetTilt: 0, anchorMidi: 48, fingers: {} }
                 },
 
                 // Undo / Redo cho Studio Edit & Draft Scanner
@@ -14381,6 +14486,8 @@
                     this.schedTimer = null;
                     cancelAnimationFrame(this.rafId);
                     this.rafId = null;
+                    cancelAnimationFrame(this.handAnimRaf);
+                    this.handAnimRaf = null;
                     if (this.practiceAutoTimer) { clearTimeout(this.practiceAutoTimer); this.practiceAutoTimer = null; }
                     this.activeHolds.clear();
                     if (this.svgPlayheadEl) this.svgPlayheadEl.setAttribute("opacity", "0");
@@ -14391,7 +14498,7 @@
                     }
                 },
 
-                // --- PHÍM ĐÀN ẢO CHẠY THEO NỐT & MÔ PHỎNG 2 BÀN TAY SVG ---
+                // --- PHÍM ĐÀN ẢO CHẠY THEO NỐT & MÔ PHỎNG 2 BÀN TAY 3D CHUYỂN ĐỘNG 60FPS ---
                 getSheetCenterMidi() {
                     if (!this.currentSheet) return 60;
                     const mids = [];
@@ -14409,6 +14516,8 @@
                     this.vkKeyMap = new Map();
                     this.vkGhostSvg = null;
                     this.vkPianoEl = null;
+                    cancelAnimationFrame(this.handAnimRaf);
+                    this.handAnimRaf = null;
                     if (!vkHost) return;
                     const piano = vkHost.querySelector(".vk-piano");
                     if (!piano) return;
@@ -14421,32 +14530,39 @@
                         this.vkKeyMap.set(m, { el, cx, isBlack });
                     });
 
-                    // Tạo lớp phủ SVG 2 bàn tay trực tiếp trên phím đàn (chế độ Tay mờ hoặc Tay trắng đặc)
+                    // Tạo lớp phủ SVG 2 bàn tay trực tiếp trên phím đàn (Tay thật 3D hoặc Tay trong suốt)
                     if (this.handDisplayMode === "overlay" || this.handDisplayMode === "solid") {
                         const C = window.MiraCore;
                         const w = parseFloat(piano.style.width) || 1976;
                         const svg = C.createSvgEl("svg", {
                             xmlns: C.SVG_NS,
                             class: "vk-ghost-hands-svg",
-                            viewBox: "0 0 " + w + " 202",
+                            viewBox: "0 0 " + w + " 214",
                             width: w,
-                            height: 202
+                            height: 214
                         });
                         piano.appendChild(svg);
                         this.vkGhostSvg = svg;
                     }
 
-                    // Khởi tạo vị trí cổ tay ban đầu gần các nốt đầu tiên của bài
+                    // Khởi tạo vị trí cổ tay & các khớp ngón gần nốt đầu tiên của bài
                     const firstRh = (this.currentSheet?.tracks?.treble || []).find(e => !e.isRest && e.midi !== null);
                     const firstLh = (this.currentSheet?.tracks?.bass || []).find(e => !e.isRest && e.midi !== null);
-                    this.handAnimState.rh.anchorMidi = firstRh ? firstRh.midi : 64;
-                    this.handAnimState.lh.anchorMidi = firstLh ? firstLh.midi : 48;
-                    const rhK = this.vkKeyMap.get(this.handAnimState.rh.anchorMidi);
-                    const lhK = this.vkKeyMap.get(this.handAnimState.lh.anchorMidi);
-                    this.handAnimState.rh.wristX = rhK ? rhK.cx + 24 : null;
-                    this.handAnimState.lh.wristX = lhK ? lhK.cx - 24 : null;
+                    const resetHand = (hk, anchorMidi, defaultX) => {
+                        const st = this.handAnimState[hk];
+                        st.anchorMidi = anchorMidi;
+                        const k = this.vkKeyMap.get(anchorMidi);
+                        const wx = k ? (k.cx + (hk === "rh" ? 18 : -18)) : defaultX;
+                        st.wristX = wx; st.targetWristX = wx;
+                        st.wristY = 0; st.targetWristY = 0;
+                        st.tilt = 0; st.targetTilt = 0;
+                        st.fingers = {};
+                    };
+                    resetHand("rh", firstRh ? firstRh.midi : 64, 960);
+                    resetHand("lh", firstLh ? firstLh.midi : 48, 640);
+                    this.handLatestActive = { rh: [], lh: [] };
+                    this.handLatestUpcoming = { rh: [], lh: [] };
 
-                    // Nếu đang ở Wait Mode thì chiếu ngay bước chờ đầu tiên lên phím & bàn tay
                     if (this.studioMode === "wait" && this.running) {
                         this.syncWaitModeHands();
                     } else if (this.handDisplayMode === "overlay" || this.handDisplayMode === "solid" || this.handDisplayMode === "mini") {
@@ -14461,7 +14577,14 @@
                             el.querySelectorAll(".vk-finger-badge").forEach(b => b.remove());
                         });
                     }
-                    if (this.vkGhostSvg) this.vkGhostSvg.innerHTML = "";
+                    this.handLatestActive = { rh: [], lh: [] };
+                    this.handLatestUpcoming = { rh: [], lh: [] };
+                    if (this.vkGhostSvg && (this.handDisplayMode === "overlay" || this.handDisplayMode === "solid")) {
+                        this.updateHandKinematicsTargets({ rh: [], lh: [] }, { rh: [], lh: [] });
+                        this.renderGhostHandsFrame();
+                    } else if (this.vkGhostSvg) {
+                        this.vkGhostSvg.innerHTML = "";
+                    }
                     const miniEl = document.getElementById("studioMiniHands");
                     if (miniEl) miniEl.innerHTML = this.buildMiniHandsHtml({ rh: [], lh: [] });
                     const fullMiniEl = document.getElementById("sheetFullMiniHands");
@@ -14483,7 +14606,11 @@
                         }));
                     const nextStep = this.waitSteps[this.waitCursor + 1];
                     const upcoming = nextStep
-                        ? nextStep.items.filter(it => it.ev && it.ev.midi !== null).map(it => ({ midi: it.ev.midi, staffKey: it.staffKey }))
+                        ? nextStep.items.filter(it => it.ev && it.ev.midi !== null).map(it => ({
+                            midi: it.ev.midi,
+                            staffKey: it.staffKey,
+                            finger: (it.ev.finger >= 1 && it.ev.finger <= 5) ? it.ev.finger : null
+                        }))
                         : [];
                     this.updateKeyboardAndHands(active, upcoming);
                 },
@@ -14501,6 +14628,7 @@
                     // 2. Gom nốt đang phát & sắp tới theo midi và theo tay
                     const byMidi = new Map();
                     const activeByHand = { rh: [], lh: [] };
+                    const upcomingByHand = { rh: [], lh: [] };
                     (activeNotes || []).forEach(n => {
                         if (n.midi === null || n.midi === undefined) return;
                         const hand = n.staffKey === "bass" ? "lh" : "rh";
@@ -14511,6 +14639,9 @@
 
                     // 3. Chấm viền báo trước cho nốt sắp tới (Look-ahead)
                     (upcomingNotes || []).forEach(n => {
+                        if (n.midi === null || n.midi === undefined) return;
+                        const hand = n.staffKey === "bass" ? "lh" : "rh";
+                        upcomingByHand[hand].push(n);
                         if (byMidi.has(n.midi)) return;
                         const entry = this.vkKeyMap.get(n.midi);
                         if (!entry) return;
@@ -14552,16 +14683,19 @@
                         const now = performance.now();
                         const viewL = vkHost.scrollLeft;
                         const viewR = viewL + vkHost.clientWidth;
-                        if ((minLitX < viewL + 36 || maxLitX > viewR - 36) && now - this.vkLastScrollMs > 180) {
+                        if ((minLitX < viewL + 42 || maxLitX > viewR - 42) && now - this.vkLastScrollMs > 180) {
                             this.vkLastScrollMs = now;
                             const midX = (minLitX + maxLitX) * 0.5;
                             vkHost.scrollTo({ left: Math.max(0, midX - vkHost.clientWidth * 0.5), behavior: "smooth" });
                         }
                     }
 
-                    // 6. Vẽ mô phỏng 2 bàn tay (Tay mờ / Tay trắng đặc / Mini 2 bên)
+                    // 6. Cập nhật mục tiêu động học 60fps & kích hoạt chuyển động mượt cho 2 bàn tay 3D
+                    this.handLatestActive = activeByHand;
+                    this.handLatestUpcoming = upcomingByHand;
                     if ((this.handDisplayMode === "overlay" || this.handDisplayMode === "solid") && this.vkGhostSvg) {
-                        this.renderGhostHandsOverlay(activeByHand);
+                        this.updateHandKinematicsTargets(activeByHand, upcomingByHand);
+                        this.ensureHandAnimLoop();
                     }
                     if (this.handDisplayMode === "mini") {
                         const miniEl = (this.fullscreenOpen && this.fullShowVk)
@@ -14571,185 +14705,426 @@
                     }
                 },
 
-                renderGhostHandsOverlay(activeByHand) {
-                    const svg = this.vkGhostSvg;
-                    if (!svg || !this.vkKeyMap) return;
-                    const activeStaves = this.getActiveStaves();
-                    const isSolid = this.handDisplayMode === "solid";
+                getHandSizeSpec() {
+                    if (this.handSize === "small") {
+                        return { s: 0.85, tag: "S", palmW: 52, wristW: 34, fStep: 33, restYOff: 5 };
+                    }
+                    if (this.handSize === "large") {
+                        return { s: 1.15, tag: "L", palmW: 72, wristW: 46, fStep: 45, restYOff: -5 };
+                    }
+                    return { s: 1.00, tag: "M", palmW: 62, wristW: 40, fStep: 38.5, restYOff: 0 };
+                },
 
-                    // Tỷ lệ giải phẫu bàn tay người lớn thực tế so với bề rộng 1 phím trắng (38px):
-                    // S (Nhỏ: 0.84x ≈ 4.3 phím trắng), M (Người lớn chuẩn: 1.00x ≈ 5 phím trắng), L (Người lớn to: 1.18x ≈ 6 phím trắng)
-                    const szSpec = this.handSize === "small"
-                        ? { s: 0.84, tag: "S", palmW: 54, wristW: 36, fStep: 33, restYOff: 6 }
-                        : (this.handSize === "large"
-                            ? { s: 1.18, tag: "L", palmW: 76, wristW: 50, fStep: 46, restYOff: -6 }
-                            : { s: 1.00, tag: "M", palmW: 65, wristW: 43, fStep: 39, restYOff: 0 });
-                    const sc = szSpec.s;
+                updateHandKinematicsTargets(activeByHand, upcomingByHand) {
+                    if (!this.vkKeyMap) return;
+                    const szSpec = this.getHandSizeSpec();
+                    const st = szSpec.fStep;
 
-                    const drawHand = (handKey) => {
-                        const staffKey = handKey === "rh" ? "treble" : "bass";
-                        if (!activeStaves.includes(staffKey)) return "";
-                        const list = activeByHand[handKey] || [];
-                        const anim = this.handAnimState[handKey];
+                    ["lh", "rh"].forEach(handKey => {
                         const isRh = handKey === "rh";
+                        const anim = this.handAnimState[handKey];
+                        const list = (activeByHand && activeByHand[handKey]) || [];
+                        const upList = (upcomingByHand && upcomingByHand[handKey]) || [];
 
-                        // Bảng màu: Tay mờ (bán trong suốt) vs Tay trắng đặc (không trong suốt, 2 khóa tô 2 màu ngón khác nhau)
-                        const colMain = isRh ? "#0d9488" : "#7c3aed";
-                        const colDark = isRh ? "#0f766e" : "#5b21b6";
-                        const colPalm = isRh ? "rgba(20, 184, 166, 0.24)" : "rgba(139, 92, 246, 0.24)";
-                        const colRest = isRh ? "rgba(13, 148, 136, 0.36)" : "rgba(124, 58, 237, 0.36)";
+                        const fingerBaseDx = isRh
+                            ? { 1: -st * 2.02, 2: -st * 0.98, 3: 0, 4: st * 0.98, 5: st * 1.96 }
+                            : { 5: -st * 1.96, 4: -st * 0.98, 3: 0, 2: st * 0.98, 1: st * 2.02 };
 
-                        // Màu ngón đang đàn cho chế độ Tay trắng đặc: Khóa Sol = Vàng sáng rực, Khóa Fa = Tím hồng sáng
-                        const solidPressFill = isRh ? "#facc15" : "#c084fc";
-                        const solidPressBorder = isRh ? "#b45309" : "#6b21a8";
-                        const solidPressTip = isRh ? "#eab308" : "#9333ea";
-                        const solidPressText = isRh ? "#0f172a" : "#ffffff";
-
-                        // Map ngón đang nhấn (1..5 -> { cx, y, isBlack, midi })
                         const pressedByFinger = new Map();
                         list.forEach((n, idx) => {
                             const kInfo = this.vkKeyMap.get(n.midi);
                             if (!kInfo) return;
                             const f = (n.finger >= 1 && n.finger <= 5) ? n.finger : (isRh ? Math.min(5, idx + 1) : Math.max(1, 5 - idx));
-                            pressedByFinger.set(f, { cx: kInfo.cx, y: kInfo.isBlack ? 42 : 84, isBlack: kInfo.isBlack, midi: n.midi });
+                            pressedByFinger.set(f, {
+                                cx: kInfo.cx,
+                                y: kInfo.isBlack ? 40 : 84,
+                                isBlack: kInfo.isBlack,
+                                midi: n.midi
+                            });
                         });
 
-                        // Độ xòe tự nhiên 5 ngón theo cỡ tay S/M/L (cỡ M: 1 ngón = đúng 1 phím trắng 38–39px!)
-                        const st = szSpec.fStep;
-                        const fingerBaseDx = isRh
-                            ? { 1: -st * 2.05, 2: -st * 0.98, 3: 0, 4: st * 0.98, 5: st * 1.98 }
-                            : { 5: -st * 1.98, 4: -st * 0.98, 3: 0, 2: st * 0.98, 1: st * 2.05 };
+                        const upcomingByFinger = new Map();
+                        upList.forEach((n, idx) => {
+                            const kInfo = this.vkKeyMap.get(n.midi);
+                            if (!kInfo) return;
+                            const f = (n.finger >= 1 && n.finger <= 5) ? n.finger : (isRh ? Math.min(5, idx + 1) : Math.max(1, 5 - idx));
+                            if (!pressedByFinger.has(f)) {
+                                upcomingByFinger.set(f, { cx: kInfo.cx, isBlack: kInfo.isBlack });
+                            }
+                        });
 
-                        // Ước lượng tâm cổ tay mục tiêu từ các ngón đang nhấn
-                        let targetWristX = anim.wristX;
+                        // 1. Tính cổ tay mục tiêu (trượt ngang theo hợp âm + dịch chuyển chuẩn bị nhẹ về phía nốt sắp tới!)
+                        let targetWx = anim.targetWristX;
+                        let blackCount = 0;
                         if (pressedByFinger.size > 0) {
                             let sum = 0;
-                            pressedByFinger.forEach((pt, f) => { sum += (pt.cx - fingerBaseDx[f]); });
-                            targetWristX = sum / pressedByFinger.size;
-                        } else if (targetWristX === null) {
+                            pressedByFinger.forEach((pt, f) => {
+                                sum += (pt.cx - fingerBaseDx[f]);
+                                if (pt.isBlack) blackCount++;
+                            });
+                            targetWx = sum / pressedByFinger.size;
+                            // Pha trộn rất nhẹ 10% dự báo hướng dịch chuyển về phía hợp âm kế tiếp để tay lướt mượt
+                            if (upcomingByFinger.size > 0) {
+                                let uSum = 0;
+                                upcomingByFinger.forEach((pt, f) => { uSum += (pt.cx - fingerBaseDx[f]); });
+                                const uWx = uSum / upcomingByFinger.size;
+                                if (Math.abs(uWx - targetWx) < 260) {
+                                    targetWx = targetWx * 0.90 + uWx * 0.10;
+                                }
+                            }
+                        } else if (upcomingByFinger.size > 0) {
+                            // Khi tay đang nghỉ giữa 2 câu nhạc -> chuẩn bị lướt sẵn cổ tay về vị trí câu tiếp theo!
+                            let uSum = 0;
+                            upcomingByFinger.forEach((pt, f) => {
+                                uSum += (pt.cx - fingerBaseDx[f]);
+                                if (pt.isBlack) blackCount += 0.5;
+                            });
+                            targetWx = uSum / upcomingByFinger.size;
+                        } else if (targetWx === null) {
                             const ak = this.vkKeyMap.get(anim.anchorMidi);
-                            targetWristX = ak ? ak.cx : (isRh ? 950 : 650);
+                            targetWx = ak ? (ak.cx + (isRh ? 18 : -18)) : (isRh ? 960 : 640);
                         }
 
-                        const isLiveTimed = this.running && this.studioMode !== "wait";
-                        if (anim.wristX === null || !isLiveTimed) anim.wristX = targetWristX;
-                        else anim.wristX += (targetWristX - anim.wristX) * 0.45;
+                        // 2. Độ tiến/lùi của cổ tay theo phím đen (-20px tiến sâu về phím đen, 0px thả lỏng ở phím trắng)
+                        const blackRatio = pressedByFinger.size > 0 ? (blackCount / pressedByFinger.size) : (blackCount > 0 ? 0.45 : 0);
+                        const targetWy = -20 * blackRatio;
+
+                        // 3. Độ nghiêng cổ tay tự nhiên khi rướn ngón cái / ngón út hoặc luồn ngón cái
+                        let targetTilt = 0;
+                        if (pressedByFinger.size > 0) {
+                            let avgOff = 0;
+                            pressedByFinger.forEach((pt) => { avgOff += (pt.cx - targetWx); });
+                            avgOff /= pressedByFinger.size;
+                            targetTilt = Math.max(-8.5, Math.min(8.5, avgOff * 0.065));
+                        }
+
+                        anim.targetWristX = targetWx;
+                        anim.targetWristY = targetWy;
+                        anim.targetTilt = targetTilt;
+                        if (anim.wristX === null) {
+                            anim.wristX = targetWx;
+                            anim.wristY = targetWy;
+                            anim.tilt = targetTilt;
+                        }
+
+                        // 4. Vị trí mục tiêu từng ngón (1..5): bấm phím thật, hoặc chuẩn bị hờ theo nốt sắp tới
+                        const restTipY = {
+                            1: 98 + szSpec.restYOff,
+                            2: 72 + szSpec.restYOff,
+                            3: 64 + szSpec.restYOff,
+                            4: 71 + szSpec.restYOff,
+                            5: 85 + szSpec.restYOff
+                        };
+                        for (let f = 1; f <= 5; f++) {
+                            const pr = pressedByFinger.get(f);
+                            const up = upcomingByFinger.get(f);
+                            let tx = targetWx + fingerBaseDx[f];
+                            let ty = restTipY[f] + targetWy * 0.72;
+                            let tPress = 0;
+                            let isBlack = false;
+                            if (pr) {
+                                tx = pr.cx;
+                                ty = pr.y;
+                                tPress = 1;
+                                isBlack = pr.isBlack;
+                            } else if (up && Math.abs(up.cx - tx) < st * 2.2) {
+                                // Ngón chuẩn bị vươn nhẹ tới phím sắp bấm (anticipation)
+                                tx = tx * 0.58 + up.cx * 0.42;
+                                ty = (up.isBlack ? 52 : (restTipY[f] - 4)) + targetWy * 0.45;
+                            }
+                            if (!anim.fingers[f]) {
+                                anim.fingers[f] = { x: tx, y: ty, press: tPress, targetX: tx, targetY: ty, targetPress: tPress, isBlack };
+                            } else {
+                                anim.fingers[f].targetX = tx;
+                                anim.fingers[f].targetY = ty;
+                                anim.fingers[f].targetPress = tPress;
+                                anim.fingers[f].isBlack = isBlack;
+                            }
+                        }
+                    });
+                },
+
+                ensureHandAnimLoop() {
+                    if (this.handAnimRaf) return;
+                    this.handAnimLastMs = performance.now();
+                    const tick = (now) => {
+                        this.handAnimRaf = null;
+                        if (!this.vkGhostSvg || (this.handDisplayMode !== "overlay" && this.handDisplayMode !== "solid")) return;
+                        const dt = Math.min(0.05, Math.max(0.004, (now - this.handAnimLastMs) / 1000));
+                        this.handAnimLastMs = now;
+
+                        const kWrist = 1 - Math.exp(-dt * 14);
+                        const kFingerPos = 1 - Math.exp(-dt * 20);
+                        const kPressDown = 1 - Math.exp(-dt * 28);
+                        const kPressUp = 1 - Math.exp(-dt * 14);
+                        let maxDelta = 0;
+
+                        ["lh", "rh"].forEach(hk => {
+                            const a = this.handAnimState[hk];
+                            if (a.wristX === null || a.targetWristX === null) return;
+                            const dxW = a.targetWristX - a.wristX;
+                            const dyW = a.targetWristY - a.wristY;
+                            const dTilt = a.targetTilt - a.tilt;
+                            a.wristX += dxW * kWrist;
+                            a.wristY += dyW * kWrist;
+                            a.tilt += dTilt * kWrist;
+                            maxDelta = Math.max(maxDelta, Math.abs(dxW), Math.abs(dyW), Math.abs(dTilt));
+
+                            for (let f = 1; f <= 5; f++) {
+                                const fg = a.fingers[f];
+                                if (!fg) continue;
+                                const dxF = fg.targetX - fg.x;
+                                const dyF = fg.targetY - fg.y;
+                                const dp = fg.targetPress - fg.press;
+                                fg.x += dxF * kFingerPos;
+                                fg.y += dyF * kFingerPos;
+                                fg.press += dp * (dp > 0 ? kPressDown : kPressUp);
+                                maxDelta = Math.max(maxDelta, Math.abs(dxF), Math.abs(dyF), Math.abs(dp) * 20);
+                            }
+                        });
+
+                        this.renderGhostHandsFrame();
+                        if (maxDelta > 0.14 || this.running) {
+                            this.handAnimRaf = requestAnimationFrame(tick);
+                        }
+                    };
+                    this.handAnimRaf = requestAnimationFrame(tick);
+                },
+
+                renderGhostHandsFrame() {
+                    const svg = this.vkGhostSvg;
+                    if (!svg || !this.vkKeyMap) return;
+                    const activeStaves = this.getActiveStaves();
+                    const isSolid = this.handDisplayMode === "solid";
+                    const szSpec = this.getHandSizeSpec();
+                    const sc = szSpec.s;
+
+                    // Định nghĩa bộ gradient 3D giải phẫu & bóng đổ mềm cho bàn tay thật
+                    const defs = `
+                        <defs>
+                            <linearGradient id="mvSkinPalm" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#fffdf9"/>
+                                <stop offset="55%" stop-color="#f8eee2"/>
+                                <stop offset="100%" stop-color="#ead8c5"/>
+                            </linearGradient>
+                            <linearGradient id="mvSkinFinger" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0%" stop-color="#e9d5c0"/>
+                                <stop offset="30%" stop-color="#fffaf3"/>
+                                <stop offset="72%" stop-color="#f7eadb"/>
+                                <stop offset="100%" stop-color="#dfc7ae"/>
+                            </linearGradient>
+                            <linearGradient id="mvRhActive" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#fef08a"/>
+                                <stop offset="50%" stop-color="#facc15"/>
+                                <stop offset="100%" stop-color="#eab308"/>
+                            </linearGradient>
+                            <linearGradient id="mvLhActive" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#f3e8ff"/>
+                                <stop offset="50%" stop-color="#c084fc"/>
+                                <stop offset="100%" stop-color="#9333ea"/>
+                            </linearGradient>
+                            <linearGradient id="mvGlassRh" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.42"/>
+                                <stop offset="100%" stop-color="#0f766e" stop-opacity="0.22"/>
+                            </linearGradient>
+                            <linearGradient id="mvGlassLh" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.42"/>
+                                <stop offset="100%" stop-color="#6d28d9" stop-opacity="0.22"/>
+                            </linearGradient>
+                            <filter id="mvHandShadow" x="-15%" y="-15%" width="130%" height="145%">
+                                <feDropShadow dx="0" dy="4" stdDeviation="3.4" flood-color="#0f172a" flood-opacity="0.22"/>
+                            </filter>
+                        </defs>
+                    `;
+
+                    // Xây dựng hình dáng ngón tay thuôn dần giải phẫu (MCP -> PIP -> đầu ngón tròn + móng tay + nếp khớp)
+                    const buildAnatomicalFinger = (f, kx, ky, tx, ty, press, isRh, thumbSign) => {
+                        const dx = tx - kx, dy = ty - ky;
+                        const len = Math.max(16, Math.hypot(dx, dy));
+                        const ux = dx / len, uy = dy / len;
+                        const nx = -uy, ny = ux; // vector pháp tuyến vuông góc trục ngón
+
+                        // Điểm khớp giữa (PIP) hơi uốn cong tự nhiên (ngón cái cong hướng ngoài, ngón 2–5 cong nhẹ theo thế tay piano)
+                        const bend = (f === 1 ? (thumbSign * 6.5 * sc) : (thumbSign * (f - 3) * 1.1 * sc)) * (1 - press * 0.25);
+                        const mx = kx + dx * 0.52 + nx * bend;
+                        const my = ky + dy * 0.52 + ny * bend;
+
+                        // Bề rộng bán kính ngón tay thuôn dần từ khớp gốc -> khớp giữa -> đầu ngón (không còn dạng ống đều!)
+                        const baseR = (f === 1 ? 10.6 : (f === 5 ? 7.2 : 8.7)) * sc;
+                        const midR = baseR * 0.85;
+                        const tipR = baseR * 0.72;
+
+                        // Khi bấm phím: ngón hơi gập gọn lại (foreshorten) tạo cảm giác nhấn xuống mặt phím
+                        const dipY = press * 4.2;
+                        const ftX = tx;
+                        const ftY = ty + dipY;
+
+                        const kLx = kx + nx * baseR, kLy = ky + ny * baseR;
+                        const kRx = kx - nx * baseR, kRy = ky - ny * baseR;
+                        const rootCx = kx - ux * (baseR * 0.62), rootCy = ky - uy * (baseR * 0.62);
+                        const mLx = mx + nx * midR, mLy = my + ny * midR;
+                        const mRx = mx - nx * midR, mRy = my - ny * midR;
+                        const tLx = ftX + nx * tipR, tLy = ftY + ny * tipR;
+                        const tRx = ftX - nx * tipR, tRy = ftY - ny * tipR;
+                        const capX = ftX + ux * (tipR * 1.12), capY = ftY + uy * (tipR * 1.12);
+
+                        const openContour = [
+                            `M ${kLx.toFixed(1)} ${kLy.toFixed(1)}`,
+                            `Q ${mLx.toFixed(1)} ${mLy.toFixed(1)} ${tLx.toFixed(1)} ${tLy.toFixed(1)}`,
+                            `Q ${(tLx + ux * tipR * 1.05).toFixed(1)} ${(tLy + uy * tipR * 1.05).toFixed(1)} ${capX.toFixed(1)} ${capY.toFixed(1)}`,
+                            `Q ${(tRx + ux * tipR * 1.05).toFixed(1)} ${(tRy + uy * tipR * 1.05).toFixed(1)} ${tRx.toFixed(1)} ${tRy.toFixed(1)}`,
+                            `Q ${mRx.toFixed(1)} ${mRy.toFixed(1)} ${kRx.toFixed(1)} ${kRy.toFixed(1)}`
+                        ].join(" ");
+                        const silhouette = `${openContour} Q ${rootCx.toFixed(1)} ${rootCy.toFixed(1)} ${kLx.toFixed(1)} ${kLy.toFixed(1)} Z`;
+
+                        const isPressed = press > 0.35;
+                        const strokeCol = isSolid
+                            ? (isPressed ? (isRh ? "#a16207" : "#6b21a8") : "#b59d86")
+                            : (isRh ? "#0f766e" : "#5b21b6");
+                        const fillVal = isSolid
+                            ? (isPressed ? (isRh ? "url(#mvRhActive)" : "url(#mvLhActive)") : "url(#mvSkinFinger)")
+                            : (isPressed ? (isRh ? "rgba(13,148,136,0.84)" : "rgba(124,58,237,0.84)") : (isRh ? "rgba(20,184,166,0.34)" : "rgba(139,92,246,0.34)"));
+
+                        // Bóng dưới phím (nhấn sát phím thì bóng gọn sắc; nhấc nghỉ thì bóng trải nhẹ bên dưới)
+                        const shOffY = (1 - press) * 5.5 + 1.2;
+                        const shOp = isSolid ? (0.14 + press * 0.14) : (0.08 + press * 0.12);
+                        let part = `<path d="${silhouette}" transform="translate(0,${shOffY.toFixed(1)})" fill="#0f172a" fill-opacity="${shOp.toFixed(2)}"/>`;
+
+                        // Thân ngón tay 3D liền mạch với khớp mu bàn tay (không đường cắt ngang cứng ở gốc ngón)
+                        part += `<path d="${silhouette}" fill="${fillVal}" stroke="none"/>`;
+                        part += `<path d="${openContour}" fill="none" stroke="${strokeCol}" stroke-width="${isPressed ? "1.6" : "1.12"}" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+                        // Nếp khớp đốt giữa (PIP) tạo cảm giác đốt ngón tay thật
+                        const c1x = mx + nx * (midR * 0.62), c1y = my + ny * (midR * 0.62);
+                        const c2x = mx - nx * (midR * 0.62), c2y = my - ny * (midR * 0.62);
+                        part += `<path d="M ${c1x.toFixed(1)} ${c1y.toFixed(1)} Q ${(mx - ux * 2).toFixed(1)} ${(my - uy * 2).toFixed(1)} ${c2x.toFixed(1)} ${c2y.toFixed(1)}" fill="none" stroke="${strokeCol}" stroke-width="0.9" stroke-opacity="${isSolid ? "0.42" : "0.32"}" stroke-linecap="round"/>`;
+
+                        // Móng tay bo tròn mềm ở đầu ngón
+                        const nailAngle = (Math.atan2(uy, ux) * 180) / Math.PI;
+                        const nailX = ftX + ux * (tipR * 0.18);
+                        const nailY = ftY + uy * (tipR * 0.18);
+                        const nailRx = tipR * (0.64 - press * 0.12);
+                        const nailRy = tipR * 0.56;
+                        if (isSolid && !isPressed) {
+                            part += `<ellipse cx="${nailX.toFixed(1)}" cy="${nailY.toFixed(1)}" rx="${nailRx.toFixed(1)}" ry="${nailRy.toFixed(1)}" transform="rotate(${nailAngle.toFixed(1)} ${nailX.toFixed(1)} ${nailY.toFixed(1)})" fill="#ffffff" fill-opacity="0.65" stroke="#d4beaa" stroke-width="0.7"/>`;
+                        }
+
+                        // Vòng hào quang chạm phím + số ngón tay rõ nét khi đang bấm
+                        if (isPressed) {
+                            const rBadge = Math.max(8.2, tipR * 1.18);
+                            const badgeFill = isSolid ? (isRh ? "#eab308" : "#7e22ce") : (isRh ? "#0f766e" : "#5b21b6");
+                            const badgeText = isSolid ? (isRh ? "#0f172a" : "#ffffff") : "#ffffff";
+                            part += `<circle cx="${ftX.toFixed(1)}" cy="${ftY.toFixed(1)}" r="${(rBadge + 3).toFixed(1)}" fill="${badgeFill}" fill-opacity="0.22"/>`;
+                            part += `<circle cx="${ftX.toFixed(1)}" cy="${ftY.toFixed(1)}" r="${rBadge.toFixed(1)}" fill="${badgeFill}" stroke="#ffffff" stroke-width="1.6"/>`;
+                            part += `<text x="${ftX.toFixed(1)}" y="${(ftY + 3.8).toFixed(1)}" text-anchor="middle" fill="${badgeText}" font-size="${(10.8 * Math.max(0.9, sc * 0.94)).toFixed(1)}" font-weight="900">${f}</text>`;
+                        } else {
+                            part += `<text x="${ftX.toFixed(1)}" y="${(ftY + 3.0).toFixed(1)}" text-anchor="middle" fill="${isSolid ? "#78624d" : strokeCol}" font-size="${(8.6 * Math.max(0.9, sc * 0.94)).toFixed(1)}" font-weight="800" opacity="0.82">${f}</text>`;
+                        }
+                        return part;
+                    };
+
+                    const drawHand = (handKey) => {
+                        const staffKey = handKey === "rh" ? "treble" : "bass";
+                        if (!activeStaves.includes(staffKey)) return "";
+                        const anim = this.handAnimState[handKey];
+                        if (!anim || anim.wristX === null) return "";
+                        const isRh = handKey === "rh";
                         const wx = anim.wristX;
+                        const wy = anim.wristY || 0;
+                        const tilt = anim.tilt || 0;
 
-                        // Giải phẫu mu bàn tay & cổ tay người lớn (tỷ lệ theo sc)
-                        const pw = szSpec.palmW;       // nửa bề rộng mu bàn tay (S:54, M:65, L:76)
-                        const ww = szSpec.wristW;      // nửa bề rộng cổ tay (S:36, M:43, L:50)
-                        const thumbSign = isRh ? -1 : 1; // hướng ngón cái (-1 bên trái cho tay phải, +1 bên phải cho tay trái)
-                        const topKnuckleY = 122 - (sc - 1) * 10; // mép khớp đốt gốc ngón tay (118..126)
-                        const wristBotY = 200;
+                        const pw = szSpec.palmW;
+                        const ww = szSpec.wristW;
+                        const thumbSign = isRh ? -1 : 1;
+                        const topKnuckleY = 124 + wy - (sc - 1) * 8;
+                        const wristY = 186 + wy * 0.55;
+                        const forearmBotY = 216;
 
-                        // Vị trí 5 khớp gốc ngón trên mu bàn tay
                         const knuckleX = isRh
-                            ? { 1: wx - pw * 0.92, 2: wx - pw * 0.54, 3: wx - pw * 0.04, 4: wx + pw * 0.44, 5: wx + pw * 0.88 }
-                            : { 5: wx - pw * 0.88, 4: wx - pw * 0.44, 3: wx + pw * 0.04, 2: wx + pw * 0.54, 1: wx + pw * 0.92 };
+                            ? { 1: wx - pw * 0.90, 2: wx - pw * 0.54, 3: wx - pw * 0.04, 4: wx + pw * 0.44, 5: wx + pw * 0.86 }
+                            : { 5: wx - pw * 0.86, 4: wx - pw * 0.44, 3: wx + pw * 0.04, 2: wx + pw * 0.54, 1: wx + pw * 0.90 };
                         const knuckleY = {
-                            1: topKnuckleY + 26 * sc,
-                            2: topKnuckleY + 3,
+                            1: topKnuckleY + 28 * sc,
+                            2: topKnuckleY + 4,
                             3: topKnuckleY,
                             4: topKnuckleY + 4,
                             5: topKnuckleY + 11
                         };
-                        const restTipY = {
-                            1: 96 + szSpec.restYOff,
-                            2: 72 + szSpec.restYOff,
-                            3: 65 + szSpec.restYOff,
-                            4: 72 + szSpec.restYOff,
-                            5: 84 + szSpec.restYOff
-                        };
 
-                        // Đường cong mu bàn tay có phần mô cái (thenar) phồng tự nhiên bên ngón cái
-                        const xThumbEdge = wx + thumbSign * (pw * 1.06);
-                        const xPinkyEdge = wx - thumbSign * (pw * 0.96);
-                        const xWristThumb = wx + thumbSign * ww;
-                        const xWristPinky = wx - thumbSign * ww;
+                        // Kiểm tra kỹ thuật luồn ngón cái (Thumb-Under): nếu ngón cái vươn vào trong dưới ngón 2/3 -> vẽ ngón cái nằm dưới!
+                        const fg1 = anim.fingers[1];
+                        const isThumbUnder = Boolean(fg1 && ((isRh && fg1.x > knuckleX[2] - 4) || (!isRh && fg1.x < knuckleX[2] + 4)));
+
+                        // Đường nét mu bàn tay + cổ tay + cổ tay mở xuống cẳng tay tự nhiên
+                        const xThumbEdge = wx + thumbSign * (pw * 1.04);
+                        const xPinkyEdge = wx - thumbSign * (pw * 0.94);
+                        const xWristT = wx + thumbSign * ww;
+                        const xWristP = wx - thumbSign * ww;
+                        const xForeT = wx + thumbSign * (ww * 1.08);
+                        const xForeP = wx - thumbSign * (ww * 1.08);
+
                         const palmPath = [
-                            `M ${xWristThumb.toFixed(1)} ${wristBotY}`,
-                            `C ${(wx + thumbSign * (ww * 1.08)).toFixed(1)} ${(wristBotY - 22).toFixed(1)}, ${(xThumbEdge + thumbSign * 6).toFixed(1)} ${(topKnuckleY + 42).toFixed(1)}, ${xThumbEdge.toFixed(1)} ${(topKnuckleY + 22).toFixed(1)}`,
-                            `Q ${(wx + thumbSign * (pw * 0.72)).toFixed(1)} ${(topKnuckleY - 4).toFixed(1)}, ${wx.toFixed(1)} ${(topKnuckleY - 3).toFixed(1)}`,
-                            `Q ${(wx - thumbSign * (pw * 0.72)).toFixed(1)} ${(topKnuckleY - 2).toFixed(1)}, ${xPinkyEdge.toFixed(1)} ${(topKnuckleY + 14).toFixed(1)}`,
-                            `C ${(xPinkyEdge - thumbSign * 4).toFixed(1)} ${(topKnuckleY + 44).toFixed(1)}, ${(wx - thumbSign * (ww * 1.04)).toFixed(1)} ${(wristBotY - 22).toFixed(1)}, ${xWristPinky.toFixed(1)} ${wristBotY}`,
+                            `M ${xForeT.toFixed(1)} ${forearmBotY}`,
+                            `L ${xWristT.toFixed(1)} ${wristY.toFixed(1)}`,
+                            `C ${(wx + thumbSign * (ww * 1.12)).toFixed(1)} ${(wristY - 18).toFixed(1)}, ${(xThumbEdge + thumbSign * 6).toFixed(1)} ${(topKnuckleY + 40).toFixed(1)}, ${xThumbEdge.toFixed(1)} ${(topKnuckleY + 22).toFixed(1)}`,
+                            `C ${(wx + thumbSign * (pw * 0.85)).toFixed(1)} ${(topKnuckleY + 3).toFixed(1)}, ${(wx + thumbSign * (pw * 0.42)).toFixed(1)} ${(topKnuckleY - 4).toFixed(1)}, ${wx.toFixed(1)} ${(topKnuckleY - 3).toFixed(1)}`,
+                            `C ${(wx - thumbSign * (pw * 0.45)).toFixed(1)} ${(topKnuckleY - 2).toFixed(1)}, ${(wx - thumbSign * (pw * 0.78)).toFixed(1)} ${(topKnuckleY + 4).toFixed(1)}, ${xPinkyEdge.toFixed(1)} ${(topKnuckleY + 14).toFixed(1)}`,
+                            `C ${(xPinkyEdge - thumbSign * 3).toFixed(1)} ${(topKnuckleY + 40).toFixed(1)}, ${(wx - thumbSign * (ww * 1.08)).toFixed(1)} ${(wristY - 18).toFixed(1)}, ${xWristP.toFixed(1)} ${wristY.toFixed(1)}`,
+                            `L ${xForeP.toFixed(1)} ${forearmBotY}`,
                             `Z`
                         ].join(" ");
 
-                        let out = isSolid
-                            ? `<g style="filter:drop-shadow(0 3px 5px rgba(15,23,42,0.22));">`
-                            : `<g>`;
+                        // Thứ tự vẽ lớp (Z-order giải phẫu): ngón luồn dưới (nếu có) -> ngón nghỉ -> mu bàn tay -> ngón đang bấm nổi rõ
+                        const fIds = [1, 2, 3, 4, 5];
+                        const underFingers = [];
+                        const restFingers = [];
+                        const pressedFingers = [];
+                        fIds.forEach(f => {
+                            const fg = anim.fingers[f];
+                            if (!fg) return;
+                            if (f === 1 && isThumbUnder) underFingers.push(f);
+                            else if (fg.press > 0.35) pressedFingers.push(f);
+                            else restFingers.push(f);
+                        });
 
-                        // Ở chế độ Tay trắng đặc: vẽ ngón nghỉ trước rồi mu bàn tay trắng phủ lên gốc khớp, sau đó vẽ ngón đang bấm nổi hẳn lên trên
-                        const order = [1, 2, 3, 4, 5].sort((a, b) => (pressedByFinger.has(a) ? 1 : 0) - (pressedByFinger.has(b) ? 1 : 0));
-
-                        const drawSingleFinger = (f, pressed) => {
-                            const kx = knuckleX[f], ky = knuckleY[f];
-                            const tx = pressed ? pressed.cx : (wx + fingerBaseDx[f]);
-                            const ty = pressed ? pressed.y : restTipY[f];
-                            const baseWidth = f === 1 ? 22 : (f === 5 ? 15 : 18.5);
-                            const wStroke = baseWidth * sc;
-                            const mx = (kx + tx) * 0.5 + (f === 1 ? (thumbSign * 8 * sc) : 0);
-                            const my = (ky + ty) * 0.5 + (f === 1 ? 6 * sc : 3);
-                            const fPath = `M ${kx.toFixed(1)} ${ky.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}`;
-
-                            if (isSolid) {
-                                if (pressed) {
-                                    const rTip = 11.4 * Math.max(0.88, Math.min(1.16, sc));
-                                    return (
-                                        `<path d="${fPath}" fill="none" stroke="${solidPressBorder}" stroke-width="${(wStroke + 3.4).toFixed(1)}" stroke-linecap="round"/>` +
-                                        `<path d="${fPath}" fill="none" stroke="${solidPressFill}" stroke-width="${wStroke.toFixed(1)}" stroke-linecap="round"/>` +
-                                        `<circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="${rTip.toFixed(1)}" fill="${solidPressTip}" stroke="${solidPressBorder}" stroke-width="2"/>` +
-                                        `<text x="${tx.toFixed(1)}" y="${(ty + 4.2).toFixed(1)}" text-anchor="middle" fill="${solidPressText}" font-size="${(12 * Math.max(0.9, sc * 0.96)).toFixed(1)}" font-weight="900">${f}</text>`
-                                    );
-                                }
-                                const rRest = 7.4 * Math.max(0.88, Math.min(1.14, sc));
-                                return (
-                                    `<path d="${fPath}" fill="none" stroke="${colDark}" stroke-width="${(wStroke + 2.2).toFixed(1)}" stroke-linecap="round"/>` +
-                                    `<path d="${fPath}" fill="none" stroke="#ffffff" stroke-width="${(wStroke - 1.2).toFixed(1)}" stroke-linecap="round"/>` +
-                                    `<circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="${rRest.toFixed(1)}" fill="#f8fafc" stroke="${colMain}" stroke-width="1.5"/>` +
-                                    `<text x="${tx.toFixed(1)}" y="${(ty + 3.2).toFixed(1)}" text-anchor="middle" fill="${colDark}" font-size="${(9.2 * Math.max(0.9, sc * 0.96)).toFixed(1)}" font-weight="800">${f}</text>`
-                                );
-                            }
-
-                            // Chế độ Tay mờ bán trong suốt
-                            if (pressed) {
-                                const rTip = 11.2 * Math.max(0.88, Math.min(1.16, sc));
-                                return (
-                                    `<path d="${fPath}" fill="none" stroke="${colDark}" stroke-width="${(wStroke + 2.6).toFixed(1)}" stroke-linecap="round" opacity="0.26"/>` +
-                                    `<path d="${fPath}" fill="none" stroke="${colMain}" stroke-width="${wStroke.toFixed(1)}" stroke-linecap="round" opacity="0.84"/>` +
-                                    `<circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="${rTip.toFixed(1)}" fill="${colDark}" stroke="#ffffff" stroke-width="2.2"/>` +
-                                    `<text x="${tx.toFixed(1)}" y="${(ty + 4.2).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-size="${(12 * Math.max(0.9, sc * 0.96)).toFixed(1)}" font-weight="900">${f}</text>`
-                                );
-                            }
-                            const rRest = 7.2 * Math.max(0.88, Math.min(1.14, sc));
-                            return (
-                                `<path d="${fPath}" fill="none" stroke="${colRest}" stroke-width="${(wStroke - 1.2).toFixed(1)}" stroke-linecap="round"/>` +
-                                `<circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="${rRest.toFixed(1)}" fill="#ffffff" fill-opacity="0.74" stroke="${colMain}" stroke-width="1.3" stroke-opacity="0.62"/>` +
-                                `<text x="${tx.toFixed(1)}" y="${(ty + 3.2).toFixed(1)}" text-anchor="middle" fill="${colDark}" font-size="${(9.2 * Math.max(0.9, sc * 0.96)).toFixed(1)}" font-weight="800" opacity="0.78">${f}</text>`
-                            );
+                        const renderF = (f) => {
+                            const fg = anim.fingers[f];
+                            return buildAnatomicalFinger(f, knuckleX[f], knuckleY[f], fg.x, fg.y, fg.press, isRh, thumbSign);
                         };
 
+                        const accentCol = isRh ? "#eab308" : "#9333ea";
+                        const accentStroke = isRh ? "#a16207" : "#6b21a8";
+                        const palmFill = isSolid ? "url(#mvSkinPalm)" : (isRh ? "url(#mvGlassRh)" : "url(#mvGlassLh)");
+                        const palmStroke = isSolid ? "#b59d86" : (isRh ? "#0f766e" : "#6d28d9");
+
+                        let out = `<g transform="rotate(${tilt.toFixed(2)} ${wx.toFixed(1)} ${(wristY + 10).toFixed(1)})"${isSolid ? ' filter="url(#mvHandShadow)"' : ""}>`;
+
+                        // 1. Ngón cái luồn dưới (nếu đang luồn ngón)
+                        underFingers.forEach(f => { out += renderF(f); });
+                        // 2. Các ngón đang nghỉ trên phím
+                        restFingers.forEach(f => { out += renderF(f); });
+
+                        // 3. Mu bàn tay + gân mu tay mờ + khớp đốt gốc MCP + cổ tay
+                        out += `<path d="${palmPath}" fill="${palmFill}" stroke="${palmStroke}" stroke-width="${isSolid ? "1.35" : "1.25"}"/>`;
+                        // Gân mu bàn tay & đường cong khớp đốt gốc tạo chiều sâu 3D
                         if (isSolid) {
-                            order.filter(f => !pressedByFinger.has(f)).forEach(f => { out += drawSingleFinger(f, null); });
-                            out += `<path d="${palmPath}" fill="#ffffff" stroke="${colDark}" stroke-width="2.1"/>`;
-                            out += `<path d="M ${(wx - pw * 0.55).toFixed(1)} ${(topKnuckleY + 18).toFixed(1)} Q ${wx.toFixed(1)} ${(topKnuckleY + 12).toFixed(1)} ${(wx + pw * 0.55).toFixed(1)} ${(topKnuckleY + 18).toFixed(1)}" fill="none" stroke="${colMain}" stroke-width="1.2" stroke-opacity="0.35"/>`;
-                            // Vạch phân biệt 2 khóa ở cổ tay
-                            out += `<rect x="${(wx - ww * 0.65).toFixed(1)}" y="${(wristBotY - 12).toFixed(1)}" width="${(ww * 1.3).toFixed(1)}" height="5" rx="2.5" fill="${solidPressFill}" stroke="${solidPressBorder}" stroke-width="0.8"/>`;
-                            out += `<text x="${wx.toFixed(1)}" y="${(topKnuckleY + 50).toFixed(1)}" text-anchor="middle" fill="${colDark}" font-size="${(11 * Math.max(0.9, sc * 0.95)).toFixed(1)}" font-weight="900">${isRh ? "SOL • PHẢI" : "FA • TRÁI"} (${szSpec.tag})</text>`;
-                            order.filter(f => pressedByFinger.has(f)).forEach(f => { out += drawSingleFinger(f, pressedByFinger.get(f)); });
-                        } else {
-                            out += `<path d="${palmPath}" fill="${colPalm}" stroke="${colMain}" stroke-width="1.6" stroke-opacity="0.62"/>`;
-                            out += `<path d="M ${(wx - pw * 0.55).toFixed(1)} ${(topKnuckleY + 18).toFixed(1)} Q ${wx.toFixed(1)} ${(topKnuckleY + 12).toFixed(1)} ${(wx + pw * 0.55).toFixed(1)} ${(topKnuckleY + 18).toFixed(1)}" fill="none" stroke="${colMain}" stroke-width="1.1" stroke-opacity="0.28"/>`;
-                            out += `<text x="${wx.toFixed(1)}" y="${(topKnuckleY + 52).toFixed(1)}" text-anchor="middle" fill="${colDark}" font-size="${(11 * Math.max(0.9, sc * 0.95)).toFixed(1)}" font-weight="800" opacity="0.86">${isRh ? "TAY PHẢI" : "TAY TRÁI"} (${szSpec.tag})</text>`;
-                            order.forEach(f => { out += drawSingleFinger(f, pressedByFinger.get(f)); });
+                            [2, 3, 4, 5].forEach(f => {
+                                out += `<ellipse cx="${knuckleX[f].toFixed(1)}" cy="${(knuckleY[f] + 6).toFixed(1)}" rx="${(5.5 * sc).toFixed(1)}" ry="${(3.1 * sc).toFixed(1)}" fill="#ffffff" fill-opacity="0.55"/>`;
+                                out += `<line x1="${knuckleX[f].toFixed(1)}" y1="${(knuckleY[f] + 12).toFixed(1)}" x2="${(wx + (knuckleX[f] - wx) * 0.42).toFixed(1)}" y2="${(wristY - 10).toFixed(1)}" stroke="#d8c3ad" stroke-width="1.15" stroke-opacity="0.55" stroke-linecap="round"/>`;
+                            });
                         }
+                        // Dải phân biệt tay Phải / Trái thanh lịch ở cổ tay
+                        out += `<rect x="${(wx - ww * 0.68).toFixed(1)}" y="${(wristY + 5).toFixed(1)}" width="${(ww * 1.36).toFixed(1)}" height="4.5" rx="2.25" fill="${accentCol}" stroke="${accentStroke}" stroke-width="0.6" opacity="${isSolid ? "0.95" : "0.75"}"/>`;
+                        out += `<text x="${wx.toFixed(1)}" y="${(wristY + 21).toFixed(1)}" text-anchor="middle" fill="${isSolid ? "#645343" : palmStroke}" font-size="${(9.2 * Math.max(0.9, sc * 0.95)).toFixed(1)}" font-weight="800" letter-spacing="0.04em">${isRh ? "TAY PHẢI" : "TAY TRÁI"} (${szSpec.tag})</text>`;
+
+                        // 4. Các ngón đang nhấn phím vẽ nổi lên trên cùng
+                        pressedFingers.forEach(f => { out += renderF(f); });
 
                         out += `</g>`;
                         return out;
                     };
 
-                    svg.innerHTML = drawHand("lh") + drawHand("rh");
+                    svg.innerHTML = defs + drawHand("lh") + drawHand("rh");
                 },
 
                 buildMiniHandsHtml(activeByHand) {
@@ -15179,7 +15554,7 @@
                                         if (absTick >= ev.startTick && absTick < evEnd) {
                                             activeVis.push({ midi: ev.midi, staffKey: sk, finger: ev.finger || null });
                                         } else if (ev.startTick > absTick && ev.startTick <= absTick + lookAheadTicks) {
-                                            upcomingVis.push({ midi: ev.midi, staffKey: sk });
+                                            upcomingVis.push({ midi: ev.midi, staffKey: sk, finger: ev.finger || null });
                                         }
                                     }
                                 });
@@ -17346,24 +17721,27 @@
                     const list = this.ensureSeededLibrary();
                     const esc = (s) => this.escHtml(s);
 
-                    let html = `
-                        <div class="card" style="padding:7px 12px;gap:6px;flex-shrink:0;">
-                            <div class="card-title" style="flex-wrap:wrap;font-size:12.5px;">
-                                <span>📄 Sheet Nhạc &amp; Tập Đàn MIDI (${list.length} bài)</span>
-                                <div class="pill-row">
-                                    <button type="button" class="opt-btn ${this.subView === "library" ? "selected-blue" : ""}" data-shview="library" style="padding:4px 9px;font-size:11px;">📚 Thư viện (${list.length})</button>
-                                    <button type="button" class="opt-btn ${this.subView === "scanner" ? "selected-blue" : ""}" data-shview="scanner" style="padding:4px 9px;font-size:11px;">📷 Quét / Nhập${this.scanBusy ? " ⏳" : ""}</button>
-                                    ${this.currentSheet ? `
-                                        <span class="pill-row" style="gap:2px;">
-                                            <button type="button" class="opt-btn ${this.subView === "studio" ? "selected-blue" : ""}" data-shview="studio" style="padding:4px 9px;font-size:11px;">🎹 ${esc(String(this.currentSheet.title || "").slice(0, 22))}</button>
-                                            <button type="button" id="btnCloseOpenSheetTop" class="opt-btn" style="padding:4px 7px;font-size:11px;color:#b91c1c;border-color:#fecaca;background:#fef2f2;" title="Đóng bản nhạc đang mở">✕</button>
-                                        </span>
-                                    ` : ""}
-                                    ${this.practiceSheet ? `<button type="button" class="opt-btn ${this.subView === "practice" ? "selected-indigo" : ""}" data-shview="practice" style="padding:4px 9px;font-size:11px;">🎯 Ôn &amp; Luyện: ${esc(String(this.practiceSheet.title || "").slice(0, 18))}</button>` : ""}
+                    let html = "";
+                    if (this.subView !== "studio") {
+                        html += `
+                            <div class="card" style="padding:7px 12px;gap:6px;flex-shrink:0;">
+                                <div class="card-title" style="flex-wrap:wrap;font-size:12.5px;">
+                                    <span>📄 Sheet Nhạc &amp; Tập Đàn MIDI (${list.length} bài)</span>
+                                    <div class="pill-row">
+                                        <button type="button" class="opt-btn ${this.subView === "library" ? "selected-blue" : ""}" data-shview="library" style="padding:4px 9px;font-size:11px;">📚 Thư viện (${list.length})</button>
+                                        <button type="button" class="opt-btn ${this.subView === "scanner" ? "selected-blue" : ""}" data-shview="scanner" style="padding:4px 9px;font-size:11px;">📷 Quét / Nhập${this.scanBusy ? " ⏳" : ""}</button>
+                                        ${this.currentSheet ? `
+                                            <span class="pill-row" style="gap:2px;">
+                                                <button type="button" class="opt-btn ${this.subView === "studio" ? "selected-blue" : ""}" data-shview="studio" style="padding:4px 9px;font-size:11px;">🎹 ${esc(String(this.currentSheet.title || "").slice(0, 22))}</button>
+                                                <button type="button" id="btnCloseOpenSheetTop" class="opt-btn" style="padding:4px 7px;font-size:11px;color:#b91c1c;border-color:#fecaca;background:#fef2f2;" title="Đóng bản nhạc đang mở">✕</button>
+                                            </span>
+                                        ` : ""}
+                                        ${this.practiceSheet ? `<button type="button" class="opt-btn ${this.subView === "practice" ? "selected-indigo" : ""}" data-shview="practice" style="padding:4px 9px;font-size:11px;">🎯 Ôn &amp; Luyện: ${esc(String(this.practiceSheet.title || "").slice(0, 18))}</button>` : ""}
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    `;
+                        `;
+                    }
 
                     if (this.subView === "library") html += this.renderLibraryView(list);
                     else if (this.subView === "scanner") html += this.renderScannerView();
@@ -17644,100 +18022,123 @@
                     const hasOverlayHands = this.handDisplayMode === "overlay" || this.handDisplayMode === "solid";
 
                     return `
-                        <!-- THANH ĐIỀU KHIỂN STUDIO THU GỌN (1 KHỐI 2 HÀNG MỎNG) -->
-                        <div class="studio-compact-bar">
-                            <!-- Hàng 1: Chế độ tập + Bắt đầu + Điều khiển nhanh -->
-                            <div class="studio-compact-row" style="justify-content:space-between;">
-                                <div class="pill-row">
-                                    <button type="button" class="opt-btn ${this.studioMode === "edit" ? "selected-blue" : ""}" data-smode="edit" style="padding:4px 8px;font-size:11px;">Sửa nốt</button>
-                                    <button type="button" class="opt-btn ${this.studioMode === "playback" ? "selected-indigo" : ""}" data-smode="playback" style="padding:4px 8px;font-size:11px;">Nghe mẫu</button>
-                                    <button type="button" class="opt-btn ${this.studioMode === "wait" ? "selected" : ""}" data-smode="wait" style="padding:4px 8px;font-size:11px;">Từng nốt</button>
-                                    <button type="button" class="opt-btn ${this.studioMode === "rhythm" ? "selected-amber" : ""}" data-smode="rhythm" style="padding:4px 8px;font-size:11px;">Luyện nhịp</button>
-                                    <button type="button" class="opt-btn ${this.studioMode === "full" ? "selected-red" : ""}" data-smode="full" style="padding:4px 8px;font-size:11px;">Toàn bài</button>
-                                    <span class="studio-compact-sep"></span>
+                        <!-- THANH ĐIỀU KHIỂN STUDIO GỌN GÀNG (1 HÀNG CHÍNH + NGĂN TÙY CHỈNH GẬP MỞ) -->
+                        <div class="studio-clean-bar">
+                            <div class="studio-primary-row">
+                                <div class="pill-row" style="gap:6px;">
+                                    <button type="button" class="opt-btn" data-shview="library" style="padding:4px 9px;font-size:11.5px;background:#f8fafc;" title="Quay lại Thư viện bản nhạc">← Thư viện</button>
+                                    <span style="font-size:12.5px;font-weight:800;color:#0f172a;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${esc(sh.title)}">${esc(sh.title)}</span>
+                                    <span style="font-size:10.5px;font-weight:700;color:#64748b;background:#f1f5f9;border-radius:999px;padding:2px 7px;white-space:nowrap;">${esc(sh.timeSig)} • ${Number(sh.bpm) || 90} BPM</span>
+                                </div>
+
+                                <div class="studio-mode-seg" role="tablist" aria-label="Chế độ Studio">
+                                    <button type="button" class="opt-btn ${this.studioMode === "playback" ? "selected-indigo" : ""}" data-smode="playback">Nghe mẫu</button>
+                                    <button type="button" class="opt-btn ${this.studioMode === "wait" ? "selected" : ""}" data-smode="wait">Từng nốt</button>
+                                    <button type="button" class="opt-btn ${this.studioMode === "rhythm" ? "selected-amber" : ""}" data-smode="rhythm">Luyện nhịp</button>
+                                    <button type="button" class="opt-btn ${this.studioMode === "full" ? "selected-red" : ""}" data-smode="full">Toàn bài</button>
+                                    <button type="button" class="opt-btn ${this.studioMode === "edit" ? "selected-blue" : ""}" data-smode="edit">Sửa nốt</button>
+                                </div>
+
+                                <div class="pill-row" style="gap:6px;">
                                     ${this.studioMode !== "edit" ? `
-                                        <label class="check-row" style="font-size:11px;"><input type="checkbox" id="chkStudioMetro" ${this.metroOn ? "checked" : ""}> Metronome</label>
-                                        <button type="button" id="btnStudioGo" class="btn-start-big" style="padding:4px 14px;font-size:12px;">${this.running ? "⏹ Dừng" : "▶ Bắt đầu"}</button>
+                                        <button type="button" id="btnStudioGo" class="btn-start-big" style="padding:5px 15px;font-size:12px;">${this.running ? "⏹ Dừng" : "▶ Bắt đầu"}</button>
+                                        <select id="selStudioSpeed" class="num-input" style="width:66px;height:28px;font-size:11px;font-weight:700;padding:0 5px;" title="Tốc độ phát / tập đàn">
+                                            ${[50, 75, 100, 125].map(p => `<option value="${p}" ${this.speedPct === p ? "selected" : ""}>${p}%</option>`).join("")}
+                                        </select>
+                                        <select id="selStudioHand" class="num-input" style="width:82px;height:28px;font-size:11px;font-weight:700;padding:0 5px;" title="Chọn tay luyện tập">
+                                            <option value="both" ${this.handFilter === "both" ? "selected" : ""}>2 tay</option>
+                                            <option value="treble" ${this.handFilter === "treble" ? "selected" : ""}>Tay phải</option>
+                                            <option value="bass" ${this.handFilter === "bass" ? "selected" : ""}>Tay trái</option>
+                                        </select>
+                                        <label class="check-row" style="font-size:11px;background:#f8fafc;border:1px solid var(--border);border-radius:7px;padding:4px 7px;height:28px;" title="Bật/tắt tiếng gõ nhịp Metronome">
+                                            <input type="checkbox" id="chkStudioMetro" ${this.metroOn ? "checked" : ""}> Metronome
+                                        </label>
                                     ` : `
                                         <button type="button" id="btnStudioUndo" class="opt-btn" style="padding:4px 8px;font-size:11px;" ${this.undoStack.length ? "" : "disabled"} title="Hoàn tác chỉnh sửa (Ctrl+Z)">↩ Hoàn tác</button>
                                         <button type="button" id="btnStudioRedo" class="opt-btn" style="padding:4px 8px;font-size:11px;" ${this.redoStack.length ? "" : "disabled"} title="Làm lại chỉnh sửa (Ctrl+Y)">↪ Làm lại</button>
                                         <button type="button" id="btnAddBar" class="opt-btn" style="padding:4px 8px;font-size:11px;">+ Ô nhịp</button>
-                                        <button type="button" id="btnToggleMidiCompose" class="opt-btn ${this.midiInputCompose ? "selected-amber" : ""}" style="padding:4px 8px;font-size:11px;">Nhập MIDI: ${this.midiInputCompose ? "Bật" : "Tắt"}</button>
+                                        <button type="button" id="btnToggleMidiCompose" class="opt-btn ${this.midiInputCompose ? "selected-amber" : ""}" style="padding:4px 8px;font-size:11px;">Nhập MIDI</button>
                                         <button type="button" id="btnAutoRefinger" class="opt-btn" style="padding:4px 8px;font-size:11px;" title="Tự động xếp lại ngón 1–5 cho toàn bộ bài theo cỡ tay">Tự xếp ngón</button>
+                                        <button type="button" id="btnStudioSaveQuick" class="opt-btn selected" style="padding:4px 10px;font-size:11px;">💾 Lưu</button>
                                     `}
-                                </div>
-                                <div class="pill-row">
-                                    <button type="button" id="btnToggleSheetFingering" class="opt-btn ${this.showSheetFingering ? "selected" : ""}" style="padding:4px 8px;font-size:11px;" title="Hiện / ẩn số ngón tay 1–5 trên khuôn nhạc">Số ngón</button>
-                                    <div class="pill-row" style="background:#f1f5f9;border:1px solid var(--border);border-radius:7px;padding:1px 2px;gap:2px;" title="Chế độ hiển thị bàn tay mô phỏng trên phím ảo (Tay trắng tô màu riêng từng khóa khi bấm)">
-                                        <span style="font-size:10.5px;font-weight:700;color:#475569;padding:0 4px;">Bàn tay</span>
-                                        ${[["overlay","Mờ"],["solid","Trắng"],["mini","Thu gọn"],["numbers","Chỉ số"],["off","Tắt"]].map(([hm, lbl]) =>
-                                            `<button type="button" class="opt-btn ${this.handDisplayMode === hm ? "selected-dark" : ""}" data-hmode="${hm}" style="padding:2px 6px;font-size:10.5px;border:none;">${lbl}</button>`
-                                        ).join("")}
-                                    </div>
-                                    <div class="pill-row" style="background:#f8fafc;border:1px solid var(--border);border-radius:7px;padding:1px 2px;gap:2px;" title="Cỡ bàn tay cho thuật toán tự xếp ngón">
-                                        ${[["small","Nhỏ"],["medium","Vừa"],["large","Lớn"]].map(([hs, lbl]) =>
-                                            `<button type="button" class="opt-btn ${this.handSize === hs ? "selected-indigo" : ""}" data-hsize="${hs}" style="padding:2px 6px;font-size:10.5px;border:none;">${lbl}</button>`
-                                        ).join("")}
-                                    </div>
-                                    <button type="button" id="btnStudioToggleVk" class="opt-btn ${this.showVk ? "selected-dark" : ""}" style="padding:4px 8px;font-size:11px;">Phím ảo</button>
-                                    <button type="button" id="btnStudioJumpNotes" class="opt-btn" style="padding:4px 7px;font-size:11px;" title="Ôn &amp; kiểm tra đọc nốt riêng của bài này">Ôn nốt</button>
-                                    <button type="button" id="btnStudioJumpSyms" class="opt-btn" style="padding:4px 7px;font-size:11px;" title="Ôn &amp; kiểm tra ký hiệu riêng của bài này">Ký hiệu</button>
-                                    <button type="button" id="btnStudioSave" class="opt-btn selected" style="padding:4px 9px;font-size:11px;">Lưu</button>
-                                    <button type="button" id="btnCloseOpenSheet" class="opt-btn" style="padding:4px 8px;font-size:11px;color:#b91c1c;border-color:#fecaca;background:#fef2f2;" title="Đóng bản nhạc hiện tại và về Thư viện">✕ Đóng</button>
+                                    <button type="button" id="btnStudioOptionsToggle" class="opt-btn ${this.studioOptionsOpen ? "selected-dark" : ""}" style="padding:5px 10px;font-size:11.5px;" title="Mở / thu gọn tùy chỉnh bàn tay, bố cục, vòng lặp và tải tệp">⚙ Tùy chỉnh${this.abEnabled ? " • A–B" : ""}</button>
+                                    <button type="button" id="btnSheetFullscreen" class="opt-btn selected-indigo" style="padding:5px 10px;font-size:11.5px;" title="Phóng to toàn màn hình để xem trọn bộ bản nhạc">⛶ Toàn trang</button>
                                 </div>
                             </div>
 
-                            <!-- Hàng 2: Thông số bài + Hóa biểu + Bố cục Trang/Ngang + Zoom + Tốc độ + Tay + A-B Loop -->
-                            <div class="studio-compact-row" style="border-top:1px solid #f1f5f9;padding-top:4px;">
-                                <input type="text" id="inpStudioTitle" class="input-full" style="width:142px;height:25px;font-size:11.5px;font-weight:800;padding:0 6px;" value="${esc(sh.title)}">
-                                <select id="selStudioKey" class="num-input" style="width:88px;height:25px;font-size:10.5px;padding:0 3px;" title="Hóa biểu (Giọng)">
-                                    ${keyOpts.map(([f, lbl]) => `<option value="${f}" ${curFifths === f ? "selected" : ""}>${lbl}</option>`).join("")}
-                                </select>
-                                <select id="selStudioTs" class="num-input" style="width:52px;height:25px;font-size:10.5px;padding:0 3px;" title="Số chỉ nhịp gốc">
-                                    ${["C","2/4","3/4","4/4","5/4","2/2","3/8","6/8","9/8","12/8"].map(ts => `<option value="${ts}" ${sh.timeSig === ts ? "selected" : ""}>${ts}</option>`).join("")}
-                                </select>
-                                <label style="display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:700;">
-                                    BPM <input type="number" id="inpStudioBpm" class="num-input" style="width:46px;height:25px;font-size:10.5px;padding:0 4px;" min="36" max="200" value="${Number(sh.bpm) || 90}">
-                                </label>
-                                <div class="pill-row" style="background:#f1f5f9;border:1px solid var(--border);border-radius:7px;padding:1px 2px;gap:2px;" title="Bố cục hiển thị bản nhạc">
-                                    <button type="button" class="opt-btn ${this.sheetLayout !== "strip" ? "selected-dark" : ""}" data-shlayout="page" style="padding:2px 6px;font-size:10.5px;border:none;">Dạng trang</button>
-                                    <button type="button" class="opt-btn ${this.sheetLayout === "strip" ? "selected-dark" : ""}" data-shlayout="strip" style="padding:2px 6px;font-size:10.5px;border:none;">Cuộn ngang</button>
-                                </div>
-                                <div class="pill-row" style="background:#f8fafc;border:1px solid var(--border);border-radius:7px;padding:1px 2px;gap:1px;" title="Thu phóng trang bản nhạc">
-                                    <button type="button" id="btnSheetZoomOut" class="opt-btn" style="padding:1px 5px;font-size:10.5px;border:none;">−</button>
-                                    <button type="button" id="btnSheetZoomReset" class="opt-btn" style="padding:1px 5px;font-size:10px;border:none;font-weight:800;">${Math.round((this.sheetZoom || 1) * 100)}%</button>
-                                    <button type="button" id="btnSheetZoomIn" class="opt-btn" style="padding:1px 5px;font-size:10.5px;border:none;">+</button>
-                                </div>
-                                <button type="button" id="btnSheetFullscreen" class="opt-btn selected-indigo" style="padding:2px 7px;font-size:10.5px;" title="Phóng to toàn màn hình để xem trọn bộ bản nhạc">⛶ Toàn trang</button>
-                                <div class="studio-dl-wrap">
-                                    <button type="button" id="btnSheetDownloadMenu" class="opt-btn" style="padding:2px 7px;font-size:10.5px;background:#0f172a;color:#ffffff;border-color:#0f172a;" title="Tải bản nhạc về máy (Ảnh PNG, PDF/In, MusicXML)">⬇ Tải xuống ▾</button>
-                                    <div id="studioDlMenu" class="studio-dl-menu ${this.dlMenuOpen ? "" : "hidden"}">
-                                        <button type="button" id="btnDlSheetPng" class="studio-dl-item">Tải ảnh PNG sắc nét (2x)</button>
-                                        <button type="button" id="btnDlSheetPdf" class="studio-dl-item">In / Lưu file PDF (A4)</button>
-                                        <button type="button" id="btnDlSheetXml" class="studio-dl-item">Tải file MusicXML (.musicxml)</button>
+                            <!-- NGĂN TÙY CHỈNH CÓ CẤU TRÚC 3 NHÓM (MẶC ĐỊNH THU GỌN) -->
+                            ${this.studioOptionsOpen ? `
+                                <div class="studio-options-drawer">
+                                    <div class="studio-opt-section">
+                                        <div class="studio-opt-title">1. Bàn tay mô phỏng &amp; Phím ảo</div>
+                                        <div class="pill-row">
+                                            ${[["solid","Tay thật 3D"],["overlay","Trong suốt"],["mini","Thu gọn"],["numbers","Chỉ số"],["off","Tắt"]].map(([hm, lbl]) =>
+                                                `<button type="button" class="opt-btn ${this.handDisplayMode === hm ? "selected-dark" : ""}" data-hmode="${hm}" style="padding:3px 8px;font-size:11px;">${lbl}</button>`
+                                            ).join("")}
+                                        </div>
+                                        <div class="pill-row">
+                                            <span style="font-size:11px;font-weight:700;color:#475569;">Cỡ tay:</span>
+                                            ${[["small","Nhỏ"],["medium","Vừa"],["large","Lớn"]].map(([hs, lbl]) =>
+                                                `<button type="button" class="opt-btn ${this.handSize === hs ? "selected-indigo" : ""}" data-hsize="${hs}" style="padding:3px 8px;font-size:11px;">${lbl}</button>`
+                                            ).join("")}
+                                            <button type="button" id="btnToggleSheetFingering" class="opt-btn ${this.showSheetFingering ? "selected" : ""}" style="padding:3px 8px;font-size:11px;" title="Hiện / ẩn số ngón tay 1–5 trên khuôn nhạc">Số ngón</button>
+                                            <button type="button" id="btnStudioToggleVk" class="opt-btn ${this.showVk ? "selected-dark" : ""}" style="padding:3px 8px;font-size:11px;">Phím ảo</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="studio-opt-section">
+                                        <div class="studio-opt-title">2. Bố cục, Vòng lặp &amp; Thông số bài</div>
+                                        <div class="pill-row">
+                                            <button type="button" class="opt-btn ${this.sheetLayout !== "strip" ? "selected-dark" : ""}" data-shlayout="page" style="padding:3px 8px;font-size:11px;">Dạng trang</button>
+                                            <button type="button" class="opt-btn ${this.sheetLayout === "strip" ? "selected-dark" : ""}" data-shlayout="strip" style="padding:3px 8px;font-size:11px;">Cuộn ngang</button>
+                                            <div class="pill-row" style="background:#ffffff;border:1px solid var(--border);border-radius:7px;padding:1px 2px;gap:1px;" title="Thu phóng bản nhạc">
+                                                <button type="button" id="btnSheetZoomOut" class="opt-btn" style="padding:2px 6px;font-size:11px;border:none;">−</button>
+                                                <button type="button" id="btnSheetZoomReset" class="opt-btn" style="padding:2px 6px;font-size:10.5px;border:none;font-weight:800;">${Math.round((this.sheetZoom || 1) * 100)}%</button>
+                                                <button type="button" id="btnSheetZoomIn" class="opt-btn" style="padding:2px 6px;font-size:11px;border:none;">+</button>
+                                            </div>
+                                            <div class="pill-row" style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:7px;padding:2px 6px;gap:4px;">
+                                                <label class="check-row" style="font-size:10.5px;font-weight:800;color:#0369a1;">
+                                                    <input type="checkbox" id="chkAbLoop" ${this.abEnabled ? "checked" : ""}> Lặp ô
+                                                </label>
+                                                <input type="number" id="inpAbA" class="num-input" style="width:38px;height:22px;font-size:10.5px;padding:0 3px;" min="1" max="${sh.bars}" value="${this.abStartBar}">
+                                                <span style="font-size:10px;">→</span>
+                                                <input type="number" id="inpAbB" class="num-input" style="width:38px;height:22px;font-size:10.5px;padding:0 3px;" min="1" max="${sh.bars}" value="${this.abEndBar}">
+                                            </div>
+                                        </div>
+                                        <div class="pill-row" style="gap:5px;">
+                                            <input type="text" id="inpStudioTitle" class="input-full" style="flex:1;min-width:110px;height:26px;font-size:11px;font-weight:800;padding:0 6px;" value="${esc(sh.title)}" title="Tên bài nhạc">
+                                            <select id="selStudioKey" class="num-input" style="width:94px;height:26px;font-size:10.5px;padding:0 3px;" title="Hóa biểu (Giọng)">
+                                                ${keyOpts.map(([f, lbl]) => `<option value="${f}" ${curFifths === f ? "selected" : ""}>${lbl}</option>`).join("")}
+                                            </select>
+                                            <select id="selStudioTs" class="num-input" style="width:52px;height:26px;font-size:10.5px;padding:0 3px;" title="Số chỉ nhịp">
+                                                ${["C","2/4","3/4","4/4","5/4","2/2","3/8","6/8","9/8","12/8"].map(ts => `<option value="${ts}" ${sh.timeSig === ts ? "selected" : ""}>${ts}</option>`).join("")}
+                                            </select>
+                                            <label style="display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:700;">
+                                                BPM <input type="number" id="inpStudioBpm" class="num-input" style="width:46px;height:26px;font-size:10.5px;padding:0 4px;" min="36" max="200" value="${Number(sh.bpm) || 90}">
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="studio-opt-section">
+                                        <div class="studio-opt-title">3. Ôn tập riêng &amp; Tệp bản nhạc</div>
+                                        <div class="pill-row">
+                                            <button type="button" id="btnStudioJumpNotes" class="opt-btn" style="padding:3px 8px;font-size:11px;" title="Ôn &amp; kiểm tra đọc nốt riêng của bài này">🎵 Ôn nốt bài này</button>
+                                            <button type="button" id="btnStudioJumpSyms" class="opt-btn" style="padding:3px 8px;font-size:11px;" title="Ôn &amp; kiểm tra ký hiệu riêng của bài này">🎼 Ôn ký hiệu</button>
+                                        </div>
+                                        <div class="pill-row">
+                                            <button type="button" id="btnDlSheetPng" class="opt-btn" style="padding:3px 8px;font-size:11px;">⬇ PNG (2x)</button>
+                                            <button type="button" id="btnDlSheetPdf" class="opt-btn" style="padding:3px 8px;font-size:11px;">🖨 In / PDF</button>
+                                            <button type="button" id="btnDlSheetXml" class="opt-btn" style="padding:3px 8px;font-size:11px;">📄 MusicXML</button>
+                                            <button type="button" id="btnStudioSave" class="opt-btn selected" style="padding:3px 9px;font-size:11px;">💾 Lưu</button>
+                                            <button type="button" id="btnCloseOpenSheet" class="opt-btn" style="padding:3px 8px;font-size:11px;color:#b91c1c;border-color:#fecaca;background:#fef2f2;" title="Đóng bản nhạc hiện tại và về Thư viện">✕ Đóng bài</button>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="pill-row">
-                                    ${[50, 75, 100, 125].map(p => `<button type="button" class="opt-btn ${this.speedPct === p ? "selected-dark" : ""}" data-spct="${p}" style="padding:2px 5px;font-size:10.5px;">${p}%</button>`).join("")}
-                                </div>
-                                <div class="pill-row">
-                                    <button type="button" class="opt-btn ${this.handFilter === "treble" ? "selected" : ""}" data-shhand="treble" style="padding:2px 6px;font-size:10.5px;">Tay phải</button>
-                                    <button type="button" class="opt-btn ${this.handFilter === "bass" ? "selected" : ""}" data-shhand="bass" style="padding:2px 6px;font-size:10.5px;">Tay trái</button>
-                                    <button type="button" class="opt-btn ${this.handFilter === "both" ? "selected" : ""}" data-shhand="both" style="padding:2px 6px;font-size:10.5px;">2 tay</button>
-                                </div>
-                                <div class="pill-row" style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:7px;padding:1px 5px;margin-left:auto;">
-                                    <label class="check-row" style="font-size:10.5px;font-weight:800;color:#0369a1;">
-                                        <input type="checkbox" id="chkAbLoop" ${this.abEnabled ? "checked" : ""}> Lặp ô
-                                    </label>
-                                    <input type="number" id="inpAbA" class="num-input" style="width:36px;height:21px;font-size:10.5px;padding:0 3px;" min="1" max="${sh.bars}" value="${this.abStartBar}">
-                                    <span style="font-size:10px;">→</span>
-                                    <input type="number" id="inpAbB" class="num-input" style="width:36px;height:21px;font-size:10.5px;padding:0 3px;" min="1" max="${sh.bars}" value="${this.abEndBar}">
-                                </div>
-                            </div>
+                            ` : ""}
 
-                            <!-- Hàng 3 (chỉ hiện khi ở chế độ Sửa Sheet): Chỉnh cao độ, trường độ, ngón tay & thêm nốt -->
+                            <!-- Hàng biên tập (chỉ hiện khi ở chế độ Sửa nốt) -->
                             ${this.studioMode === "edit" ? `
-                                <div class="studio-compact-row" style="border-top:1px solid var(--border);padding-top:5px;background:#f8fafc;margin:2px -10px -6px;padding:5px 10px 6px;border-radius:0 0 10px 10px;">
+                                <div class="studio-compact-row" style="border-top:1px solid var(--border);padding-top:6px;background:#f8fafc;margin:2px -12px -8px;padding:6px 12px 7px;border-radius:0 0 12px 12px;">
                                     ${selEv ? `
                                         <span style="font-size:11.5px;font-weight:800;color:#0369a1;">${this.selStaff === "treble" ? "Khóa Sol" : "Khóa Fa"}: ${selEv.isRest ? "Dấu lặng" : C.getNoteByMidi(selEv.midi).label}</span>
                                         ${!selEv.isRest ? `
@@ -18444,6 +18845,24 @@
                         const bDlXml = root.querySelector("#btnDlSheetXml");
                         if (bDlXml) bDlXml.addEventListener("click", () => { this.dlMenuOpen = false; if (dlMenu) dlMenu.classList.add("hidden"); this.downloadSheetMusicXml(); });
 
+                        const bOptTog = root.querySelector("#btnStudioOptionsToggle");
+                        if (bOptTog) bOptTog.addEventListener("click", () => {
+                            this.studioOptionsOpen = !this.studioOptionsOpen;
+                            this.render();
+                        });
+
+                        const selSpd = root.querySelector("#selStudioSpeed");
+                        if (selSpd) selSpd.addEventListener("change", e => {
+                            this.speedPct = Number(e.target.value) || 100;
+                            if (!this.running) this.render();
+                        });
+                        const selHnd = root.querySelector("#selStudioHand");
+                        if (selHnd) selHnd.addEventListener("change", e => {
+                            this.handFilter = e.target.value || "both";
+                            if (this.studioMode === "wait") this.startWaitMode();
+                            else { this.stopAll(); this.render(); }
+                        });
+
                         root.querySelectorAll("button[data-spct]").forEach(b => b.addEventListener("click", () => { this.speedPct = Number(b.getAttribute("data-spct")); this.render(); }));
                         root.querySelectorAll("button[data-shhand]").forEach(b => b.addEventListener("click", () => {
                             this.handFilter = b.getAttribute("data-shhand");
@@ -18459,12 +18878,15 @@
                         const chkM = root.querySelector("#chkStudioMetro");
                         if (chkM) chkM.addEventListener("change", e => { this.metroOn = e.target.checked; });
 
-                        const bSave = root.querySelector("#btnStudioSave");
-                        if (bSave) bSave.addEventListener("click", () => {
+                        const doSaveSheet = () => {
                             if (inpT) sh.title = inpT.value.trim() || "Bản nhạc mới";
                             this.currentSheet = this.saveCurrentSheetToLibrary(sh);
                             this.render();
-                        });
+                        };
+                        const bSave = root.querySelector("#btnStudioSave");
+                        if (bSave) bSave.addEventListener("click", doSaveSheet);
+                        const bSaveQuick = root.querySelector("#btnStudioSaveQuick");
+                        if (bSaveQuick) bSaveQuick.addEventListener("click", doSaveSheet);
 
                         root.querySelectorAll("button[data-smode]").forEach(b => b.addEventListener("click", () => {
                             const m = b.getAttribute("data-smode");
