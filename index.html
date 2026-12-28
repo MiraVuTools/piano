@@ -853,6 +853,11 @@
             padding: 5px 10px;
             border-radius: 8px;
             cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            line-height: 1.25;
             transition: all 0.12s ease;
         }
 
@@ -2994,6 +2999,228 @@
             .shell-status-text-hide-sm {
                 display: none;
             }
+        }
+
+        /* =====================================================================
+           DẤU TICK TRỰC QUAN PHÍA TRƯỚC CÁC NÚT CHỨC NĂNG (BẤM TOÀN NÚT, GIỮ ĐỘ SÁNG)
+           ===================================================================== */
+        :where(
+            .btn-group > button.btn:not(.icon-btn):not(.pct-btn),
+            button.btn.chip:not(#btnToggleRow2),
+            button.btn.heatmap-btn,
+            button.brush-btn,
+            button.opt-btn[data-tclef],
+            button.opt-btn[data-tkeys],
+            button.opt-btn[data-tacc],
+            button.opt-btn[data-tledger],
+            button.opt-btn[data-rcount],
+            button.opt-btn[data-rpat],
+            button.opt-btn[data-tmode],
+            button.opt-btn[data-seqlen],
+            button.opt-btn[data-toct],
+            button.opt-btn[data-tlen],
+            button.opt-btn[data-thint],
+            button.opt-btn#btnWeakRed,
+            button.opt-btn#btnWeakAmber,
+            button.opt-btn#btnWeakGray,
+            button.opt-btn[data-rmode],
+            button.opt-btn[data-rclef],
+            button.opt-btn[data-ts],
+            button.opt-btn[data-rbars],
+            button.opt-btn[data-mkit],
+            button.opt-btn[data-rtol],
+            button.opt-btn[data-bpm],
+            button.opt-btn[data-sview],
+            button.opt-btn[data-sgroup],
+            button.opt-btn#btnSymToggleCustom,
+            button.opt-btn#btnSymOnlyUnm,
+            button.opt-btn[data-smode],
+            button.opt-btn[data-hmode],
+            button.opt-btn[data-hsize],
+            button.opt-btn[data-shlayout],
+            button.opt-btn[data-spct],
+            button.opt-btn[data-shhand],
+            button.opt-btn[data-edur],
+            button.opt-btn[data-efinger],
+            button.opt-btn#btnToggleSheetFingering,
+            button.opt-btn#btnToggleMidiCompose,
+            button.opt-btn#btnStudioToggleVk,
+            button.opt-btn[data-mpreset],
+            button.opt-btn[data-smpreset],
+            button.opt-btn[data-scanmode],
+            button.opt-btn#btnScanPass2,
+            button.opt-btn#btnDraftCompareToggle,
+            button.opt-btn#btnStudioCompareToggle,
+            button.header-btn-dark#btnToggleAudio,
+            button.header-btn-dark#btnToggleVK,
+            button.sheet-full-btn[data-fullmode],
+            button.sheet-full-btn#btnFullMetro,
+            button.sheet-full-btn#btnFullFingering,
+            button.sheet-full-btn#btnFullVkToggle,
+            .is-toggle-tick
+        )::before {
+            content: "";
+            display: inline-block;
+            width: 13px;
+            height: 13px;
+            flex-shrink: 0;
+            border-radius: 3.5px;
+            border: 1.5px solid rgba(100, 116, 139, 0.55);
+            background-color: rgba(255, 255, 255, 0.88);
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 9px 9px;
+            transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.1s ease;
+            pointer-events: none;
+        }
+
+        .studio-compact-bar button.opt-btn::before,
+        .sheet-full-bar button.sheet-full-btn::before {
+            width: 11.5px;
+            height: 11.5px;
+            border-radius: 3px;
+            background-size: 8px 8px;
+        }
+
+        :where(
+            button.header-btn-dark#btnToggleAudio,
+            button.header-btn-dark#btnToggleVK,
+            button.sheet-full-btn[data-fullmode],
+            button.sheet-full-btn#btnFullMetro,
+            button.sheet-full-btn#btnFullFingering,
+            button.sheet-full-btn#btnFullVkToggle
+        )::before {
+            border-color: rgba(226, 232, 240, 0.52);
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .btn-group > button.btn.active-teal::before,
+        .btn-group > button.btn.active-dark::before,
+        button.btn.heatmap-btn.is-on::before,
+        button.brush-btn.active::before,
+        button.opt-btn.selected::before,
+        button.opt-btn.selected-indigo::before,
+        button.opt-btn.selected-dark::before,
+        button.opt-btn.selected-red::before,
+        button.opt-btn.selected-amber::before,
+        button.opt-btn.selected-blue::before,
+        button.header-btn-dark.is-active::before,
+        button.sheet-full-btn.active::before,
+        .is-toggle-tick.is-checked::before {
+            border-color: #ffffff;
+            background-color: #ffffff;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.1 6.3 4.8 9 9.9 3.2' fill='none' stroke='%230f172a' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.16);
+        }
+
+        .btn-group > button.btn.active-teal::before,
+        button.opt-btn.selected::before {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.1 6.3 4.8 9 9.9 3.2' fill='none' stroke='%230f766e' stroke-width='2.35' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        }
+        button.opt-btn.selected-indigo::before {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.1 6.3 4.8 9 9.9 3.2' fill='none' stroke='%234338ca' stroke-width='2.35' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        }
+        button.opt-btn.selected-red::before {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.1 6.3 4.8 9 9.9 3.2' fill='none' stroke='%23b91c1c' stroke-width='2.35' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        }
+        button.opt-btn.selected-amber::before,
+        button.btn.heatmap-btn.is-on::before {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.1 6.3 4.8 9 9.9 3.2' fill='none' stroke='%23c2410c' stroke-width='2.35' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        }
+        button.opt-btn.selected-blue::before {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.1 6.3 4.8 9 9.9 3.2' fill='none' stroke='%230369a1' stroke-width='2.35' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        }
+
+        button.btn.chip.on-main::before {
+            border-color: #334155; background-color: #334155;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.1 6.3 4.8 9 9.9 3.2' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        }
+        button.btn.chip.on-ledger::before {
+            border-color: #15803d; background-color: #15803d;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.1 6.3 4.8 9 9.9 3.2' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        }
+        button.btn.chip.on-inline::before {
+            border-color: #ca8a04; background-color: #ca8a04;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.1 6.3 4.8 9 9.9 3.2' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        }
+        button.btn.chip.on-guide::before {
+            border-color: #7e22ce; background-color: #7e22ce;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.1 6.3 4.8 9 9.9 3.2' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        }
+        button.btn.chip.on-hover::before {
+            border-color: #0284c7; background-color: #0284c7;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.1 6.3 4.8 9 9.9 3.2' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        }
+        .btn-group > button.btn.active-amber::before {
+            border-color: #d97706; background-color: #d97706;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.1 6.3 4.8 9 9.9 3.2' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        }
+
+        /* =====================================================================
+           ĐỐI CHIẾU ẢNH GỐC — SHEET VẼ LẠI & CHẨN ĐOÁN PHÁCH (OMR HIGH ACCURACY)
+           ===================================================================== */
+        .scan-diag-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 11px;
+            border-radius: 10px;
+            font-size: 11.5px;
+            font-weight: 700;
+            border: 1px solid #bbf7d0;
+            background: #f0fdf4;
+            color: #166534;
+        }
+        .scan-diag-bar.has-warn {
+            border-color: #fde68a;
+            background: #fffbeb;
+            color: #92400e;
+        }
+        .scan-compare-box {
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            background: #f8fafc;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .scan-compare-strip {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .scan-compare-label {
+            font-size: 11px;
+            font-weight: 800;
+            color: #334155;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+        .scan-compare-orig {
+            width: 100%;
+            max-height: 220px;
+            object-fit: contain;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            display: block;
+        }
+        .scan-compare-svg-wrap {
+            width: 100%;
+            overflow-x: auto;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            padding: 4px;
         }
     </style>
 </head>
@@ -11603,6 +11830,7 @@
                             midi: isRest ? null : Math.max(21, Math.min(108, Math.round(Number(e.midi)))),
                             isRest
                         };
+                        if (e.voice === 2 || Number(e.voice) === 2) item.voice = 2;
                         if (!isRest) {
                             if (e.fingerManual !== undefined && e.fingerManual !== null) {
                                 const fm = Math.round(Number(e.fingerManual));
@@ -11620,7 +11848,7 @@
                         }
                         return item;
                     })
-                    .sort((a, b) => a.startTick - b.startTick || (a.midi || 0) - (b.midi || 0));
+                    .sort((a, b) => a.startTick - b.startTick || (a.voice || 1) - (b.voice || 1) || (a.midi || 0) - (b.midi || 0));
 
                 const treble = normTrack(raw && raw.tracks ? raw.tracks.treble : (raw && raw.treble));
                 const bass = normTrack(raw && raw.tracks ? raw.tracks.bass : (raw && raw.bass));
@@ -11852,6 +12080,7 @@
                         let curTick = measStart;
                         let lastNoteStart = measStart;
                         let changedTsThisBar = undefined;
+                        const primaryVoiceByStaff = { treble: null, bass: null };
 
                         Array.from(meas.children).forEach(node => {
                             const tag = node.tagName.toLowerCase();
@@ -11946,6 +12175,9 @@
 
                                 const staffNum = Number(node.querySelector("staff")?.textContent || (partIdx === 1 ? 2 : 1));
                                 const sk = (staffNum === 2 || (partIdx === 1 && !node.querySelector("staff"))) ? "bass" : "treble";
+                                const rawVoice = (node.querySelector("voice")?.textContent || "1").trim();
+                                if (primaryVoiceByStaff[sk] === null) primaryVoiceByStaff[sk] = rawVoice;
+                                const voiceNum = rawVoice === primaryVoiceByStaff[sk] ? 1 : 2;
                                 let midi = null;
                                 let explicitAcc = undefined;
                                 if (!isRest) {
@@ -11981,6 +12213,7 @@
                                 if (node.querySelector("trill-mark")) articulations.push("trill");
 
                                 const ev = { startTick, durTicks, midi, isRest: isRest || midi === null };
+                                if (voiceNum === 2) ev.voice = 2;
                                 if (explicitAcc) ev.accidental = explicitAcc;
                                 if (tieStart) ev.tied = true;
                                 if (articulations.length) ev.articulations = articulations;
@@ -12217,9 +12450,9 @@
             }
 
             // =================================================================
-            // 3. QUÉT ẢNH / PDF BẰNG GEMINI VISION API
+            // 3. QUÉT ẢNH / PDF BẰNG GEMINI VISION API (LOSSLESS PNG + PDF->PNG)
             // =================================================================
-            function resizeImageToJpegBase64(file, maxW = 2000) {
+            function resizeImageToJpegBase64(file, maxW = 2400) {
                 return new Promise((resolve, reject) => {
                     const reader = new FileReader();
                     reader.onerror = () => reject(new Error("Không đọc được file ảnh."));
@@ -12227,13 +12460,28 @@
                         const img = new Image();
                         img.onerror = () => reject(new Error("Ảnh không hợp lệ."));
                         img.onload = () => {
-                            const ratio = img.width > maxW ? (maxW / img.width) : 1;
+                            const natW = img.naturalWidth || img.width;
+                            const natH = img.naturalHeight || img.height;
+                            const ratio = natW > maxW ? (maxW / natW) : 1;
                             const c = document.createElement("canvas");
-                            c.width = Math.round(img.width * ratio);
-                            c.height = Math.round(img.height * ratio);
-                            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-                            const dataUrl = c.toDataURL("image/jpeg", 0.92);
-                            resolve({ mimeType: "image/jpeg", base64: dataUrl.split(",")[1], previewUrl: dataUrl, name: file.name });
+                            c.width = Math.max(1, Math.round(natW * ratio));
+                            c.height = Math.max(1, Math.round(natH * ratio));
+                            const ctx = c.getContext("2d");
+                            ctx.fillStyle = "#ffffff";
+                            ctx.fillRect(0, 0, c.width, c.height);
+                            ctx.imageSmoothingEnabled = true;
+                            ctx.imageSmoothingQuality = "high";
+                            ctx.drawImage(img, 0, 0, c.width, c.height);
+                            // Xuất PNG không nén mất mát để giữ sắc nét đầu nốt, chấm dôi, móc kép & dấu hóa
+                            const dataUrl = c.toDataURL("image/png");
+                            resolve({
+                                mimeType: "image/png",
+                                base64: dataUrl.split(",")[1],
+                                previewUrl: dataUrl,
+                                width: c.width,
+                                height: c.height,
+                                name: file.name
+                            });
                         };
                         img.src = String(reader.result);
                     };
@@ -12251,6 +12499,78 @@
                     };
                     r.readAsDataURL(file);
                 });
+            }
+
+            // Nạp pdf.js theo nhu cầu (chỉ tải khi người dùng nạp file .pdf) để tách từng trang PDF thành PNG 250+ DPI
+            let _pdfJsLoadPromise = null;
+            function loadPdfJsIfNeeded() {
+                if (window.pdfjsLib && window.pdfjsLib.getDocument) return Promise.resolve(window.pdfjsLib);
+                if (_pdfJsLoadPromise) return _pdfJsLoadPromise;
+                _pdfJsLoadPromise = new Promise((resolve, reject) => {
+                    const urls = [
+                        ["https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js", "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js"],
+                        ["https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js", "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"]
+                    ];
+                    let idx = 0;
+                    const tryNext = () => {
+                        if (idx >= urls.length) {
+                            _pdfJsLoadPromise = null;
+                            reject(new Error("Không tải được bộ giải mã PDF (ngoại tuyến)."));
+                            return;
+                        }
+                        const [libUrl, workerUrl] = urls[idx++];
+                        const sc = document.createElement("script");
+                        sc.src = libUrl;
+                        sc.async = true;
+                        sc.onload = () => {
+                            if (window.pdfjsLib) {
+                                try { window.pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrl; } catch (_) {}
+                                resolve(window.pdfjsLib);
+                            } else {
+                                tryNext();
+                            }
+                        };
+                        sc.onerror = () => tryNext();
+                        document.head.appendChild(sc);
+                    };
+                    tryNext();
+                });
+                return _pdfJsLoadPromise;
+            }
+
+            async function renderPdfFileToPngPages(file, onStatus) {
+                const pdfjsLib = await loadPdfJsIfNeeded();
+                const buf = await file.arrayBuffer();
+                const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(buf) }).promise;
+                const numPages = Math.min(12, pdf.numPages || 0);
+                const pages = [];
+                const baseName = String(file.name || "sheet.pdf").replace(/\.pdf$/i, "");
+                for (let p = 1; p <= numPages; p++) {
+                    if (onStatus) onStatus(`📑 Đang tách PDF trang ${p}/${numPages} sang ảnh PNG siêu nét...`);
+                    const page = await pdf.getPage(p);
+                    const vp1 = page.getViewport({ scale: 1 });
+                    // Nhắm bề rộng ~2200px (tương đương ~260–300 DPI chuẩn in A4)
+                    const scale = Math.max(1.8, Math.min(3.2, 2200 / Math.max(400, vp1.width)));
+                    const vp = page.getViewport({ scale });
+                    const c = document.createElement("canvas");
+                    c.width = Math.round(vp.width);
+                    c.height = Math.round(vp.height);
+                    const ctx = c.getContext("2d");
+                    ctx.fillStyle = "#ffffff";
+                    ctx.fillRect(0, 0, c.width, c.height);
+                    await page.render({ canvasContext: ctx, viewport: vp }).promise;
+                    const dataUrl = c.toDataURL("image/png");
+                    pages.push({
+                        mimeType: "image/png",
+                        base64: dataUrl.split(",")[1],
+                        previewUrl: dataUrl,
+                        width: c.width,
+                        height: c.height,
+                        isPdfRendered: true,
+                        name: numPages > 1 ? `${baseName} (Tr.${p}/${numPages})` : `${baseName}.png`
+                    });
+                }
+                return pages;
             }
 
             // Danh sách dự phòng nếu không lấy được danh sách model trực tiếp từ API Key
@@ -12375,16 +12695,166 @@
             }
 
             // =================================================================
-            // 3A. CẮT ẢNH SHEET THÀNH TỪNG HỆ KHUÔN SẮC NÉT (SYSTEM SLICER)
+            // 3A. TIỀN XỬ LÝ THÔNG MINH (CÂN THẲNG, KHỬ BÓNG) & CẮT HỆ KHUÔN PNG LOSSLESS
             // =================================================================
-            function sliceSheetImageIntoSystems(pageObj) {
+            function detectIfPhotoCanvas(canvas) {
+                try {
+                    const sw = Math.min(360, canvas.width);
+                    const sh = Math.max(40, Math.round(canvas.height * (sw / canvas.width)));
+                    const tc = document.createElement("canvas");
+                    tc.width = sw; tc.height = sh;
+                    const tctx = tc.getContext("2d");
+                    tctx.drawImage(canvas, 0, 0, sw, sh);
+                    const d = tctx.getImageData(0, 0, sw, sh).data;
+                    // Lấy mẫu nền sáng (top 40% điểm sáng nhất) để phân biệt ảnh chụp giấy vs ảnh số/PDF
+                    const lums = [];
+                    for (let i = 0; i < d.length; i += 16) {
+                        lums.push((d[i] * 77 + d[i + 1] * 150 + d[i + 2] * 29) >> 8);
+                    }
+                    lums.sort((a, b) => a - b);
+                    const startBg = Math.floor(lums.length * 0.55);
+                    let sum = 0, cnt = 0;
+                    for (let i = startBg; i < lums.length; i++) { sum += lums[i]; cnt++; }
+                    const meanBg = cnt ? (sum / cnt) : 255;
+                    let varSum = 0;
+                    for (let i = startBg; i < lums.length; i++) {
+                        const diff = lums[i] - meanBg;
+                        varSum += diff * diff;
+                    }
+                    const stdBg = Math.sqrt(varSum / Math.max(1, cnt));
+                    // Nền không trắng tinh (<238) hoặc ánh sáng không đều (std > 11) -> ảnh chụp giấy
+                    return meanBg < 238 || stdBg > 11;
+                } catch (_) {
+                    return false;
+                }
+            }
+
+            function normalizePhotoLightingInPlace(canvas) {
+                try {
+                    const w = canvas.width, h = canvas.height;
+                    const ctx = canvas.getContext("2d");
+                    // Ước lượng bản đồ ánh sáng nền mượt bằng downscale -> upscale
+                    const bw = Math.max(16, Math.round(w / 48));
+                    const bh = Math.max(16, Math.round(h / 48));
+                    const small = document.createElement("canvas");
+                    small.width = bw; small.height = bh;
+                    const sctx = small.getContext("2d");
+                    sctx.imageSmoothingEnabled = true;
+                    sctx.drawImage(canvas, 0, 0, bw, bh);
+
+                    // Tăng sáng cực đại nhẹ trên bản đồ nền để nét mực không làm tối nền cục bộ
+                    const sImg = sctx.getImageData(0, 0, bw, bh);
+                    const sd = sImg.data;
+                    for (let i = 0; i < sd.length; i += 4) {
+                        const g = (sd[i] * 77 + sd[i + 1] * 150 + sd[i + 2] * 29) >> 8;
+                        const lifted = Math.min(255, Math.max(110, Math.round(g * 1.07 + 10)));
+                        sd[i] = lifted; sd[i + 1] = lifted; sd[i + 2] = lifted;
+                    }
+                    sctx.putImageData(sImg, 0, 0);
+
+                    const bgC = document.createElement("canvas");
+                    bgC.width = w; bgC.height = h;
+                    const bgCtx = bgC.getContext("2d");
+                    bgCtx.imageSmoothingEnabled = true;
+                    bgCtx.imageSmoothingQuality = "high";
+                    bgCtx.drawImage(small, 0, 0, w, h);
+
+                    const srcImg = ctx.getImageData(0, 0, w, h);
+                    const bgImg = bgCtx.getImageData(0, 0, w, h);
+                    const d = srcImg.data, b = bgImg.data;
+                    for (let i = 0; i < d.length; i += 4) {
+                        const g = (d[i] * 77 + d[i + 1] * 150 + d[i + 2] * 29) >> 8;
+                        const bgVal = Math.max(70, b[i]);
+                        // Chia ánh sáng nền để khử bóng đổ 2 bên trang giấy
+                        const norm = Math.min(255, (g / bgVal) * 255);
+                        // S-curve dịu: kéo nền sạch lên trắng tinh nhưng giữ nguyên nét chống răng cưa ở đầu nốt/chấm dôi
+                        let v;
+                        if (norm >= 228) v = 255;
+                        else if (norm <= 72) v = 0;
+                        else v = Math.max(0, Math.min(255, Math.round(((norm - 72) / 156) * 255)));
+                        d[i] = v; d[i + 1] = v; d[i + 2] = v;
+                    }
+                    ctx.putImageData(srcImg, 0, 0);
+                } catch (_) {}
+            }
+
+            function deskewCanvasIfNeeded(srcCanvas) {
+                try {
+                    const w = srcCanvas.width, h = srcCanvas.height;
+                    const sw = Math.min(540, w);
+                    const sh = Math.max(80, Math.round(h * (sw / w)));
+                    const probe = document.createElement("canvas");
+                    probe.width = sw; probe.height = sh;
+                    const pctx = probe.getContext("2d");
+
+                    const scoreAngle = (deg) => {
+                        pctx.fillStyle = "#ffffff";
+                        pctx.fillRect(0, 0, sw, sh);
+                        pctx.save();
+                        pctx.translate(sw / 2, sh / 2);
+                        pctx.rotate((deg * Math.PI) / 180);
+                        pctx.drawImage(srcCanvas, -sw / 2, -sh / 2, sw, sh);
+                        pctx.restore();
+                        const data = pctx.getImageData(0, 0, sw, sh).data;
+                        const x0 = Math.floor(sw * 0.08), x1 = Math.ceil(sw * 0.92);
+                        let sum = 0, sumSq = 0, n = 0;
+                        for (let y = 4; y < sh - 4; y++) {
+                            let rowDark = 0;
+                            const off = y * sw * 4;
+                            for (let x = x0; x < x1; x += 2) {
+                                const p = off + x * 4;
+                                const lum = (data[p] * 77 + data[p + 1] * 150 + data[p + 2] * 29) >> 8;
+                                if (lum < 190) rowDark++;
+                            }
+                            sum += rowDark;
+                            sumSq += rowDark * rowDark;
+                            n++;
+                        }
+                        const mean = sum / Math.max(1, n);
+                        return (sumSq / Math.max(1, n)) - mean * mean;
+                    };
+
+                    // Quét thô từ -4.5° đến +4.5° (bước 0.75°), rồi tinh chỉnh quanh đỉnh ±0.6° (bước 0.2°)
+                    let bestDeg = 0, bestScore = scoreAngle(0);
+                    for (let deg = -4.5; deg <= 4.51; deg += 0.75) {
+                        if (Math.abs(deg) < 0.01) continue;
+                        const sc = scoreAngle(deg);
+                        if (sc > bestScore) { bestScore = sc; bestDeg = deg; }
+                    }
+                    const coarse = bestDeg;
+                    for (let deg = coarse - 0.6; deg <= coarse + 0.61; deg += 0.2) {
+                        const sc = scoreAngle(deg);
+                        if (sc > bestScore) { bestScore = sc; bestDeg = deg; }
+                    }
+
+                    if (Math.abs(bestDeg) < 0.35) return { canvas: srcCanvas, angleDeg: 0 };
+
+                    const out = document.createElement("canvas");
+                    out.width = w; out.height = h;
+                    const octx = out.getContext("2d");
+                    octx.fillStyle = "#ffffff";
+                    octx.fillRect(0, 0, w, h);
+                    octx.imageSmoothingEnabled = true;
+                    octx.imageSmoothingQuality = "high";
+                    octx.translate(w / 2, h / 2);
+                    octx.rotate((bestDeg * Math.PI) / 180);
+                    octx.drawImage(srcCanvas, -w / 2, -h / 2, w, h);
+                    return { canvas: out, angleDeg: Math.round(bestDeg * 10) / 10 };
+                } catch (_) {
+                    return { canvas: srcCanvas, angleDeg: 0 };
+                }
+            }
+
+            function sliceSheetImageIntoSystems(pageObj, opts = {}) {
                 return new Promise((resolve) => {
                     if (!pageObj || pageObj.mimeType === "application/pdf") {
                         resolve([{
                             mimeType: pageObj.mimeType || "application/pdf",
                             base64: pageObj.base64,
+                            previewUrl: pageObj.previewUrl || "",
                             isFullPage: true,
-                            isFirstSystem: true
+                            isFirstSystem: true,
+                            effectiveMode: "pdf"
                         }]);
                         return;
                     }
@@ -12392,26 +12862,42 @@
                     img.onerror = () => resolve([{
                         mimeType: pageObj.mimeType,
                         base64: pageObj.base64,
+                        previewUrl: pageObj.previewUrl || "",
                         isFullPage: true,
-                        isFirstSystem: true
+                        isFirstSystem: true,
+                        effectiveMode: "digital"
                     }]);
                     img.onload = () => {
                         try {
                             const w = img.naturalWidth || img.width;
                             const h = img.naturalHeight || img.height;
                             if (w < 80 || h < 80) {
-                                resolve([{ mimeType: pageObj.mimeType, base64: pageObj.base64, isFullPage: true, isFirstSystem: true }]);
+                                resolve([{ mimeType: pageObj.mimeType, base64: pageObj.base64, previewUrl: pageObj.previewUrl || "", isFullPage: true, isFirstSystem: true, effectiveMode: "digital" }]);
                                 return;
                             }
-                            const srcCanvas = document.createElement("canvas");
-                            srcCanvas.width = w;
-                            srcCanvas.height = h;
-                            const sctx = srcCanvas.getContext("2d");
+                            let workCanvas = document.createElement("canvas");
+                            workCanvas.width = w;
+                            workCanvas.height = h;
+                            const sctx = workCanvas.getContext("2d");
                             sctx.fillStyle = "#ffffff";
                             sctx.fillRect(0, 0, w, h);
                             sctx.drawImage(img, 0, 0, w, h);
 
-                            const imgData = sctx.getImageData(0, 0, w, h).data;
+                            const reqMode = opts.imageMode || "auto"; // "auto" | "digital" | "photo"
+                            const isPhoto = reqMode === "photo"
+                                ? true
+                                : (reqMode === "digital" || pageObj.isPdfRendered ? false : detectIfPhotoCanvas(workCanvas));
+
+                            let deskewDeg = 0;
+                            if (isPhoto) {
+                                normalizePhotoLightingInPlace(workCanvas);
+                                const dk = deskewCanvasIfNeeded(workCanvas);
+                                workCanvas = dk.canvas;
+                                deskewDeg = dk.angleDeg;
+                            }
+
+                            const wctx = workCanvas.getContext("2d");
+                            const imgData = wctx.getImageData(0, 0, w, h).data;
                             const xStart = Math.floor(w * 0.03);
                             const xEnd = Math.ceil(w * 0.97);
                             const spanW = Math.max(1, xEnd - xStart);
@@ -12424,9 +12910,9 @@
                                 for (let x = xStart; x < xEnd; x++) {
                                     const p = rowOff + x * 4;
                                     const lum = (imgData[p] * 77 + imgData[p + 1] * 150 + imgData[p + 2] * 29) >> 8;
-                                    if (lum < 215) dark++;
+                                    if (lum < 210) dark++;
                                 }
-                                if (dark / spanW > 0.42) staffRows.push(y);
+                                if (dark / spanW > 0.38) staffRows.push(y);
                             }
 
                             // Gom dòng kẻ thành từng cụm khuôn nhạc 5 dòng
@@ -12451,7 +12937,7 @@
                                     const s2 = clusters[ci + 1];
                                     const gap = s2[0] - s1[1];
                                     const nextGap = (ci + 2 < clusters.length) ? (clusters[ci + 2][0] - s2[1]) : 99999;
-                                    if (gap < h1 * 3.4 && gap < nextGap * 0.92) {
+                                    if (gap < h1 * 3.5 && gap < nextGap * 0.92) {
                                         systems.push([s1[0], s2[1]]);
                                         ci += 2;
                                         continue;
@@ -12461,12 +12947,13 @@
                                 ci++;
                             }
 
-                            // Hàm xuất vùng cắt phóng to sắc nét + tăng nhẹ độ tương phản cho Vision AI
+                            // Xuất vùng cắt PNG LOSSLESS (giữ nguyên nét ảnh số/PDF không over-sharpen; ảnh chụp đã khử bóng & cân thẳng)
                             const exportSlice = (y0, y1, isFirst, isFull) => {
                                 const cy0 = Math.max(0, Math.floor(y0));
                                 const cy1 = Math.min(h, Math.ceil(y1));
                                 const sh = Math.max(24, cy1 - cy0);
-                                const targetW = Math.max(1450, Math.min(2000, w * 2));
+                                // Chỉ phóng nhẹ nếu ảnh gốc nhỏ (<1800px), giữ sắc nét không méo
+                                const targetW = w < 1800 ? Math.min(2200, Math.round(w * 1.65)) : Math.min(2400, w);
                                 const scale = targetW / w;
                                 const outW = Math.round(w * scale);
                                 const outH = Math.round(sh * scale);
@@ -12478,30 +12965,19 @@
                                 ctx.fillRect(0, 0, outW, outH);
                                 ctx.imageSmoothingEnabled = true;
                                 ctx.imageSmoothingQuality = "high";
-                                ctx.drawImage(srcCanvas, 0, cy0, w, sh, 0, 0, outW, outH);
+                                ctx.drawImage(workCanvas, 0, cy0, w, sh, 0, 0, outW, outH);
 
-                                // Tăng tương phản nhẹ để dòng kẻ & đầu nốt móc kép thật sắc nét
-                                try {
-                                    const id = ctx.getImageData(0, 0, outW, outH);
-                                    const d = id.data;
-                                    for (let p = 0; p < d.length; p += 4) {
-                                        const g = (d[p] * 77 + d[p + 1] * 150 + d[p + 2] * 29) >> 8;
-                                        // Nền sáng (>235) kéo trắng tinh, nét mực tối (<185) làm đậm nét
-                                        const v = g > 235 ? 255 : (g < 85 ? 0 : Math.max(0, Math.min(255, Math.round((g - 128) * 1.32 + 128))));
-                                        d[p] = v; d[p + 1] = v; d[p + 2] = v;
-                                    }
-                                    ctx.putImageData(id, 0, 0);
-                                } catch (_) {}
-
-                                const url = c.toDataURL("image/jpeg", 0.94);
+                                const url = c.toDataURL("image/png");
                                 return {
-                                    mimeType: "image/jpeg",
+                                    mimeType: "image/png",
                                     base64: url.split(",")[1],
                                     previewUrl: url,
                                     width: outW,
                                     height: outH,
                                     isFirstSystem: isFirst,
-                                    isFullPage: isFull
+                                    isFullPage: isFull,
+                                    effectiveMode: isPhoto ? "photo" : "digital",
+                                    deskewDeg
                                 };
                             };
 
@@ -12514,18 +12990,18 @@
                             const slices = systems.map((sys, idx) => {
                                 const y0 = idx === 0
                                     ? 0
-                                    : Math.floor((systems[idx - 1][1] + sys[0]) * 0.5) - 4;
+                                    : Math.floor((systems[idx - 1][1] + sys[0]) * 0.5) - 6;
                                 const y1 = idx === systems.length - 1
-                                    ? Math.min(h, Math.ceil(sys[1] + avgSysH * 0.65))
-                                    : Math.ceil((sys[1] + systems[idx + 1][0]) * 0.5) + 4;
+                                    ? Math.min(h, Math.ceil(sys[1] + avgSysH * 0.72))
+                                    : Math.ceil((sys[1] + systems[idx + 1][0]) * 0.5) + 6;
                                 return exportSlice(y0, y1, idx === 0, false);
                             });
                             resolve(slices);
                         } catch (_) {
-                            resolve([{ mimeType: pageObj.mimeType, base64: pageObj.base64, isFullPage: true, isFirstSystem: true }]);
+                            resolve([{ mimeType: pageObj.mimeType, base64: pageObj.base64, previewUrl: pageObj.previewUrl || "", isFullPage: true, isFirstSystem: true, effectiveMode: "digital" }]);
                         }
                     };
-                    img.src = pageObj.previewUrl || ("data:" + (pageObj.mimeType || "image/jpeg") + ";base64," + pageObj.base64);
+                    img.src = pageObj.previewUrl || ("data:" + (pageObj.mimeType || "image/png") + ";base64," + pageObj.base64);
                 });
             }
 
@@ -12577,11 +13053,13 @@
                 return { midi, explicitAcc };
             }
 
-            function parseCompactStaffTokens(tokenStr, staffKey, barStartTick, barTicks, keyFifths, clefChangesOut, currentClefRef) {
+            function parseCompactStaffTokens(tokenStr, staffKey, barStartTick, barTicks, keyFifths, clefChangesOut, currentClefRef, voiceNum = 1, skipEmptyRest = false) {
                 const events = [];
                 const raw = String(tokenStr || "").trim();
                 if (!raw) {
-                    events.push({ startTick: barStartTick, durTicks: barTicks, midi: null, isRest: true });
+                    if (!skipEmptyRest) {
+                        events.push({ startTick: barStartTick, durTicks: barTicks, midi: null, isRest: true });
+                    }
                     return events;
                 }
                 const tokens = raw.replace(/,/g, " ").split(/\s+/).filter(Boolean);
@@ -12628,7 +13106,9 @@
                         if (restM[1] === "1") dur = barTicks;
                         dur = Math.min(dur, barTicks - localTick);
                         if (dur >= 3) {
-                            events.push({ startTick: barStartTick + localTick, durTicks: dur, midi: null, isRest: true });
+                            const rEv = { startTick: barStartTick + localTick, durTicks: dur, midi: null, isRest: true };
+                            if (voiceNum === 2) rEv.voice = 2;
+                            events.push(rEv);
                             localTick += dur;
                         }
                         continue;
@@ -12653,6 +13133,7 @@
                             midi: res.midi,
                             isRest: false
                         };
+                        if (voiceNum === 2) ev.voice = 2;
                         if (res.explicitAcc) ev.accidental = res.explicitAcc;
                         if (tied) ev.tied = true;
                         if (arts.length && pIdx === pitchItems.length - 1) ev.articulations = arts.slice();
@@ -12662,10 +13143,90 @@
                     if (addedAny) localTick += dur;
                 }
 
-                if (!events.length) {
+                if (!events.length && !skipEmptyRest) {
                     events.push({ startTick: barStartTick, durTicks: barTicks, midi: null, isRest: true });
                 }
                 return events;
+            }
+
+            // Đo tổng số tick thô của 1 chuỗi token ô nhịp (chưa cắt ngọn) để phát hiện thừa/thiếu phách chính xác
+            function measureCompactTokenTicks(tokenStr, barTicks) {
+                const raw = String(tokenStr || "").trim();
+                if (!raw) return 0;
+                const tokens = raw.replace(/,/g, " ").split(/\s+/).filter(Boolean);
+                let total = 0;
+                for (let i = 0; i < tokens.length; i++) {
+                    let tok = tokens[i].trim();
+                    if (!tok || tok === "|" || tok.startsWith("@")) continue;
+                    tok = tok.replace(/~/g, "").replace(/\.(?:stac|acc|ten|ferm|marc|tr)\b/gi, "");
+                    const restM = tok.match(/^(?:r|rest)\/?(\d+\.?)$/i);
+                    if (restM) {
+                        total += restM[1] === "1" ? barTicks : parseCompactDurTicks(restM[1]);
+                        continue;
+                    }
+                    const slashIdx = tok.lastIndexOf("/");
+                    const durPart = slashIdx >= 0 ? tok.slice(slashIdx + 1) : "4";
+                    total += parseCompactDurTicks(durPart);
+                }
+                return total;
+            }
+
+            // Đánh giá toán học phách cho từng ô nhịp trong 1 hệ khuôn (phát hiện sai phách cho vòng đối chiếu 2)
+            function evaluateSystemBarsBeatMath(bars, initialTs, isFirstSystem, isLastSystem, startBarNum = 1) {
+                const C = window.MiraCore;
+                let curTs = (initialTs && C && C.TIME_SIGS[initialTs]) ? initialTs : "4/4";
+                const issues = [];
+                const barReports = [];
+                let errorScore = 0;
+
+                (bars || []).forEach((b, idx) => {
+                    const globalNum = startBarNum + idx;
+                    const tsCand = b && b.ts ? String(b.ts).trim() : "";
+                    if (tsCand && C && C.TIME_SIGS[tsCand]) curTs = tsCand;
+                    const tsSpec = (C && C.TIME_SIGS[curTs]) || { barTicks: 48, beatTicks: 12 };
+                    const exp = tsSpec.barTicks;
+
+                    const rhTicks = measureCompactTokenTicks(b && b.rh, exp);
+                    const lhTicks = measureCompactTokenTicks(b && b.lh, exp);
+                    const rh2Raw = String((b && b.rh2) || "").trim();
+                    const lh2Raw = String((b && b.lh2) || "").trim();
+                    const rh2Ticks = rh2Raw ? measureCompactTokenTicks(rh2Raw, exp) : 0;
+                    const lh2Ticks = lh2Raw ? measureCompactTokenTicks(lh2Raw, exp) : 0;
+
+                    // Cho phép ô lấy đà (anacrusis) ở ô đầu tiên hoặc ô kết thiếu phách tương ứng nếu 2 tay khớp nhau
+                    const isPickup = isFirstSystem && idx === 0 && rhTicks > 0 && rhTicks === lhTicks && rhTicks < exp;
+                    const isFinalPartial = isLastSystem && idx === bars.length - 1 && rhTicks > 0 && rhTicks === lhTicks && rhTicks < exp;
+
+                    const barMsgs = [];
+                    if (!isPickup && !isFinalPartial) {
+                        const dRh = Math.abs(rhTicks - exp);
+                        const dLh = Math.abs(lhTicks - exp);
+                        if (dRh > 1) {
+                            errorScore += dRh;
+                            barMsgs.push(`RH=${(rhTicks / 12).toFixed(2)}q (chuẩn ${(exp / 12).toFixed(2)}q)`);
+                        }
+                        if (dLh > 1) {
+                            errorScore += dLh;
+                            barMsgs.push(`LH=${(lhTicks / 12).toFixed(2)}q (chuẩn ${(exp / 12).toFixed(2)}q)`);
+                        }
+                        if (rh2Raw && Math.abs(rh2Ticks - exp) > 1) {
+                            errorScore += Math.abs(rh2Ticks - exp);
+                            barMsgs.push(`RH2=${(rh2Ticks / 12).toFixed(2)}q (chuẩn ${(exp / 12).toFixed(2)}q)`);
+                        }
+                        if (lh2Raw && Math.abs(lh2Ticks - exp) > 1) {
+                            errorScore += Math.abs(lh2Ticks - exp);
+                            barMsgs.push(`LH2=${(lh2Ticks / 12).toFixed(2)}q (chuẩn ${(exp / 12).toFixed(2)}q)`);
+                        }
+                    }
+
+                    if (barMsgs.length) {
+                        const msg = `Ô nhịp #${globalNum} (vị trí ${idx + 1} trong hệ, nhịp ${curTs}): ${barMsgs.join("; ")}`;
+                        issues.push(msg);
+                        barReports.push({ barNumber: globalNum, localIdx: idx, timeSig: curTs, message: barMsgs.join(" • ") });
+                    }
+                });
+
+                return { issues, barReports, errorScore, totalBars: (bars || []).length };
             }
 
             function assembleCompactBarsToSheet(meta, allBars, modelName) {
@@ -12722,11 +13283,16 @@
                     if (b && b.ped) pedals.push({ startTick: curTick, endTick: curTick + Math.max(12, barTicks - 4) });
 
                     const rhStartClef = currentClefRef.treble;
-                    const rhEvs = parseCompactStaffTokens(b && b.rh, "treble", curTick, barTicks, keyFifths, clefChanges, currentClefRef);
+                    const rhEvs = parseCompactStaffTokens(b && b.rh, "treble", curTick, barTicks, keyFifths, clefChanges, currentClefRef, 1, false);
+                    // Giải mã bè 2 tay phải (rh2) nếu có đa bè cùng khuôn
+                    const rh2Evs = (b && b.rh2 && String(b.rh2).trim())
+                        ? parseCompactStaffTokens(b.rh2, "treble", curTick, barTicks, keyFifths, clefChanges, { ...currentClefRef }, 2, true)
+                        : [];
+
                     // Bảo vệ chống lỗi OMR đọc vọt +1 quãng 8 trên khóa Sol thường (không phải treble_8va):
-                    // VD: A5–D6 trên 1–2 dòng kẻ phụ bị đọc nhầm thành A6–D7 (MIDI 93–101)
                     if (rhStartClef === "treble" && currentClefRef.treble === "treble") {
-                        const rhPitches = rhEvs.filter(e => !e.isRest && typeof e.midi === "number").map(e => e.midi).sort((a, b2) => a - b2);
+                        const allRh = rhEvs.concat(rh2Evs);
+                        const rhPitches = allRh.filter(e => !e.isRest && typeof e.midi === "number").map(e => e.midi).sort((a, b2) => a - b2);
                         if (rhPitches.length >= 3) {
                             let med = rhPitches[Math.floor(rhPitches.length / 2)];
                             const minM = rhPitches[0];
@@ -12734,16 +13300,21 @@
                                 let shift = 0;
                                 while (med - shift >= 91 && minM - shift >= 69) shift += 12;
                                 if (shift > 0) {
-                                    rhEvs.forEach(e => {
+                                    allRh.forEach(e => {
                                         if (!e.isRest && typeof e.midi === "number") e.midi = Math.max(21, e.midi - shift);
                                     });
                                 }
                             }
                         }
                     }
-                    const lhEvs = parseCompactStaffTokens(b && b.lh, "bass", curTick, barTicks, keyFifths, clefChanges, currentClefRef);
-                    treble.push(...rhEvs);
-                    bass.push(...lhEvs);
+                    const lhEvs = parseCompactStaffTokens(b && b.lh, "bass", curTick, barTicks, keyFifths, clefChanges, currentClefRef, 1, false);
+                    // Giải mã bè 2 tay trái (lh2) nếu có đa bè cùng khuôn
+                    const lh2Evs = (b && b.lh2 && String(b.lh2).trim())
+                        ? parseCompactStaffTokens(b.lh2, "bass", curTick, barTicks, keyFifths, clefChanges, { ...currentClefRef }, 2, true)
+                        : [];
+
+                    treble.push(...rhEvs, ...rh2Evs);
+                    bass.push(...lhEvs, ...lh2Evs);
                     curTick += barTicks;
                 });
 
@@ -12766,17 +13337,20 @@
                 });
             }
 
-            async function callGeminiSystemSlice(slice, apiKey, modelName, signal, ctxMeta) {
+            // Ghi nhớ các model không hỗ trợ trường mediaResolution để tránh phải thử lại nhiều lần
+            const _modelsWithoutMediaRes = new Set();
+
+            async function callGeminiSystemSlice(slice, apiKey, modelName, signal, ctxMeta, correctionCtx = null) {
                 const validSymIds = (window.MiraSymbolCatalog || []).map(s => s.id).join(", ");
                 const isSlice = !slice.isFullPage;
                 const ctxInfo = ctxMeta
                     ? `Continuation context from previous system: keyFifths=${ctxMeta.keyFifths}, prevTimeSig="${ctxMeta.lastTimeSig}", prevRhClef="${ctxMeta.lastRhClef}", prevLhClef="${ctxMeta.lastLhClef}", startBarNumber=${ctxMeta.nextBarNum}.`
                     : "This is the FIRST system (contains title/composer/initial key & time signature).";
 
-                const promptText = [
+                const baseLines = [
                     "You are an expert piano sheet music engraver and OMR (Optical Music Recognition) transcriber.",
                     isSlice
-                        ? "The attached image is a HIGH-RES CROP of ONE SINGLE piano grand-staff system (usually 2 to 4 measures separated by vertical barlines). Count the exact number of measures in this strip and transcribe EVERY SINGLE measure and EVERY SINGLE note/rest with 100% accuracy — NEVER skip a measure or leave a played measure empty!"
+                        ? "The attached image is a LOSSLESS HIGH-RES CROP of ONE SINGLE piano grand-staff system (usually 2 to 5 measures separated by vertical barlines). Count the exact number of measures in this strip and transcribe EVERY SINGLE measure and EVERY SINGLE note/rest with 100% accuracy — NEVER skip a measure or leave a played measure empty!"
                         : "Transcribe EVERY SINGLE measure and EVERY SINGLE note/rest from the attached piano sheet page(s) in order — NEVER skip measures!",
                     ctxInfo,
                     "Return STRICT JSON ONLY (no markdown, no explanation).",
@@ -12785,7 +13359,8 @@
                     "- Chords (simultaneous notes): (G4+Bb4+D5)/2  or  (G2+D3+G3)/1",
                     "- Rests: r1 (whole/full-bar rest), r2 (half), r4 (quarter), r8 (eighth), r16 (sixteenth), dotted: r4., r2.",
                     "- Durations: 1=whole, 2=half, 2.=dotted half, 4=quarter, 4.=dotted quarter, 8=eighth, 8.=dotted eighth, 16=sixteenth",
-                    "- Ties: add ~ after duration (e.g. D5/4~). Articulations: .stac .acc .ten .ferm",
+                    "- Ties: add ~ after duration (e.g. D5/4~). Articulations: .stac .acc .ten .ferm .marc .tr",
+                    "- MULTI-VOICE (2 voices on the same staff): If a measure has TWO simultaneous independent rhythms on the treble staff (e.g. stems-up melody + stems-down inner notes), put Voice 1 (stems up) in 'rh' and Voice 2 (stems down) in optional 'rh2'. Same for bass staff ('lh' = stems up / main voice, optional 'lh2' = stems down / held bass voice). Omit 'rh2'/'lh2' or leave empty string if single voice.",
                     "- Mid-measure clef switches: insert @treble, @bass, or @treble8va (ONLY when a tiny printed '8' sits directly above the G-clef!) right before the notes using that clef. If a clef changes at the start of a measure, set rhClef or lhClef to 'treble' | 'bass' | 'treble_8va'.",
                     "- CRITICAL STAFF-LINE & LEDGER-LINE PITCH TABLE (DO NOT SHIFT OCTAVES!):",
                     "  * TREBLE CLEF (normal G-clef): 5 lines bottom->top = E4, G4, B4, D5, F5; 4 spaces = F4, A4, C5, E5.",
@@ -12798,8 +13373,23 @@
                     "- CRITICAL KEY, METER & BEAM RULES:",
                     "  1. Count exact sharps/flats in the key signature -> keyFifths (-7..+7, e.g. 2 flats Bb+Eb = -2; 1 sharp F# = 1; none = 0).",
                     "  2. Apply the key signature to every affected letter (e.g. in 2 flats write Bb4, Eb5; if a printed sharp/natural appears write F#3, Bn4). For treble_8va (tiny '8' above G-clef), write the TRUE sounding pitch (1 octave higher than written).",
-                    "  3. Check beat math strictly! Every measure's rh and lh token durations MUST add up cleanly to that measure's time signature (e.g. C or 4/4 = 8 eighths or 16 sixteenths; 5/4 = 10 eighths or 20 sixteenths; 3/4 = 6 eighths).",
-                    "  4. Count beams carefully: 1 beam = /8 (eighth notes), 2 beams = /16 (sixteenth notes)! Watch for meter changes (e.g. 5/4, 3/4, C) printed inside the system.",
+                    "  3. Check beat math strictly! Every measure's rh, lh (and rh2/lh2 if present) token durations MUST add up cleanly to that measure's time signature (e.g. C or 4/4 = 4 quarter beats = 8 eighths = 16 sixteenths; 5/4 = 5 quarter beats; 3/4 = 3 quarter beats; 6/8 = 6 eighths).",
+                    "  4. Inspect noteheads carefully: hollow notehead with stem = /2 (half), hollow without stem = /1 (whole), solid notehead with dot = /4. or /8.; count beams carefully: 1 beam = /8, 2 beams = /16!"
+                ];
+
+                if (correctionCtx) {
+                    baseLines.push(
+                        "",
+                        "=== PASS-2 TARGETED VERIFICATION & CORRECTION ===",
+                        "Your Pass-1 transcription of THIS EXACT image had beat-sum math errors:",
+                        correctionCtx.issues.map(it => "  - " + it).join("\n"),
+                        "Previous Pass-1 JSON bars:",
+                        JSON.stringify(correctionCtx.prevBars),
+                        "CAREFULLY RE-INSPECT the image pixel-by-pixel for the flagged measures above (check dotted notes, hidden rests, 8th vs 16th beams, simultaneous voices rh2/lh2, and exact staff-line pitches). Return the COMPLETE corrected JSON for this system with EVERY measure summing cleanly to its exact time signature!"
+                    );
+                }
+
+                baseLines.push(
                     "JSON schema:",
                     "{",
                     '  "title": "Printed title if visible else empty string",',
@@ -12813,7 +13403,9 @@
                     '      "n": 1,',
                     '      "ts": "C",',
                     '      "rh": "r1",',
+                    '      "rh2": "",',
                     '      "lh": "G2/8 D3/8 Bb3/8 D3/8 Bb3/8 D3/8 Bb3/8 D3/8",',
+                    '      "lh2": "",',
                     '      "dyn": "p",',
                     '      "hairpin": "",',
                     '      "ped": false',
@@ -12822,27 +13414,39 @@
                     '  "symbols": ["grand_staff", "treble_clef", "bass_clef"]',
                     "}",
                     "For 'symbols', ONLY use IDs from: " + validSymIds
-                ].join("\n");
+                );
 
+                const promptText = baseLines.join("\n");
                 const parts = [
                     { text: promptText },
                     { inline_data: { mime_type: slice.mimeType, data: slice.base64 } }
                 ];
 
                 const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(modelName) + ":generateContent?key=" + encodeURIComponent(apiKey);
-                const resp = await fetch(url, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    signal,
-                    body: JSON.stringify({
-                        contents: [{ parts }],
-                        generationConfig: {
-                            temperature: 0.1,
-                            responseMimeType: "application/json",
-                            maxOutputTokens: 8192
-                        }
-                    })
-                });
+                const doRequest = async (useHighMediaRes) => {
+                    const genCfg = {
+                        temperature: correctionCtx ? 0.05 : 0.1,
+                        responseMimeType: "application/json",
+                        maxOutputTokens: 8192
+                    };
+                    if (useHighMediaRes) genCfg.mediaResolution = "MEDIA_RESOLUTION_HIGH";
+                    return fetch(url, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        signal,
+                        body: JSON.stringify({ contents: [{ parts }], generationConfig: genCfg })
+                    });
+                };
+
+                let useHigh = !_modelsWithoutMediaRes.has(modelName);
+                let resp = await doRequest(useHigh);
+                if (!resp.ok && resp.status === 400 && useHigh) {
+                    const txt0 = await resp.clone().text().catch(() => "");
+                    if (/mediaResolution|media_resolution|Unknown name/i.test(txt0)) {
+                        _modelsWithoutMediaRes.add(modelName);
+                        resp = await doRequest(false);
+                    }
+                }
 
                 if (!resp.ok) {
                     const txt = await resp.text().catch(() => "");
@@ -12868,9 +13472,12 @@
             }
 
             async function scanPagesWithGeminiAuto(pages, apiKey, opts = {}) {
+                const imageMode = opts.imageMode || "auto";
+                const verifyPass2 = opts.verifyPass2 !== false;
+
                 const discoverCtrl = new AbortController();
                 if (opts.onController) opts.onController(discoverCtrl, { id: "đang dò model...", speed: "fast" });
-                if (opts.onStatus) opts.onStatus("🔍 Đang kiểm tra model khả dụng trong gói API Key & tách từng hệ khuôn sắc nét...");
+                if (opts.onStatus) opts.onStatus("🔍 Đang kiểm tra model Gemini khả dụng & xử lý ảnh PNG siêu nét...");
 
                 let tiers;
                 try {
@@ -12883,10 +13490,13 @@
                     tiers = GEMINI_FALLBACK_TIERS;
                 }
 
-                // Tách toàn bộ ảnh trang nhạc thành từng hệ khuôn phóng to nét căng (giúp đọc chính xác cả 13+ ô nhịp & nốt móc kép!)
+                // Tách toàn bộ ảnh trang nhạc thành từng hệ khuôn PNG Lossless (+ tự cân thẳng & khử bóng nếu là ảnh chụp giấy)
                 const allSlices = [];
+                let photoFixedCount = 0;
                 for (let pIdx = 0; pIdx < pages.length; pIdx++) {
-                    const pgSlices = await sliceSheetImageIntoSystems(pages[pIdx]);
+                    if (opts.onStatus) opts.onStatus(`🖼 Đang chuẩn hóa & cắt hệ khuôn trang ${pIdx + 1}/${pages.length} (PNG lossless)...`);
+                    const pgSlices = await sliceSheetImageIntoSystems(pages[pIdx], { imageMode });
+                    if (pgSlices[0] && pgSlices[0].effectiveMode === "photo") photoFixedCount++;
                     pgSlices.forEach((sl, sIdx) => {
                         allSlices.push({
                             ...sl,
@@ -12908,6 +13518,9 @@
                     symbols: []
                 };
                 const mergedBars = [];
+                const sliceDiagnostics = [];
+                const allBarWarnings = [];
+                let pass2Fixes = 0;
                 let legacySheet = null;
                 let ctxMeta = null;
 
@@ -12916,6 +13529,7 @@
                     const sliceTag = totalSlices > 1 ? ("Hệ " + (sIdx + 1) + "/" + totalSlices) : "Trang 1/1";
                     let sliceParsed = null;
                     let sliceErr = null;
+                    let usedModelForSlice = lastWorkingModel;
 
                     for (let ti = activeTierIdx; ti < tiers.length; ti++) {
                         const tier = tiers[ti];
@@ -12928,16 +13542,16 @@
                         if (opts.onController) opts.onController(ctrl, tier);
 
                         try {
-                            const parsed = await callGeminiSystemSlice(slice, apiKey, tier.id, ctrl.signal, ctxMeta);
-                            // Kiểm tra hệ này có đọc được dữ liệu thực sự không
+                            const parsed = await callGeminiSystemSlice(slice, apiKey, tier.id, ctrl.signal, ctxMeta, null);
                             const hasBars = Array.isArray(parsed && parsed.bars) && parsed.bars.length > 0;
                             const hasLegacy = parsed && ((Array.isArray(parsed.treble) && parsed.treble.length > 0) || (Array.isArray(parsed.bass) && parsed.bass.length > 0));
                             if (!hasBars && !hasLegacy) {
                                 throw new Error("Model " + tier.id + " chưa đọc được ô nhịp nào ở " + sliceTag);
                             }
                             sliceParsed = parsed;
-                            activeTierIdx = ti; // Ghi nhớ model chạy được để các hệ kế tiếp chạy thẳng, không tốn lượt gọi model hết quota!
+                            activeTierIdx = ti;
                             lastWorkingModel = tier.id;
+                            usedModelForSlice = tier.id;
                             break;
                         } catch (err) {
                             if (err && err.fatalAuth) throw err;
@@ -12987,19 +13601,73 @@
                         mergedMeta.keySig = KEY_FIFTHS_TO_NAME[String(mergedMeta.keyFifths)] || "C";
                         if (sliceParsed.timeSig) mergedMeta.timeSig = String(sliceParsed.timeSig).trim();
                     }
+
+                    // VÒNG 2: KIỂM TRA TOÁN HỌC PHÁCH & TỰ QUÉT ĐỐI CHIẾU NẾU PHÁT HIỆN Ô NHỊP LỆCH PHÁCH
+                    let finalEval = null;
+                    if (Array.isArray(sliceParsed.bars) && sliceParsed.bars.length > 0) {
+                        const evalTs = ctxMeta ? ctxMeta.lastTimeSig : (sliceParsed.timeSig || mergedMeta.timeSig);
+                        const startBarNum = mergedBars.length + 1;
+                        finalEval = evaluateSystemBarsBeatMath(sliceParsed.bars, evalTs, sIdx === 0, sIdx === totalSlices - 1, startBarNum);
+
+                        if (verifyPass2 && finalEval.issues.length > 0) {
+                            if (opts.onStatus) {
+                                opts.onStatus(`🔎 ${sliceTag}: phát hiện ${finalEval.barReports.length} ô lệch phách — đang quét đối chiếu vòng 2 bằng ${usedModelForSlice}...`);
+                            }
+                            const ctrl2 = new AbortController();
+                            if (opts.onController) opts.onController(ctrl2, { id: usedModelForSlice + " (Vòng 2)", speed: "fast" });
+                            try {
+                                const parsed2 = await callGeminiSystemSlice(slice, apiKey, usedModelForSlice, ctrl2.signal, ctxMeta, {
+                                    issues: finalEval.issues,
+                                    prevBars: sliceParsed.bars
+                                });
+                                if (Array.isArray(parsed2 && parsed2.bars) && parsed2.bars.length > 0) {
+                                    const eval2 = evaluateSystemBarsBeatMath(parsed2.bars, evalTs, sIdx === 0, sIdx === totalSlices - 1, startBarNum);
+                                    if (eval2.errorScore < finalEval.errorScore || (eval2.errorScore === finalEval.errorScore && eval2.issues.length < finalEval.issues.length)) {
+                                        const fixedCount = Math.max(1, finalEval.barReports.length - eval2.barReports.length);
+                                        pass2Fixes += fixedCount;
+                                        sliceParsed = { ...sliceParsed, ...parsed2, bars: parsed2.bars };
+                                        finalEval = eval2;
+                                    }
+                                }
+                            } catch (err2) {
+                                if (ctrl2.signal.aborted && ctrl2.signal.reason === "user_cancel") {
+                                    throw new Error("Đã hủy quét AI.");
+                                }
+                                // Nếu vòng 2 bị bỏ qua hoặc lỗi mạng -> giữ nguyên kết quả vòng 1
+                            }
+                        }
+                    }
+
                     if (Array.isArray(sliceParsed.symbols)) {
                         mergedMeta.symbols.push(...sliceParsed.symbols);
                     }
 
                     if (Array.isArray(sliceParsed.bars) && sliceParsed.bars.length > 0) {
+                        const sliceStartBar = mergedBars.length + 1;
                         sliceParsed.bars.forEach((b, bIdx) => {
                             const barCopy = b ? { ...b } : {};
-                            // Giữ nguyên ngắt dòng gốc theo từng hệ ảnh đã cắt để ô nhịp không bị đẩy lệch xuống dòng khác
                             if (!slice.isFullPage && sIdx > 0 && bIdx === 0) {
                                 barCopy.newSystem = true;
                             }
                             mergedBars.push(barCopy);
                         });
+                        const sliceEndBar = mergedBars.length;
+
+                        if (finalEval && finalEval.barReports.length) {
+                            allBarWarnings.push(...finalEval.barReports);
+                        }
+                        sliceDiagnostics.push({
+                            sliceIdx: sIdx,
+                            pageNum: slice.pageNum,
+                            sysNumOnPage: slice.sysNumOnPage,
+                            previewUrl: slice.previewUrl || "",
+                            startBar: sliceStartBar,
+                            endBar: sliceEndBar,
+                            effectiveMode: slice.effectiveMode || "digital",
+                            deskewDeg: slice.deskewDeg || 0,
+                            warnings: finalEval ? finalEval.barReports : []
+                        });
+
                         const lastBar = sliceParsed.bars[sliceParsed.bars.length - 1] || {};
                         const lastTs = (lastBar.ts && window.MiraCore && window.MiraCore.TIME_SIGS[lastBar.ts])
                             ? lastBar.ts
@@ -13029,12 +13697,22 @@
                     }
                 }
 
+                const diagnostics = {
+                    slicePreviews: sliceDiagnostics,
+                    barWarnings: allBarWarnings,
+                    pass2Fixes,
+                    totalBars: mergedBars.length,
+                    perfectBars: Math.max(0, mergedBars.length - allBarWarnings.length),
+                    photoFixedCount,
+                    usedHighMediaRes: !_modelsWithoutMediaRes.has(lastWorkingModel)
+                };
+
                 if (mergedBars.length > 0) {
                     const sheet = assembleCompactBarsToSheet(mergedMeta, mergedBars, lastWorkingModel);
-                    return { sheet, modelUsed: lastWorkingModel };
+                    return { sheet, modelUsed: lastWorkingModel, diagnostics };
                 }
                 if (legacySheet) {
-                    return { sheet: legacySheet, modelUsed: lastWorkingModel };
+                    return { sheet: legacySheet, modelUsed: lastWorkingModel, diagnostics };
                 }
                 throw new Error("AI chưa đọc được nốt nào từ ảnh bản nhạc.");
             }
@@ -13292,6 +13970,10 @@
                 scanBgDismissed: false,
                 draftSheet: null,          // Sheet chờ xem trước & chỉnh nhanh trước khi lưu
                 draftExcludedKeys: new Set(), // Nốt loại bỏ trên 2 khuôn xem trước
+                scanImageMode: "auto",     // "auto" | "digital" | "photo"
+                scanVerifyPass2: true,     // Tự kiểm tra toán học phách & quét đối chiếu vòng 2
+                draftDiagnostics: null,    // Chẩn đoán sau quét (ảnh crop từng hệ + ô lệch phách)
+                draftShowCompare: true,    // Hiện bảng đối chiếu Ảnh gốc — Sheet vẽ lại trong xem trước
 
                 formatElapsed(sec) {
                     const s = Math.max(0, Math.floor(sec || 0));
@@ -14808,20 +15490,26 @@
                 // 5. BỘ KHẮC SHEET NHẠC ĐIỆN TỬ ĐA DÒNG ĐẦY ĐỦ KÝ HIỆU (ENGRAVER)
                 // =============================================================
                 buildEngravedSheetSvg(opts = {}) {
-                    if (!this.currentSheet) return null;
+                    const sh = opts.sheet || this.currentSheet;
+                    if (!sh) return null;
                     const C = window.MiraCore;
-                    const sh = this.currentSheet;
-                    const timeline = buildMeasureTimeline(sh);
-                    const totalBars = timeline.length;
+                    const fullTimeline = buildMeasureTimeline(sh);
+                    const totalBars = fullTimeline.length;
+                    const timeline = (Array.isArray(opts.barRange) && opts.barRange.length === 2)
+                        ? fullTimeline.filter(m => m.number >= opts.barRange[0] && m.number <= opts.barRange[1])
+                        : fullTimeline;
+                    if (!timeline.length) return null;
                     const keyFifths = parseKeyFifths(sh.keySig, sh.keyFifths);
                     const isPage = opts.forcePage ? true : (this.sheetLayout !== "strip");
                     const forExport = Boolean(opts.forExport);
+                    const hideHeader = Boolean(opts.hideHeader);
+                    const barWarnings = opts.barWarnings instanceof Map ? opts.barWarnings : null;
 
                     // Thông số khắc bản nhạc chuẩn (tỷ lệ giống bản in piano điện tử)
                     const ls = 10.5;
                     const hs = ls / 2;         // 5.25px mỗi bậc diatonic
                     const staffH = ls * 4;     // 42px (5 dòng kẻ)
-                    const headerH = isPage ? 74 : 36;
+                    const headerH = hideHeader ? 12 : (isPage ? 74 : 36);
                     const marginL = 44;
                     const marginR = 26;
                     const pageW = 1080;
@@ -15004,59 +15692,60 @@
                     svg.appendChild(C.createSvgEl("rect", { x: 0, y: 0, width: svgW, height: svgH, fill: "#ffffff" }));
 
                     // --- TIÊU ĐỀ, TÁC GIẢ & CHỈ DẪN TEMPO ---
-                    if (isPage) {
-                        const titleEl = C.createSvgEl("text", {
-                            x: svgW / 2, y: 31, fill: "#0f172a",
-                            "font-family": SERIF_FONT, "font-size": 21, "font-weight": 700, "text-anchor": "middle"
-                        });
-                        titleEl.textContent = sh.title || "Untitled Score";
-                        svg.appendChild(titleEl);
-
-                        if (sh.composer) {
-                            const compEl = C.createSvgEl("text", {
-                                x: svgW - marginR, y: 50, fill: "#334155",
-                                "font-family": SERIF_FONT, "font-style": "italic", "font-size": 12.5, "text-anchor": "end"
+                    if (!hideHeader) {
+                        if (isPage) {
+                            const titleEl = C.createSvgEl("text", {
+                                x: svgW / 2, y: 31, fill: "#0f172a",
+                                "font-family": SERIF_FONT, "font-size": 21, "font-weight": 700, "text-anchor": "middle"
                             });
-                            compEl.textContent = sh.composer;
-                            svg.appendChild(compEl);
-                        }
-                    } else {
-                        const titleInline = C.createSvgEl("text", {
-                            x: marginL, y: 23, fill: "#0f172a",
-                            "font-family": SERIF_FONT, "font-size": 14, "font-weight": 700
-                        });
-                        titleInline.textContent = (sh.title || "") + (sh.composer ? (" — " + sh.composer) : "");
-                        svg.appendChild(titleInline);
-                    }
+                            titleEl.textContent = sh.title || "Untitled Score";
+                            svg.appendChild(titleEl);
 
-                    // Tempo header phía trên hệ khuôn 1 (VD: Andante  ♩ = 72)
-                    const tempoY = isPage ? (headerH + 16) : 23;
-                    const tempoX = isPage ? (marginL + 26) : Math.min(svgW - 140, marginL + 310);
-                    const tempoLabel = sh.tempoText ? (sh.tempoText + "  ") : "";
-                    if (tempoLabel) {
-                        const tt = C.createSvgEl("text", {
-                            x: tempoX, y: tempoY, fill: "#0f172a",
-                            "font-family": SERIF_FONT, "font-size": 12.5, "font-weight": 700
+                            if (sh.composer) {
+                                const compEl = C.createSvgEl("text", {
+                                    x: svgW - marginR, y: 50, fill: "#334155",
+                                    "font-family": SERIF_FONT, "font-style": "italic", "font-size": 12.5, "text-anchor": "end"
+                                });
+                                compEl.textContent = sh.composer;
+                                svg.appendChild(compEl);
+                            }
+                        } else {
+                            const titleInline = C.createSvgEl("text", {
+                                x: marginL, y: 23, fill: "#0f172a",
+                                "font-family": SERIF_FONT, "font-size": 14, "font-weight": 700
+                            });
+                            titleInline.textContent = (sh.title || "") + (sh.composer ? (" — " + sh.composer) : "");
+                            svg.appendChild(titleInline);
+                        }
+
+                        // Tempo header phía trên hệ khuôn 1 (VD: Andante  ♩ = 72)
+                        const tempoY = isPage ? (headerH + 16) : 23;
+                        const tempoX = isPage ? (marginL + 26) : Math.min(svgW - 140, marginL + 310);
+                        const tempoLabel = sh.tempoText ? (sh.tempoText + "  ") : "";
+                        if (tempoLabel) {
+                            const tt = C.createSvgEl("text", {
+                                x: tempoX, y: tempoY, fill: "#0f172a",
+                                "font-family": SERIF_FONT, "font-size": 12.5, "font-weight": 700
+                            });
+                            tt.textContent = tempoLabel.trim();
+                            svg.appendChild(tt);
+                        }
+                        const metronomeX = tempoX + (tempoLabel ? (tempoLabel.length * 6.8 + 10) : 0);
+                        svg.appendChild(C.createSvgEl("ellipse", {
+                            cx: metronomeX, cy: tempoY - 2, rx: 3.3, ry: 2.3,
+                            transform: `rotate(-20 ${metronomeX} ${tempoY - 2})`, fill: "#0f172a"
+                        }));
+                        svg.appendChild(C.createSvgEl("line", {
+                            x1: metronomeX + 2.9, y1: tempoY - 2, x2: metronomeX + 2.9, y2: tempoY - 14,
+                            stroke: "#0f172a", "stroke-width": 1.15
+                        }));
+                        const bpmEl = C.createSvgEl("text", {
+                            x: metronomeX + 7, y: tempoY, fill: "#0f172a",
+                            "font-family": SERIF_FONT, "font-size": 12, "font-weight": 700
                         });
-                        tt.textContent = tempoLabel.trim();
-                        svg.appendChild(tt);
+                        bpmEl.textContent = "= " + Math.round(sh.bpm || 90);
+                        svg.appendChild(bpmEl);
                     }
-                    const metronomeX = tempoX + (tempoLabel ? (tempoLabel.length * 6.8 + 10) : 0);
-                    // Vẽ nốt đen mini cho chỉ dẫn BPM
-                    svg.appendChild(C.createSvgEl("ellipse", {
-                        cx: metronomeX, cy: tempoY - 2, rx: 3.3, ry: 2.3,
-                        transform: `rotate(-20 ${metronomeX} ${tempoY - 2})`, fill: "#0f172a"
-                    }));
-                    svg.appendChild(C.createSvgEl("line", {
-                        x1: metronomeX + 2.9, y1: tempoY - 2, x2: metronomeX + 2.9, y2: tempoY - 14,
-                        stroke: "#0f172a", "stroke-width": 1.15
-                    }));
-                    const bpmEl = C.createSvgEl("text", {
-                        x: metronomeX + 7, y: tempoY, fill: "#0f172a",
-                        "font-family": SERIF_FONT, "font-size": 12, "font-weight": 700
-                    });
-                    bpmEl.textContent = "= " + Math.round(sh.bpm || 90);
-                    svg.appendChild(bpmEl);
 
                     // --- TÍNH TỌA ĐỘ TỪNG HỆ KHUÔN & TỪNG Ô NHỊP ---
                     const activeStaves = forExport ? ["treble", "bass"] : this.getActiveStaves();
@@ -15224,6 +15913,27 @@
                             });
                         }
 
+                        // 1b. Tô cảnh báo nhẹ các ô nhịp lệch phách (trong chế độ đối chiếu sau quét AI)
+                        if (barWarnings && barWarnings.size) {
+                            sys.items.forEach(it => {
+                                const ml = it.layout;
+                                const wMsg = barWarnings.get(ml.m.number);
+                                if (!wMsg) return;
+                                svg.appendChild(C.createSvgEl("rect", {
+                                    x: ml.x0 + 1, y: sys.yTrebleTop - 16,
+                                    width: Math.max(10, ml.w - 2), height: (sys.yBassBot - sys.yTrebleTop) + 32,
+                                    fill: "rgba(245, 158, 11, 0.12)", stroke: "#f59e0b",
+                                    "stroke-width": 1.1, "stroke-dasharray": "4 2", rx: 4
+                                }));
+                                const wt = C.createSvgEl("text", {
+                                    x: ml.x0 + 5, y: sys.yTrebleTop - 5, fill: "#b45309",
+                                    "font-family": C.FONT_STACK, "font-size": 8.5, "font-weight": 800
+                                });
+                                wt.textContent = "⚠ Ô " + ml.m.number + " lệch phách";
+                                svg.appendChild(wt);
+                            });
+                        }
+
                         // 2. Ngoặc nhọn Piano Curly Brace ({) & vạch dọc nối 2 khuôn đầu hệ
                         drawPianoBrace(svg, sys.leftX - 3, sys.yTrebleTop, sys.yBassBot, "#0f172a");
                         svg.appendChild(C.createSvgEl("line", {
@@ -15377,19 +16087,23 @@
 
                                 // Bản đồ dấu hóa nội ô nhịp (reset đầu mỗi ô)
                                 const measAccMap = new Map();
+                                const hasMultiVoice = evs.some(e => e.voice === 2);
 
-                                // Nhóm các sự kiện cùng startTick thành slots (chords hoặc rests)
+                                // Nhóm các sự kiện cùng (voice, startTick) thành slots (hỗ trợ 2 bè độc lập trên cùng 1 khuôn)
                                 const slotMap = new Map();
                                 evs.forEach(ev => {
-                                    if (!slotMap.has(ev.startTick)) slotMap.set(ev.startTick, []);
-                                    slotMap.get(ev.startTick).push(ev);
+                                    const v = (hasMultiVoice && ev.voice === 2) ? 2 : 1;
+                                    const key = v + "_" + ev.startTick;
+                                    if (!slotMap.has(key)) slotMap.set(key, { voice: v, tick: ev.startTick, list: [] });
+                                    slotMap.get(key).list.push(ev);
                                 });
-                                const sortedTicks = Array.from(slotMap.keys()).sort((a, b) => a - b);
+                                const sortedSlotEntries = Array.from(slotMap.values()).sort((a, b) => a.voice - b.voice || a.tick - b.tick);
 
-                                const slots = sortedTicks.map(t => {
+                                const slots = sortedSlotEntries.map(entry => {
+                                    const t = entry.tick;
                                     const frac = (t - m.startTick) / Math.max(1, m.barTicks);
                                     const cx = ml.contentX0 + frac * (ml.contentX1 - ml.contentX0);
-                                    const list = slotMap.get(t);
+                                    const list = entry.list;
                                     const notes = list.filter(e => !e.isRest && e.midi !== null);
                                     const rests = list.filter(e => e.isRest || e.midi === null);
                                     const activeClef = getClefAt(sk, t);
@@ -15405,6 +16119,7 @@
                                     const maxDur = spelledNotes.length ? Math.max(...spelledNotes.map(n => n.ev.durTicks)) : minDur;
                                     const isBeamable = spelledNotes.length > 0 && maxDur <= 9; // móc kép (3), móc đơn (6), móc đơn chấm (9)
                                     return {
+                                        voice: entry.voice,
                                         tick: t,
                                         tickInBar: t - m.startTick,
                                         cx,
@@ -15414,22 +16129,20 @@
                                         maxDur,
                                         isBeamable,
                                         beamGroup: null,
-                                        stemDir: 0
+                                        stemDir: hasMultiVoice ? (entry.voice === 2 ? 1 : -1) : 0
                                     };
                                 });
 
-                                // --- CHIA CHÙM NỐI ĐUÔI (BEAM GROUPS) ---
-                                // Với 4/4 hoặc C: nếu nửa ô nhịp toàn móc đơn thì nối chùm 4 nốt (VD: bass arpeggio Mariage d'Amour!), còn có móc kép thì nối theo từng phách (12 ticks)
+                                // --- CHIA CHÙM NỐI ĐUÔI (BEAM GROUPS — TÁCH ĐỘC LẬP THEO BÈ KHI CÓ 2 BÈ) ---
                                 const useHalfBarForEighths = (m.timeSig === "4/4" || m.timeSig === "C");
                                 const beamUnit = (slot) => {
                                     if (useHalfBarForEighths && slot.minDur === 6) {
-                                        // Kiểm tra nửa ô này có móc kép không
                                         const halfIdx = Math.floor(slot.tickInBar / 24);
-                                        const has16thInHalf = slots.some(s => Math.floor(s.tickInBar / 24) === halfIdx && s.isBeamable && s.minDur <= 3);
-                                        return has16thInHalf ? Math.floor(slot.tickInBar / 12) : (100 + halfIdx);
+                                        const has16thInHalf = slots.some(s => s.voice === slot.voice && Math.floor(s.tickInBar / 24) === halfIdx && s.isBeamable && s.minDur <= 3);
+                                        return (slot.voice * 1000) + (has16thInHalf ? Math.floor(slot.tickInBar / 12) : (100 + halfIdx));
                                     }
                                     const grpTicks = (m.tsSpec && m.tsSpec.beamGroupTicks) || 12;
-                                    return Math.floor(slot.tickInBar / grpTicks);
+                                    return (slot.voice * 1000) + Math.floor(slot.tickInBar / grpTicks);
                                 };
 
                                 const beamGroups = [];
@@ -15450,17 +16163,32 @@
                                 });
                                 if (curGrp && curGrp.length >= 2) beamGroups.push(curGrp);
 
-                                // Gán hướng đuôi đồng nhất cho từng beam group
+                                // Gán hướng đuôi đồng nhất cho từng beam group (tôn trọng hướng bè 1 lên / bè 2 xuống khi đa bè)
                                 beamGroups.forEach(grp => {
-                                    let minRel = Infinity, maxRel = -Infinity;
-                                    grp.forEach(sl => sl.spelledNotes.forEach(n => {
-                                        if (n.rel < minRel) minRel = n.rel;
-                                        if (n.rel > maxRel) maxRel = n.rel;
-                                    }));
-                                    const dir = (maxRel - 4) > (4 - minRel) ? 1 : -1;
+                                    let dir;
+                                    if (hasMultiVoice) {
+                                        dir = grp[0].voice === 2 ? 1 : -1;
+                                    } else {
+                                        let minRel = Infinity, maxRel = -Infinity;
+                                        grp.forEach(sl => sl.spelledNotes.forEach(n => {
+                                            if (n.rel < minRel) minRel = n.rel;
+                                            if (n.rel > maxRel) maxRel = n.rel;
+                                        }));
+                                        dir = (maxRel - 4) > (4 - minRel) ? 1 : -1;
+                                    }
                                     grp.stemDir = dir;
                                     grp.forEach(sl => { sl.beamGroup = grp; sl.stemDir = dir; });
                                 });
+
+                                // Ghi nhận các bậc diatonic của Bè 1 theo tick để Bè 2 tránh đè đầu nốt nếu trùng cao độ/quãng 2
+                                const v1RelsByTick = new Map();
+                                if (hasMultiVoice) {
+                                    slots.forEach(sl => {
+                                        if (sl.voice !== 1) return;
+                                        if (!v1RelsByTick.has(sl.tick)) v1RelsByTick.set(sl.tick, []);
+                                        sl.spelledNotes.forEach(n => v1RelsByTick.get(sl.tick).push(n.rel));
+                                    });
+                                }
 
                                 // --- VẼ TỪNG SLOT (DẤU LẶNG + ĐẦU NỐT + DÒNG KẺ PHỤ + DẤU HÓA + DIỄN TẤU) ---
                                 slots.forEach(sl => {
@@ -15471,11 +16199,14 @@
                                         const rx = (ev.durTicks >= m.barTicks && sl.tickInBar === 0 && slots.length === 1)
                                             ? ((ml.contentX0 + ml.contentX1) / 2)
                                             : sl.cx;
+                                        const yForRest = hasMultiVoice
+                                            ? ((r) => yForS(r + (sl.voice === 2 ? -2.2 : 2.2)))
+                                            : yForS;
                                         const gR = C.createSvgEl("g", { class: (!forExport && this.studioMode === "edit") ? "studio-note-hit" : "" });
                                         if (isSel) {
-                                            gR.appendChild(C.createSvgEl("circle", { cx: rx, cy: yForS(4), r: 10, fill: "rgba(2,132,199,0.12)", stroke: "#f59e0b", "stroke-width": 1.6 }));
+                                            gR.appendChild(C.createSvgEl("circle", { cx: rx, cy: yForRest(4), r: 10, fill: "rgba(2,132,199,0.12)", stroke: "#f59e0b", "stroke-width": 1.6 }));
                                         }
-                                        drawEngravedRest(gR, rx, yForS, ls, ev.durTicks, m.barTicks, col);
+                                        drawEngravedRest(gR, rx, yForRest, ls, ev.durTicks, m.barTicks, col);
                                         if (!forExport && this.studioMode === "edit") {
                                             gR.addEventListener("click", () => { this.selStaff = sk; this.selEventId = ev.id; this.render(); });
                                         }
@@ -15484,19 +16215,22 @@
 
                                     if (!sl.spelledNotes.length) return;
 
-                                    // 2) Xác định hướng đuôi & chống đè đầu nốt quãng 2 cho hợp âm
+                                    // 2) Xác định hướng đuôi & chống đè đầu nốt quãng 2 cho hợp âm / đa bè
                                     const notes = sl.spelledNotes;
                                     const lowN = notes[0], highN = notes[notes.length - 1];
                                     const stemDir = sl.stemDir || (((lowN.rel + highN.rel) / 2 >= 4) ? 1 : -1);
                                     sl.stemDir = stemDir;
 
                                     const headRx = 5.3, headRy = 3.85;
-                                    // Offset đầu nốt nếu 2 nốt cách nhau 1 bậc (quãng 2)
+                                    const v1Rels = (hasMultiVoice && sl.voice === 2) ? (v1RelsByTick.get(sl.tick) || []) : null;
+                                    const v2Clash = v1Rels && notes.some(n => v1Rels.some(r => Math.abs(r - n.rel) <= 1));
+                                    const voiceShiftX = v2Clash ? (headRx * 1.92) : 0;
+
                                     let prevOffset = false;
                                     notes.forEach((n, idx) => {
-                                        n.xOff = 0;
+                                        n.xOff = voiceShiftX;
                                         if (idx > 0 && (n.rel - notes[idx - 1].rel) <= 1 && !prevOffset) {
-                                            n.xOff = stemDir === -1 ? (headRx * 1.92) : (-headRx * 1.92);
+                                            n.xOff += stemDir === -1 ? (headRx * 1.92) : (-headRx * 1.92);
                                             prevOffset = true;
                                         } else {
                                             prevOffset = false;
@@ -16102,6 +16836,83 @@
                     host.appendChild(svg);
                 },
 
+                // Vẽ bảng Đối chiếu Ảnh gốc từng hệ khuôn ngay phía trên Bản nhạc điện tử vừa vẽ lại
+                renderDraftCompareView() {
+                    const host = document.getElementById("draftCompareHost");
+                    if (!host || !this.draftSheet || !this.draftShowCompare) return;
+                    host.innerHTML = "";
+                    const diag = this.draftDiagnostics;
+                    const slices = (diag && Array.isArray(diag.slicePreviews)) ? diag.slicePreviews : [];
+                    const warnMap = new Map();
+                    if (diag && Array.isArray(diag.barWarnings)) {
+                        diag.barWarnings.forEach(w => { if (w && w.barNumber) warnMap.set(w.barNumber, w.message); });
+                    }
+
+                    if (slices.length > 0) {
+                        slices.forEach((sl, idx) => {
+                            const strip = document.createElement("div");
+                            strip.className = "scan-compare-strip";
+
+                            const head = document.createElement("div");
+                            head.className = "scan-compare-label";
+                            const hasW = Array.isArray(sl.warnings) && sl.warnings.length > 0;
+                            const modeTag = sl.effectiveMode === "photo"
+                                ? ("Ảnh chụp" + (sl.deskewDeg ? (" • đã cân " + sl.deskewDeg + "°") : ""))
+                                : "PNG gốc nét";
+                            head.innerHTML = `
+                                <span>Hệ ${idx + 1} (Ô nhịp ${sl.startBar}–${sl.endBar}) • <span style="font-weight:600;color:#64748b;">${this.escHtml(modeTag)}</span></span>
+                                ${hasW
+                                    ? `<span style="color:#b45309;background:#fef3c7;padding:1px 7px;border-radius:999px;font-size:10.5px;">⚠ ${sl.warnings.length} ô lệch phách</span>`
+                                    : `<span style="color:#15803d;background:#dcfce7;padding:1px 7px;border-radius:999px;font-size:10.5px;">✓ Đủ phách</span>`}
+                            `;
+                            strip.appendChild(head);
+
+                            if (sl.previewUrl) {
+                                const imgEl = document.createElement("img");
+                                imgEl.className = "scan-compare-orig";
+                                imgEl.src = sl.previewUrl;
+                                imgEl.alt = "Ảnh gốc hệ " + (idx + 1);
+                                strip.appendChild(imgEl);
+                            }
+
+                            const svgWrap = document.createElement("div");
+                            svgWrap.className = "scan-compare-svg-wrap";
+                            const built = this.buildEngravedSheetSvg({
+                                sheet: this.draftSheet,
+                                barRange: [sl.startBar, sl.endBar],
+                                hideHeader: true,
+                                forcePage: true,
+                                forExport: true,
+                                zoom: 0.92,
+                                barWarnings: warnMap
+                            });
+                            if (built && built.svg) {
+                                built.svg.style.width = "100%";
+                                built.svg.style.height = "auto";
+                                svgWrap.appendChild(built.svg);
+                            }
+                            strip.appendChild(svgWrap);
+                            host.appendChild(strip);
+                        });
+                    } else {
+                        const svgWrap = document.createElement("div");
+                        svgWrap.className = "scan-compare-svg-wrap";
+                        const built = this.buildEngravedSheetSvg({
+                            sheet: this.draftSheet,
+                            forcePage: true,
+                            forExport: true,
+                            zoom: 0.92,
+                            barWarnings: warnMap
+                        });
+                        if (built && built.svg) {
+                            built.svg.style.width = "100%";
+                            built.svg.style.height = "auto";
+                            svgWrap.appendChild(built.svg);
+                        }
+                        host.appendChild(svgWrap);
+                    }
+                },
+
                 // =============================================================
                 // 5B. ÔN TẬP & LUYỆN RIÊNG TỪNG BÀI NHẠC (TẠI CHỖ, KHÔNG NHẢY TAB)
                 // =============================================================
@@ -16562,7 +17373,10 @@
                     root.innerHTML = html;
                     this.bindDomEvents(root);
 
-                    if (this.subView === "scanner" && this.draftSheet) this.renderDraftPreviewPicker();
+                    if (this.subView === "scanner" && this.draftSheet) {
+                        this.renderDraftPreviewPicker();
+                        if (this.draftShowCompare) this.renderDraftCompareView();
+                    }
                     if (this.subView === "practice" && this.practiceSheet && this.practiceTab === "notes") this.renderPracticeNotePreview();
                     if (this.subView === "studio" && this.currentSheet) {
                         this.renderStudioSvgOnly();
@@ -16645,6 +17459,8 @@
                     const esc = (s) => this.escHtml(s);
                     const hasSavedKey = Boolean(window.MiraCore && window.MiraCore.getGeminiKey());
                     const elapsedSec = this.scanBusy && this.scanStartedAt ? Math.max(0, Math.floor((Date.now() - this.scanStartedAt) / 1000)) : 0;
+                    const diag = this.draftDiagnostics;
+                    const warnCount = (diag && Array.isArray(diag.barWarnings)) ? diag.barWarnings.length : 0;
                     return `
                         <div class="setup-grid">
                             <!-- CỘT TRÁI: TẢI FILE NHẠC / ẢNH / PDF / DÁN ẢNH -->
@@ -16657,8 +17473,8 @@
                                     <div style="font-size:24px;margin-bottom:3px;">📂</div>
                                     <div style="font-size:13px;font-weight:800;color:#0369a1;">Chạm chọn file, kéo thả hoặc nhấn <strong>Ctrl+V</strong> để dán ảnh chụp sheet</div>
                                     <div style="font-size:11px;color:#475569;margin-top:4px;">
-                                        • <strong>Chạy Offline 100% (không cần API Key):</strong> <code>.musicxml</code>, <code>.xml</code>, <code>.mxl</code>, <code>.mid</code>, <code>.midi</code><br>
-                                        • <strong>Quét AI (Gemini Vision):</strong> 1 hoặc nhiều ảnh <code>JPG/PNG</code> (chọn file hoặc dán trực tiếp) hoặc file <code>PDF</code>
+                                        • <strong>Chính xác tuyệt đối Offline (không cần API Key):</strong> <code>.musicxml</code>, <code>.xml</code>, <code>.mxl</code>, <code>.mid</code>, <code>.midi</code><br>
+                                        • <strong>Quét AI độ nét cao (PNG Lossless + tự tách trang PDF):</strong> 1 hoặc nhiều ảnh <code>JPG/PNG</code> hoặc file <code>PDF</code>
                                     </div>
                                     <input type="file" id="sheetFileInput" multiple accept=".jpg,.jpeg,.png,.webp,.pdf,.musicxml,.xml,.mxl,.mid,.midi" class="hidden">
                                 </div>
@@ -16686,6 +17502,19 @@
                                     </div>
                                 ` : ""}
 
+                                <!-- TÙY CHỌN TĂNG ĐỘ CHÍNH XÁC QUÉT OMR -->
+                                <div style="border-top:1px solid var(--border);padding-top:10px;display:flex;flex-direction:column;gap:7px;">
+                                    <span class="field-label">Tối ưu ảnh &amp; kiểm tra độ chính xác trước khi quét</span>
+                                    <div class="pill-row">
+                                        <button type="button" class="opt-btn ${this.scanImageMode === "auto" ? "selected" : ""}" data-scanmode="auto" style="padding:4px 9px;font-size:11px;" title="Tự nhận diện ảnh chụp giấy hay ảnh số/PDF">Tự động nhận diện</button>
+                                        <button type="button" class="opt-btn ${this.scanImageMode === "digital" ? "selected-blue" : ""}" data-scanmode="digital" style="padding:4px 9px;font-size:11px;" title="Giữ nguyên nét gốc PNG không làm dày nét (tốt nhất cho PDF và ảnh chụp màn hình)">Ảnh số &amp; PDF (giữ nét gốc)</button>
+                                        <button type="button" class="opt-btn ${this.scanImageMode === "photo" ? "selected-amber" : ""}" data-scanmode="photo" style="padding:4px 9px;font-size:11px;" title="Tự xoay cân thẳng góc nghiêng và khử bóng đổ nền giấy">Ảnh chụp giấy (cân thẳng &amp; khử bóng)</button>
+                                    </div>
+                                    <div class="pill-row">
+                                        <button type="button" id="btnScanPass2" class="opt-btn ${this.scanVerifyPass2 ? "selected-indigo" : ""}" style="padding:4px 10px;font-size:11px;" title="Tự cộng kiểm tra tổng phách từng ô nhịp; ô nào thừa/thiếu phách sẽ tự quét đối chiếu vòng 2 để sửa">Kiểm tra phách &amp; tự quét lại vòng 2 (Khuyên dùng)</button>
+                                    </div>
+                                </div>
+
                                 <div style="border-top:1px solid var(--border);padding-top:10px;display:flex;flex-direction:column;gap:8px;">
                                     <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
                                         <span class="field-label">Gemini API Key cá nhân (ẩn hoàn toàn — chỉ dùng khi quét Ảnh / PDF)</span>
@@ -16697,7 +17526,7 @@
                                         ${hasSavedKey ? `<button type="button" id="btnClearGeminiKey" class="opt-btn" style="flex-shrink:0;color:#b91c1c;">Xóa</button>` : ""}
                                     </div>
                                     <div style="font-size:11px;color:#475569;background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:6px 9px;line-height:1.45;">
-                                        🤖 <strong>Quét chất lượng cao nhất &amp; chạy nền (không timeout):</strong> Tự dò model mạnh nhất có trong gói API Key của bạn để đọc trọn vẹn chi tiết. Bạn có thể tự do chuyển sang tab khác tập đàn trong lúc AI chạy nền, hoặc bấm <strong>⚡ Ép chạy nhanh hơn</strong> bất cứ lúc nào.
+                                        🤖 <strong>Quét chuẩn khắc nhạc (PNG Lossless • Độ phân giải cao • Đa bè 2 giọng/tay):</strong> Tự chọn model mạnh nhất trong gói API Key, cắt từng hệ khuôn, kiểm tra tổng phách từng ô nhịp và tự đối chiếu lại vòng 2 nếu lệch phách.
                                     </div>
                                     <div style="display:flex;gap:6px;flex-wrap:wrap;">
                                         <button type="button" id="btnRunGeminiScan" class="btn-start-big" style="flex:1;background:linear-gradient(135deg,#0284c7,#2563eb);" ${(!this.stagedFiles.length || this.scanBusy) ? "disabled" : ""}>
@@ -16715,22 +17544,36 @@
                                 </div>
                             </div>
 
-                            <!-- CỘT PHẢI: XEM TRƯỚC & CHỈNH SỬA NHANH BỘ ĐỀ -->
+                            <!-- CỘT PHẢI: XEM TRƯỚC, ĐỐI CHIẾU & LƯU BỘ ĐỀ -->
                             <div class="card">
                                 <div class="card-title">
-                                    <span>2. Xem trước, Chỉnh sửa nhanh &amp; Lưu Bộ đề</span>
+                                    <span>2. Xem trước, Đối chiếu &amp; Lưu Bộ đề</span>
                                     ${this.draftSheet ? `
                                         <div class="pill-row">
-                                            <button type="button" id="btnDraftUndo" class="opt-btn" style="padding:3px 8px;font-size:11px;" ${this.draftUndoStack.length ? "" : "disabled"} title="Hoàn tác chỉnh sửa xem trước (Ctrl+Z)">↩ Undo</button>
-                                            <button type="button" id="btnDraftRedo" class="opt-btn" style="padding:3px 8px;font-size:11px;" ${this.draftRedoStack.length ? "" : "disabled"} title="Làm lại chỉnh sửa xem trước (Ctrl+Y)">↪ Redo</button>
+                                            <button type="button" id="btnDraftCompareToggle" class="opt-btn ${this.draftShowCompare ? "selected-blue" : ""}" style="padding:3px 8px;font-size:11px;" title="Hiện/ẩn khung đối chiếu từng hệ ảnh gốc với bản vẽ lại">Đối chiếu ảnh gốc</button>
+                                            <button type="button" id="btnDraftUndo" class="opt-btn" style="padding:3px 8px;font-size:11px;" ${this.draftUndoStack.length ? "" : "disabled"} title="Hoàn tác chỉnh sửa xem trước (Ctrl+Z)">↩ Hoàn tác</button>
+                                            <button type="button" id="btnDraftRedo" class="opt-btn" style="padding:3px 8px;font-size:11px;" ${this.draftRedoStack.length ? "" : "disabled"} title="Làm lại chỉnh sửa xem trước (Ctrl+Y)">↪ Làm lại</button>
                                         </div>
                                     ` : ""}
                                 </div>
                                 ${!this.draftSheet ? `
                                     <div style="padding:26px 12px;text-align:center;color:#64748b;font-size:12.5px;line-height:1.6;">
-                                        Tải lên file <strong>.musicxml / .mxl / .mid</strong> (nhận tức thì) hoặc quét <strong>Ảnh / PDF</strong> bên trái để xem trước tập nốt &amp; ký hiệu tại đây.
+                                        Tải lên file <strong>.musicxml / .mxl / .mid</strong> (chính xác tuyệt đối) hoặc quét <strong>Ảnh / PDF</strong> bên trái để đối chiếu ảnh gốc, xem trước tập nốt &amp; ký hiệu tại đây.
                                     </div>
                                 ` : `
+                                    ${diag && diag.totalBars > 0 ? `
+                                        <div class="scan-diag-bar ${warnCount ? "has-warn" : ""}">
+                                            <span>
+                                                ${warnCount === 0
+                                                    ? `✅ Khớp chuẩn ${diag.perfectBars}/${diag.totalBars} ô nhịp đủ phách!`
+                                                    : `⚠ ${diag.perfectBars}/${diag.totalBars} ô nhịp đủ phách • Cần xem lại ${warnCount} ô: ${diag.barWarnings.map(w => "#" + w.barNumber).join(", ")}`}
+                                            </span>
+                                            <span style="font-size:10.5px;opacity:0.9;">
+                                                ${diag.pass2Fixes > 0 ? ("🔎 Vòng 2 đã tự sửa " + diag.pass2Fixes + " ô • ") : ""}${diag.usedHighMediaRes ? "Độ phân giải cao" : "Chuẩn"}
+                                            </span>
+                                        </div>
+                                    ` : ""}
+
                                     <div style="display:grid;grid-template-columns:1.6fr 0.8fr 0.8fr;gap:8px;">
                                         <div class="field-row">
                                             <span class="field-label">Tên bài nhạc / Bộ đề</span>
@@ -16748,8 +17591,17 @@
                                         </div>
                                     </div>
 
+                                    ${this.draftShowCompare ? `
+                                        <div class="scan-compare-box">
+                                            <div style="font-size:11.5px;font-weight:800;color:#0f172a;">
+                                                👁 Đối chiếu trực tiếp: Ảnh gốc từng hệ (trên) vs Bản vẽ điện tử (dưới)
+                                            </div>
+                                            <div id="draftCompareHost" style="display:flex;flex-direction:column;gap:10px;max-height:460px;overflow-y:auto;"></div>
+                                        </div>
+                                    ` : ""}
+
                                     <div class="preview-box">
-                                        <span style="font-size:11.5px;font-weight:800;color:#0f766e;">🎯 Xem trước tập nốt đã quét (chạm nốt để bỏ/giữ nốt nhận nhầm):</span>
+                                        <span style="font-size:11.5px;font-weight:800;color:#0f766e;">🎯 Tập nốt đã quét (chạm nốt để bỏ/giữ nốt nhận nhầm):</span>
                                         <div id="draftPickerSvgHost" class="preview-svg-wrap"></div>
                                     </div>
 
@@ -17218,6 +18070,7 @@
                                 if (lower.endsWith(".musicxml") || lower.endsWith(".xml")) {
                                     const txt = await f.text();
                                     this.draftSheet = parseMusicXmlText(txt, f.name);
+                                    this.draftDiagnostics = null;
                                     this.draftExcludedKeys.clear();
                                     this.draftUndoStack = [];
                                     this.draftRedoStack = [];
@@ -17226,6 +18079,7 @@
                                 } else if (lower.endsWith(".mxl")) {
                                     const buf = await f.arrayBuffer();
                                     this.draftSheet = await parseMxlArrayBuffer(buf, f.name);
+                                    this.draftDiagnostics = null;
                                     this.draftExcludedKeys.clear();
                                     this.draftUndoStack = [];
                                     this.draftRedoStack = [];
@@ -17234,20 +18088,37 @@
                                 } else if (lower.endsWith(".mid") || lower.endsWith(".midi")) {
                                     const buf = await f.arrayBuffer();
                                     this.draftSheet = parseMidiFileBuffer(buf, f.name);
+                                    this.draftDiagnostics = null;
                                     this.draftExcludedKeys.clear();
                                     this.draftUndoStack = [];
                                     this.draftRedoStack = [];
                                     this.scanStatus = "✅ Đã đọc file MIDI (.mid) thành công (" + this.draftSheet.bars + " ô nhịp)!";
                                     C.showToast("Đã nhập file MIDI: " + this.draftSheet.title);
                                 } else if (lower.endsWith(".pdf") || mime === "application/pdf") {
-                                    const pg = await readFileAsBase64(f);
-                                    this.stagedFiles.push(pg);
-                                    this.scanStatus = "📑 Đã nạp PDF '" + (f.name || "sheet.pdf") + "'. Bấm Quét để phân tích toàn bộ các trang.";
+                                    this.scanStatus = "📑 Đang tách file PDF '" + (f.name || "sheet.pdf") + "' sang ảnh PNG độ nét cao...";
+                                    this.renderScannerIfVisible();
+                                    try {
+                                        const pngPages = await renderPdfFileToPngPages(f, (st) => {
+                                            this.scanStatus = st;
+                                            const sb = document.getElementById("scanStatusBox");
+                                            if (sb) sb.textContent = st;
+                                        });
+                                        if (pngPages.length) {
+                                            this.stagedFiles.push(...pngPages);
+                                            this.scanStatus = "📑 Đã tách PDF thành " + pngPages.length + " trang ảnh PNG siêu nét (có thể xóa riêng từng trang trước khi quét).";
+                                        } else {
+                                            throw new Error("PDF trống");
+                                        }
+                                    } catch (_) {
+                                        const pg = await readFileAsBase64(f);
+                                        this.stagedFiles.push(pg);
+                                        this.scanStatus = "📑 Đã nạp PDF '" + (f.name || "sheet.pdf") + "' (chế độ dự phòng). Bấm Quét để phân tích.";
+                                    }
                                 } else if (/\.(jpg|jpeg|png|webp|bmp|gif)$/i.test(lower) || mime.startsWith("image/")) {
                                     const imgFile = f.name ? f : new File([f], "anh-dan-" + (this.stagedFiles.length + 1) + ".png", { type: f.type || "image/png" });
                                     const pg = await resizeImageToJpegBase64(imgFile);
                                     this.stagedFiles.push(pg);
-                                    this.scanStatus = "🖼 Đã nạp " + this.stagedFiles.length + " ảnh trang nhạc. Nhấn nút Quét bằng Gemini AI.";
+                                    this.scanStatus = "🖼 Đã nạp " + this.stagedFiles.length + " ảnh trang nhạc (PNG không nén mất mát). Nhấn nút Quét bằng Gemini AI.";
                                 } else {
                                     C.showToast("Định dạng chưa hỗ trợ: " + (f.name || mime));
                                 }
@@ -17267,6 +18138,19 @@
                         dz.addEventListener("drop", e => { e.preventDefault(); dz.classList.remove("dragover"); handleFiles(e.dataTransfer.files); });
                         finp.addEventListener("change", e => { handleFiles(e.target.files); e.target.value = ""; });
                     }
+
+                    root.querySelectorAll("button[data-scanmode]").forEach(b => b.addEventListener("click", () => {
+                        const m = b.getAttribute("data-scanmode");
+                        if (m === "auto" || m === "digital" || m === "photo") {
+                            this.scanImageMode = m;
+                            this.render();
+                        }
+                    }));
+                    const bScanP2 = root.querySelector("#btnScanPass2");
+                    if (bScanP2) bScanP2.addEventListener("click", () => {
+                        this.scanVerifyPass2 = !this.scanVerifyPass2;
+                        this.render();
+                    });
 
                     const bPaste = root.querySelector("#btnPasteImage");
                     if (bPaste) bPaste.addEventListener("click", async () => {
@@ -17385,7 +18269,9 @@
                         }, 1000);
                         this.renderScannerIfVisible();
                         try {
-                            const { sheet: result, modelUsed } = await scanPagesWithGeminiAuto(pagesToScan, key, {
+                            const { sheet: result, modelUsed, diagnostics } = await scanPagesWithGeminiAuto(pagesToScan, key, {
+                                imageMode: this.scanImageMode,
+                                verifyPass2: this.scanVerifyPass2,
                                 onStatus: (msg) => {
                                     this.scanStatus = msg;
                                     this.renderScannerIfVisible();
@@ -17394,19 +18280,24 @@
                                     this.scanActiveModel = (sliceTag ? (sliceTag + " • ") : "") + tier.id;
                                     this.scanActiveFast = tier.speed === "fastest" || idx >= total - 1;
                                     const prefix = fallbackNote ? fallbackNote : "⏳ ";
-                                    this.scanStatus = prefix + "Đang cắt & đọc nét " + (sliceTag || (pagesToScan.length + " trang")) + " bằng " + tier.label + " (bậc " + (idx + 1) + "/" + total + " • chạy nền không timeout)...";
+                                    this.scanStatus = prefix + "Đang đọc nét cao " + (sliceTag || (pagesToScan.length + " trang")) + " bằng " + tier.label + " (bậc " + (idx + 1) + "/" + total + ")...";
                                     this.renderScannerIfVisible();
                                 },
                                 onController: (ctrl) => { this.scanAbortCtrl = ctrl; }
                             });
                             this.draftSheet = result;
+                            this.draftDiagnostics = diagnostics || null;
+                            this.draftShowCompare = true;
                             this.draftExcludedKeys.clear();
                             this.draftUndoStack = [];
                             this.draftRedoStack = [];
                             this.scanActiveModel = modelUsed;
                             this.scanBgResultTitle = result.title || "Bản nhạc mới";
                             this.scanBgState = "done";
-                            this.scanStatus = "✅ Quét thành công bằng " + modelUsed + "! Hãy xem trước, chạm bỏ nốt nhận nhầm nếu có rồi Lưu thành Bộ đề.";
+                            const diagNote = diagnostics && diagnostics.totalBars
+                                ? (" • Khớp phách " + diagnostics.perfectBars + "/" + diagnostics.totalBars + " ô" + (diagnostics.pass2Fixes ? (" (vòng 2 sửa " + diagnostics.pass2Fixes + " ô)") : ""))
+                                : "";
+                            this.scanStatus = "✅ Quét xong bằng " + modelUsed + diagNote + "! Đối chiếu ảnh gốc bên phải rồi Lưu thành Bộ đề.";
                             C.showToast("✅ Quét sheet xong: " + this.scanBgResultTitle + " (" + modelUsed + ")!");
                         } catch (err) {
                             const msg = err && err.message ? err.message : "Lỗi gọi Gemini Vision.";
@@ -17423,6 +18314,11 @@
 
                     // Draft preview quick-edit events
                     if (this.draftSheet) {
+                        const bCmp = root.querySelector("#btnDraftCompareToggle");
+                        if (bCmp) bCmp.addEventListener("click", () => {
+                            this.draftShowCompare = !this.draftShowCompare;
+                            this.render();
+                        });
                         const bDUndo = root.querySelector("#btnDraftUndo");
                         if (bDUndo) bDUndo.addEventListener("click", () => this.undoDraft());
                         const bDRedo = root.querySelector("#btnDraftRedo");
