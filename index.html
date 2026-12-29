@@ -3957,8 +3957,8 @@
 
                                 <div class="slider-box">
                                     <span class="group-label">Khoảng cách khuôn</span>
-                                    <input type="range" id="gapSlider" class="ctrl-slider" min="-100" max="120" step="2" value="28">
-                                    <span id="gapVal" class="slider-val">28px</span>
+                                    <input type="range" id="gapSlider" class="ctrl-slider" min="-100" max="120" step="2" value="0">
+                                    <span id="gapVal" class="slider-val">0px</span>
                                 </div>
 
                                 <button type="button" id="btnMainNums" class="btn chip on-main" title="Hiện số thứ tự 5 dòng chính (1–5)">Số dòng chính</button>
@@ -4848,6 +4848,7 @@
             const STORAGE_STATS = "mira_piano_stats_v1";
             const STORAGE_OVERRIDES = "mira_piano_overrides_v1";
             const STORAGE_PREFS = "mira_piano_prefs_v1";
+            const STORAGE_UI_PREFS = "mira_piano_ui_prefs_v1";
             const STORAGE_RHYTHM_STATS = "mira_piano_rhythm_stats_v1";
             const STORAGE_SYMBOL_STATS = "mira_piano_symbol_stats_v1";
             const STORAGE_SHEETS = "mira_piano_sheets_v1";
@@ -4923,7 +4924,7 @@
                 sizeMode: "fit",
                 ledgerLimit: "3",
                 ledgerStyle: "compact",
-                staffGap: 28,
+                staffGap: 0,
                 showMainNums: true,
                 showLedgerNums: true,
                 showInlineNums: true,
@@ -4936,6 +4937,13 @@
                 selectedMidi: null,
                 selectedStaffKey: "treble"
             };
+
+            // Tùy chỉnh giao diện tự động lưu (Main Bản đồ nốt + Sheet Studio)
+            let uiPrefs = {
+                main: {},
+                studio: {}
+            };
+            let _uiPrefsHydrating = false;
 
             // Dữ liệu bền vững (localStorage + Firebase)
             let pianoStats = {};
@@ -5325,6 +5333,87 @@
                 if (!["wittner", "woodblock", "rimstick"].includes(testPrefs.metronomeKit)) testPrefs.metronomeKit = "wittner";
             }
 
+            const MAIN_UI_KEYS = [
+                "distMode", "noteMode", "accidental", "sizeMode", "ledgerLimit",
+                "ledgerStyle", "staffGap", "showMainNums", "showLedgerNums",
+                "showInlineNums", "showGuides", "hoverReveal", "heatmapMode",
+                "zoom", "zoomPreset"
+            ];
+
+            function snapshotMainUi() {
+                const out = {};
+                MAIN_UI_KEYS.forEach(k => { out[k] = state[k]; });
+                return out;
+            }
+
+            function applyMainUiPrefs(m) {
+                if (!m || typeof m !== "object") return;
+                _uiPrefsHydrating = true;
+                try {
+                    if (["hide", "gray", "normal"].includes(m.distMode)) state.distMode = m.distMode;
+                    if (["all", "natural"].includes(m.noteMode)) state.noteMode = m.noteMode;
+                    if (["sharp", "flat", "both"].includes(m.accidental)) state.accidental = m.accidental;
+                    if (["fit", "natural"].includes(m.sizeMode)) state.sizeMode = m.sizeMode;
+                    if (["1", "2", "3", "4", "5", "all"].includes(String(m.ledgerLimit))) state.ledgerLimit = String(m.ledgerLimit);
+                    if (["compact", "spread"].includes(m.ledgerStyle)) state.ledgerStyle = m.ledgerStyle;
+                    if (typeof m.staffGap === "number" && Number.isFinite(m.staffGap)) {
+                        state.staffGap = Math.max(-100, Math.min(120, Math.round(m.staffGap)));
+                    }
+                    ["showMainNums", "showLedgerNums", "showInlineNums", "showGuides", "hoverReveal", "heatmapMode"].forEach(k => {
+                        if (typeof m[k] === "boolean") state[k] = m[k];
+                    });
+                    if (typeof m.zoom === "number" && Number.isFinite(m.zoom)) {
+                        state.zoom = Math.max(0.4, Math.min(3.0, m.zoom));
+                    }
+                    if (["fitPage", "fitWidth", "100", "custom"].includes(m.zoomPreset)) state.zoomPreset = m.zoomPreset;
+                } finally {
+                    _uiPrefsHydrating = false;
+                }
+            }
+
+            function mergeUiPrefs(p) {
+                if (!p || typeof p !== "object") return;
+                if (p.main && typeof p.main === "object") {
+                    uiPrefs.main = Object.assign({}, uiPrefs.main, p.main);
+                    applyMainUiPrefs(uiPrefs.main);
+                }
+                if (p.studio && typeof p.studio === "object") {
+                    uiPrefs.studio = Object.assign({}, uiPrefs.studio, p.studio);
+                }
+            }
+
+            let _uiCloudTimer = null;
+            function persistUiPrefs(triggerCloud = true) {
+                if (_uiPrefsHydrating) return;
+                try {
+                    localStorage.setItem(STORAGE_UI_PREFS, JSON.stringify(uiPrefs));
+                } catch (_) {}
+                if (triggerCloud) {
+                    clearTimeout(_uiCloudTimer);
+                    _uiCloudTimer = setTimeout(() => {
+                        saveLocalData(true, false);
+                    }, 900);
+                }
+            }
+
+            function saveMainUiPrefs(triggerCloud = true) {
+                if (_uiPrefsHydrating) return;
+                uiPrefs.main = snapshotMainUi();
+                persistUiPrefs(triggerCloud);
+            }
+
+            window.MiraUiPrefs = {
+                getStudio: () => Object.assign({}, uiPrefs.studio || {}),
+                saveStudio: (patch, triggerCloud = true) => {
+                    if (!patch || typeof patch !== "object") return;
+                    const prevStr = JSON.stringify(uiPrefs.studio || {});
+                    uiPrefs.studio = Object.assign({}, uiPrefs.studio || {}, patch);
+                    if (JSON.stringify(uiPrefs.studio) === prevStr) return;
+                    persistUiPrefs(triggerCloud);
+                },
+                saveMain: saveMainUiPrefs
+            };
+
             function loadLocalData() {
                 try {
                     const s = localStorage.getItem(STORAGE_STATS);
@@ -5359,6 +5448,10 @@
                     const p = localStorage.getItem(STORAGE_PREFS);
                     if (p) mergePrefs(JSON.parse(p));
                 } catch (_) {}
+                try {
+                    const u = localStorage.getItem(STORAGE_UI_PREFS);
+                    if (u) mergeUiPrefs(JSON.parse(u));
+                } catch (_) {}
             }
 
             function saveLocalData(triggerCloud = true, immediateFlush = false) {
@@ -5367,6 +5460,7 @@
                     localStorage.setItem(STORAGE_STATS, JSON.stringify(pianoStats));
                     localStorage.setItem(STORAGE_OVERRIDES, JSON.stringify(pianoOverrides));
                     localStorage.setItem(STORAGE_PREFS, JSON.stringify(testPrefs));
+                    localStorage.setItem(STORAGE_UI_PREFS, JSON.stringify(uiPrefs));
                     localStorage.setItem(STORAGE_RHYTHM_STATS, JSON.stringify(rhythmStats));
                     localStorage.setItem(STORAGE_SYMBOL_STATS, JSON.stringify(symbolStats));
                     localStorage.setItem(STORAGE_SHEETS, JSON.stringify(sheetLibrary));
@@ -5383,6 +5477,7 @@
                 getStats: () => pianoStats,
                 getOverrides: () => pianoOverrides,
                 getPrefs: () => testPrefs,
+                getUiPrefs: () => uiPrefs,
                 getRhythmStats: () => rhythmStats,
                 getSymbolStats: () => symbolStats,
                 getSheets: () => sheetLibrary,
@@ -5400,6 +5495,7 @@
                     stats: pianoStats,
                     overrides: pianoOverrides,
                     prefs: testPrefs,
+                    uiPrefs,
                     rhythmStats,
                     symbolStats,
                     sheetLibrary,
@@ -5418,8 +5514,10 @@
                     }
                     if (typeof payload.geminiApiKey === "string") geminiApiKey = payload.geminiApiKey;
                     if (payload.prefs && typeof payload.prefs === "object") mergePrefs(payload.prefs);
+                    if (payload.uiPrefs && typeof payload.uiPrefs === "object") mergeUiPrefs(payload.uiPrefs);
                     if (Number(payload.updatedAt) > 0) localUpdatedAt = Number(payload.updatedAt);
                     saveLocalData(false);
+                    syncMainUI();
                     syncTestSetupUI();
                     syncRhythmSetupUI();
                     renderStaves();
@@ -6690,6 +6788,7 @@
                 }
                 updateOverflowAlign();
                 syncZoomUI();
+                saveMainUiPrefs();
             }
 
             function fitWidth() {
@@ -9399,6 +9498,7 @@
                 document.getElementById("btnGuides").className = "btn chip" + (state.showGuides ? " on-guide" : "");
                 document.getElementById("btnHoverReveal").className = "btn chip" + (state.hoverReveal ? " on-hover" : "");
                 syncZoomUI();
+                saveMainUiPrefs();
             }
 
             function syncTestSetupUI() {
@@ -9645,7 +9745,7 @@
                 document.querySelectorAll("button[data-size]").forEach(b => b.addEventListener("click", () => { state.sizeMode = b.getAttribute("data-size"); syncMainUI(); renderStaves(); }));
                 document.querySelectorAll("button[data-limit]").forEach(b => b.addEventListener("click", () => { state.ledgerLimit = b.getAttribute("data-limit"); syncMainUI(); renderStaves(); if (state.distMode === "hide") requestAnimationFrame(fitPage); }));
                 document.querySelectorAll("button[data-style]").forEach(b => b.addEventListener("click", () => { state.ledgerStyle = b.getAttribute("data-style"); syncMainUI(); renderStaves(); }));
-                document.getElementById("gapSlider").addEventListener("input", e => { state.staffGap = Number(e.target.value); document.getElementById("gapVal").textContent = state.staffGap + "px"; renderStaves(); });
+                document.getElementById("gapSlider").addEventListener("input", e => { state.staffGap = Number(e.target.value); document.getElementById("gapVal").textContent = state.staffGap + "px"; renderStaves(); saveMainUiPrefs(); });
 
                 document.getElementById("btnMainNums").addEventListener("click", () => { state.showMainNums = !state.showMainNums; syncMainUI(); renderStaves(); });
                 document.getElementById("btnLedgerNums").addEventListener("click", () => { state.showLedgerNums = !state.showLedgerNums; syncMainUI(); renderStaves(); });
@@ -10671,11 +10771,16 @@
                 loadLocalData();
                 bindEvents();
                 AppShell.bindShellEvents();
-                syncMainUI();
-                syncTestSetupUI();
-                syncRhythmSetupUI();
-                renderStaves();
-                syncHeatmapUndoBtns();
+                _uiPrefsHydrating = true;
+                try {
+                    syncMainUI();
+                    syncTestSetupUI();
+                    syncRhythmSetupUI();
+                    renderStaves();
+                    syncHeatmapUndoBtns();
+                } finally {
+                    _uiPrefsHydrating = false;
+                }
                 MidiEngine.tryAutoConnectSilent();
                 AppShell.navigate("home");
                 // Re-render Dashboard once Scripts 2 & 3 finish registering symbol catalog & demo sheets
@@ -15548,12 +15653,60 @@
                     window.MiraCore && window.MiraCore.showToast("Đã đóng bản nhạc đang mở.");
                 },
 
+                loadUiPrefs() {
+                    if (!window.MiraUiPrefs || typeof window.MiraUiPrefs.getStudio !== "function") return;
+                    const p = window.MiraUiPrefs.getStudio() || {};
+                    if (["overlay", "solid", "mini", "numbers", "off"].includes(p.handDisplayMode)) this.handDisplayMode = p.handDisplayMode;
+                    if (["small", "medium", "large"].includes(p.handSize)) this.handSize = p.handSize;
+                    if (typeof p.showVk === "boolean") this.showVk = p.showVk;
+                    if (typeof p.showSheetFingering === "boolean") this.showSheetFingering = p.showSheetFingering;
+                    if (["page", "strip"].includes(p.sheetLayout)) this.sheetLayout = p.sheetLayout;
+                    if (typeof p.sheetZoom === "number" && Number.isFinite(p.sheetZoom)) this.sheetZoom = Math.max(0.7, Math.min(1.6, p.sheetZoom));
+                    if (typeof p.speedPct === "number" && Number.isFinite(p.speedPct)) this.speedPct = Math.max(40, Math.min(150, Math.round(p.speedPct)));
+                    if (["both", "treble", "bass"].includes(p.handFilter)) this.handFilter = p.handFilter;
+                    if (typeof p.metroOn === "boolean") this.metroOn = p.metroOn;
+                    if (["top", "side"].includes(p.compareLayout)) this.compareLayout = p.compareLayout;
+                    if (typeof p.compareRatio === "number" && Number.isFinite(p.compareRatio)) this.compareRatio = Math.max(28, Math.min(65, Math.round(p.compareRatio)));
+                    if (["slices", "pages"].includes(p.refViewMode)) this.refViewMode = p.refViewMode;
+                    if (typeof p.refAutoSync === "boolean") this.refAutoSync = p.refAutoSync;
+                    if (typeof p.refRulerOn === "boolean") this.refRulerOn = p.refRulerOn;
+                    if (typeof p.fullShowVk === "boolean") this.fullShowVk = p.fullShowVk;
+                    if (typeof p.fullSheetZoom === "number" && Number.isFinite(p.fullSheetZoom)) this.fullSheetZoom = Math.max(0.6, Math.min(2.2, p.fullSheetZoom));
+                },
+
+                saveUiPrefs() {
+                    if (!window.MiraUiPrefs || typeof window.MiraUiPrefs.saveStudio !== "function") return;
+                    window.MiraUiPrefs.saveStudio({
+                        handDisplayMode: this.handDisplayMode,
+                        handSize: this.handSize,
+                        showVk: this.showVk,
+                        showSheetFingering: this.showSheetFingering,
+                        sheetLayout: this.sheetLayout,
+                        sheetZoom: this.sheetZoom,
+                        speedPct: this.speedPct,
+                        handFilter: this.handFilter,
+                        metroOn: this.metroOn,
+                        compareLayout: this.compareLayout,
+                        compareRatio: this.compareRatio,
+                        refViewMode: this.refViewMode,
+                        refAutoSync: this.refAutoSync,
+                        refRulerOn: this.refRulerOn,
+                        fullShowVk: this.fullShowVk,
+                        fullSheetZoom: this.fullSheetZoom
+                    });
+                },
+
                 open() {
+                    if (!this._uiPrefsLoaded) {
+                        this.loadUiPrefs();
+                        this._uiPrefsLoaded = true;
+                    }
                     this.ensureSeededLibrary();
                     this.render();
                 },
 
                 onRemoteSync() {
+                    this.loadUiPrefs();
                     const el = document.getElementById("sheetsScreen");
                     if (el && !el.classList.contains("hidden") && !this.running) this.render();
                 },
@@ -15796,12 +15949,12 @@
 
                 getHandSizeSpec() {
                     if (this.handSize === "small") {
-                        return { s: 0.86, tag: "S", palmW: 48, wristW: 31, fStep: 29.5, restYOff: 4 };
+                        return { s: 0.86, tag: "S", palmHalfW: 48, wristHalfW: 30, fStep: 26.5, restYOff: 4 };
                     }
                     if (this.handSize === "large") {
-                        return { s: 1.14, tag: "L", palmW: 65, wristW: 42, fStep: 39.5, restYOff: -4 };
+                        return { s: 1.14, tag: "L", palmHalfW: 63, wristHalfW: 40, fStep: 35.0, restYOff: -4 };
                     }
-                    return { s: 1.00, tag: "M", palmW: 56, wristW: 36, fStep: 34.0, restYOff: 0 };
+                    return { s: 1.00, tag: "M", palmHalfW: 55, wristHalfW: 35, fStep: 30.5, restYOff: 0 };
                 },
 
                 updateHandKinematicsTargets(activeByHand, upcomingByHand) {
@@ -15815,10 +15968,10 @@
                         const list = (activeByHand && activeByHand[handKey]) || [];
                         const upList = (upcomingByHand && upcomingByHand[handKey]) || [];
 
-                        // Vị trí giải phẫu tự nhiên của 5 đầu ngón so với trục giữa cổ tay
+                        // Tỷ lệ giải phẫu bàn tay người thật (4 ngón 2-3-4-5 gần song song, khít tự nhiên như nghệ sĩ dương cầm)
                         const fingerBaseDx = isRh
-                            ? { 1: -st * 1.72, 2: -st * 0.88, 3: 0, 4: st * 0.86, 5: st * 1.66 }
-                            : { 5: -st * 1.66, 4: -st * 0.86, 3: 0, 2: st * 0.88, 1: st * 1.72 };
+                            ? { 1: -st * 1.84, 2: -st * 0.98, 3: -st * 0.12, 4: st * 0.72, 5: st * 1.52 }
+                            : { 5: -st * 1.52, 4: -st * 0.72, 3: st * 0.12, 2: st * 0.98, 1: st * 1.84 };
 
                         const pressedByFinger = new Map();
                         list.forEach((n, idx) => {
@@ -15827,7 +15980,7 @@
                             const f = (n.finger >= 1 && n.finger <= 5) ? n.finger : (isRh ? Math.min(5, idx + 1) : Math.max(1, 5 - idx));
                             pressedByFinger.set(f, {
                                 cx: kInfo.cx,
-                                y: kInfo.isBlack ? 43 : (f === 1 ? 82 : 76),
+                                y: kInfo.isBlack ? 42 : (f === 1 ? 82 : 74),
                                 isBlack: kInfo.isBlack,
                                 midi: n.midi
                             });
@@ -15843,14 +15996,15 @@
                             }
                         });
 
-                        // 1. Tính cổ tay mục tiêu (trượt ngang mượt theo hợp âm; ưu tiên kéo cổ tay gần ngón cái khi rướn phím đen)
+                        // 1. Tính tâm cổ tay mục tiêu (trượt mượt theo hợp âm; ưu tiên kéo cổ tay thuận theo ngón cái khi bấm phím đen)
                         let targetWx = anim.targetWristX;
                         let blackCount = 0;
                         let thumbOnBlack = false;
                         if (pressedByFinger.size > 0) {
                             let sum = 0, wSum = 0;
+                            const soloThumb = pressedByFinger.size === 1 && pressedByFinger.has(1);
                             pressedByFinger.forEach((pt, f) => {
-                                const w = (f === 1 && pt.isBlack) ? 1.55 : (f === 1 ? 1.25 : 1.0);
+                                const w = (soloThumb && f === 1) ? 1.5 : 1.0;
                                 sum += (pt.cx - fingerBaseDx[f]) * w;
                                 wSum += w;
                                 if (pt.isBlack) {
@@ -15876,21 +16030,21 @@
                             targetWx = uSum / upcomingByFinger.size;
                         } else if (targetWx === null) {
                             const ak = this.vkKeyMap.get(anim.anchorMidi);
-                            targetWx = ak ? (ak.cx + (isRh ? 16 : -16)) : (isRh ? 960 : 640);
+                            targetWx = ak ? (ak.cx + (isRh ? 14 : -14)) : (isRh ? 960 : 640);
                         }
 
-                        // 2. Độ tiến sâu bàn tay lên bàn phím (khi ngón cái hoặc hợp âm bấm phím đen, cả bàn tay tiến sâu vào như nghệ sĩ thật)
+                        // 2. Độ tiến sâu bàn tay lên bàn phím khi gặp phím đen
                         const blackRatio = pressedByFinger.size > 0 ? (blackCount / pressedByFinger.size) : (blackCount > 0 ? 0.45 : 0);
                         let targetWy = -22 * blackRatio;
                         if (thumbOnBlack) targetWy = Math.min(targetWy, -26);
 
-                        // 3. Độ nghiêng cổ tay nhẹ nhàng, tự nhiên
+                        // 3. Độ xoay cổ tay rất nhẹ nhàng để giữ form bàn tay thẳng tự nhiên
                         let targetTilt = 0;
                         if (pressedByFinger.size > 0) {
                             let avgOff = 0;
                             pressedByFinger.forEach((pt) => { avgOff += (pt.cx - targetWx); });
                             avgOff /= pressedByFinger.size;
-                            targetTilt = Math.max(-6.5, Math.min(6.5, avgOff * 0.052));
+                            targetTilt = Math.max(-4.5, Math.min(4.5, avgOff * 0.035));
                         }
 
                         anim.targetWristX = targetWx;
@@ -15902,14 +16056,20 @@
                             anim.tilt = targetTilt;
                         }
 
-                        // 4. Vị trí mục tiêu từng ngón (1..5): tư thế tay khum tròn chơi piano nhìn từ trên xuống
+                        // 4. Vị trí từng đầu ngón (tư thế bàn tay khum chơi piano chuẩn; các ngón nghỉ tự mở đều giữa các ngón đang nhấn!)
                         const restTipY = {
                             1: 86 + szSpec.restYOff,
                             2: 60 + szSpec.restYOff,
-                            3: 53 + szSpec.restYOff,
-                            4: 59 + szSpec.restYOff,
+                            3: 54 + szSpec.restYOff,
+                            4: 60 + szSpec.restYOff,
                             5: 72 + szSpec.restYOff
                         };
+                        const visualOrder = isRh ? [1, 2, 3, 4, 5] : [5, 4, 3, 2, 1];
+                        const rawTargetX = {};
+                        const rawTargetY = {};
+                        const rawPress = {};
+                        const rawBlack = {};
+
                         for (let f = 1; f <= 5; f++) {
                             const pr = pressedByFinger.get(f);
                             const up = upcomingByFinger.get(f);
@@ -15922,17 +16082,77 @@
                                 ty = pr.y;
                                 tPress = 1;
                                 isBlack = pr.isBlack;
-                            } else if (up && Math.abs(up.cx - tx) < st * 2.1) {
+                            } else if (up && Math.abs(up.cx - tx) < st * 2.0) {
                                 tx = tx * 0.62 + up.cx * 0.38;
-                                ty = (up.isBlack ? 48 : (restTipY[f] - 3)) + targetWy * 0.45;
+                                ty = (up.isBlack ? 49 : (restTipY[f] - 3)) + targetWy * 0.45;
                             }
+                            rawTargetX[f] = tx;
+                            rawTargetY[f] = ty;
+                            rawPress[f] = tPress;
+                            rawBlack[f] = isBlack;
+                        }
+
+                        // Nội suy mượt các ngón nghỉ nằm giữa 2 ngón đang bấm -> tay mở đều tự nhiên, không bị chụm giữa choãi 2 bên!
+                        const pressedSlots = [];
+                        visualOrder.forEach((f, idx) => {
+                            if (rawPress[f] > 0.5) pressedSlots.push({ idx, f, x: rawTargetX[f] });
+                        });
+                        if (pressedSlots.length >= 2) {
+                            for (let s = 0; s < pressedSlots.length - 1; s++) {
+                                const a = pressedSlots[s], b = pressedSlots[s + 1];
+                                const spanSlots = b.idx - a.idx;
+                                if (spanSlots > 1) {
+                                    for (let k = a.idx + 1; k < b.idx; k++) {
+                                        const fMid = visualOrder[k];
+                                        const frac = (k - a.idx) / spanSlots;
+                                        const interpX = a.x + (b.x - a.x) * frac;
+                                        rawTargetX[fMid] = rawTargetX[fMid] * 0.25 + interpX * 0.75;
+                                    }
+                                }
+                            }
+                        } else if (pressedSlots.length === 1) {
+                            // Nếu chỉ nhấn 1 ngón (vd ngón cái bấm Bb), các ngón còn lại xếp khít tự nhiên liền kề ngón đang nhấn
+                            const p0 = pressedSlots[0];
+                            for (let k = 0; k < visualOrder.length; k++) {
+                                if (k === p0.idx) continue;
+                                const fk = visualOrder[k];
+                                const idealDiff = fingerBaseDx[fk] - fingerBaseDx[p0.f];
+                                const followX = p0.x + idealDiff;
+                                rawTargetX[fk] = rawTargetX[fk] * 0.30 + followX * 0.70;
+                            }
+                        }
+
+                        // Đảm bảo các ngón nghỉ KHÔNG BAO GIỜ chồng lên ngón đang nhấn bên cạnh (giữ khe tối thiểu 21*s px)
+                        const minTipSep = 21 * szSpec.s;
+                        for (let pass = 0; pass < 2; pass++) {
+                            for (let k = 1; k < visualOrder.length; k++) {
+                                const fPrev = visualOrder[k - 1], fCur = visualOrder[k];
+                                const gap = rawTargetX[fCur] - rawTargetX[fPrev];
+                                if (gap < minTipSep) {
+                                    const need = minTipSep - gap;
+                                    const prevPressed = rawPress[fPrev] > 0.5;
+                                    const curPressed = rawPress[fCur] > 0.5;
+                                    if (!prevPressed && curPressed) rawTargetX[fPrev] -= need;
+                                    else if (prevPressed && !curPressed) rawTargetX[fCur] += need;
+                                    else if (!prevPressed && !curPressed) {
+                                        rawTargetX[fPrev] -= need * 0.5;
+                                        rawTargetX[fCur] += need * 0.5;
+                                    }
+                                }
+                            }
+                        }
+
+                        for (let f = 1; f <= 5; f++) {
                             if (!anim.fingers[f]) {
-                                anim.fingers[f] = { x: tx, y: ty, press: tPress, targetX: tx, targetY: ty, targetPress: tPress, isBlack };
+                                anim.fingers[f] = {
+                                    x: rawTargetX[f], y: rawTargetY[f], press: rawPress[f],
+                                    targetX: rawTargetX[f], targetY: rawTargetY[f], targetPress: rawPress[f], isBlack: rawBlack[f]
+                                };
                             } else {
-                                anim.fingers[f].targetX = tx;
-                                anim.fingers[f].targetY = ty;
-                                anim.fingers[f].targetPress = tPress;
-                                anim.fingers[f].isBlack = isBlack;
+                                anim.fingers[f].targetX = rawTargetX[f];
+                                anim.fingers[f].targetY = rawTargetY[f];
+                                anim.fingers[f].targetPress = rawPress[f];
+                                anim.fingers[f].isBlack = rawBlack[f];
                             }
                         }
                     });
@@ -15994,160 +16214,168 @@
                     const sc = szSpec.s;
 
                     // =================================================================
-                    // BỘ SHADER 3D THUẦN SVG:
-                    // 1) Trong suốt (overlay): Kính mờ 3D Fresnel Rim-Light phát sáng viền
-                    //    (lõi kính xanh lam trong suốt nhìn rõ chữ phím, viền băng trắng nổi bật cả trên phím trắng & đen)
-                    // 2) Đục (solid): Da người 3D điêu khắc khối trụ mềm mại, gân mờ tự nhiên & móng bóng thật
+                    // BỘ RENDER 3D BUMP-LIGHTING GIẢI PHẪU CHÂN THẬT (THUẦN SVG):
+                    // - Đục (solid): Ánh sáng studio 3D + Subsurface ambient floor (da mịn sáng ấm, không thâm viền nhựa!)
+                    // - Trong suốt (overlay): Kính mờ 3D Fresnel Rim-Light + phản xạ Specular 3D dọc sống ngón như ảnh mẫu
                     // =================================================================
                     const defsParts = [`
-                            <!-- Gradient da người 3D thật (Đục) -->
+                            <!-- Gradient da người tự nhiên mịn ấm -->
                             <linearGradient id="mvSkinBase" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#fce5d4"/>
-                                <stop offset="38%" stop-color="#f4ceb3"/>
-                                <stop offset="76%" stop-color="#e4b391"/>
-                                <stop offset="100%" stop-color="#cd926f"/>
+                                <stop offset="0%" stop-color="#fae4d6"/>
+                                <stop offset="42%" stop-color="#f3d2bd"/>
+                                <stop offset="80%" stop-color="#e7be9f"/>
+                                <stop offset="100%" stop-color="#d8a888"/>
                             </linearGradient>
-                            <radialGradient id="mvSkinDorsal" cx="50%" cy="44%" r="54%">
-                                <stop offset="0%" stop-color="#fff8f2" stop-opacity="0.72"/>
-                                <stop offset="52%" stop-color="#f8d8c0" stop-opacity="0.24"/>
-                                <stop offset="100%" stop-color="#c98e6b" stop-opacity="0"/>
-                            </radialGradient>
                             <linearGradient id="mvSkinNail" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#fffbf8" stop-opacity="0.94"/>
-                                <stop offset="35%" stop-color="#fae1d6" stop-opacity="0.88"/>
-                                <stop offset="100%" stop-color="#eabfb0" stop-opacity="0.82"/>
+                                <stop offset="0%" stop-color="#fffdfb" stop-opacity="0.92"/>
+                                <stop offset="32%" stop-color="#fae2d9" stop-opacity="0.88"/>
+                                <stop offset="100%" stop-color="#eac0b1" stop-opacity="0.82"/>
                             </linearGradient>
 
-                            <!-- Gradient kính mờ 3D Fresnel (Trong suốt) -->
+                            <!-- Gradient kính mờ 3D Fresnel (Trong suốt nhìn xuyên rõ chữ phím bên dưới) -->
                             <linearGradient id="mvGlassBody" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#c6dff6" stop-opacity="0.24"/>
-                                <stop offset="46%" stop-color="#7fa4cf" stop-opacity="0.34"/>
-                                <stop offset="84%" stop-color="#4e729f" stop-opacity="0.46"/>
-                                <stop offset="100%" stop-color="#335178" stop-opacity="0.56"/>
+                                <stop offset="0%" stop-color="#bedaf5" stop-opacity="0.22"/>
+                                <stop offset="45%" stop-color="#7fa5d1" stop-opacity="0.32"/>
+                                <stop offset="82%" stop-color="#4e74a1" stop-opacity="0.45"/>
+                                <stop offset="100%" stop-color="#314f76" stop-opacity="0.56"/>
                             </linearGradient>
-                            <radialGradient id="mvGlassDorsal" cx="50%" cy="42%" r="52%">
-                                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32"/>
-                                <stop offset="58%" stop-color="#bae6fd" stop-opacity="0.10"/>
-                                <stop offset="100%" stop-color="#1e3a5f" stop-opacity="0"/>
-                            </radialGradient>
                             <radialGradient id="mvRhTipGlow" cx="50%" cy="50%" r="50%">
                                 <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.95"/>
-                                <stop offset="48%" stop-color="#f59e0b" stop-opacity="0.48"/>
+                                <stop offset="46%" stop-color="#f59e0b" stop-opacity="0.48"/>
                                 <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
                             </radialGradient>
                             <radialGradient id="mvLhTipGlow" cx="50%" cy="50%" r="50%">
                                 <stop offset="0%" stop-color="#f3e8ff" stop-opacity="0.95"/>
-                                <stop offset="48%" stop-color="#a855f7" stop-opacity="0.50"/>
+                                <stop offset="46%" stop-color="#a855f7" stop-opacity="0.48"/>
                                 <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
                             </radialGradient>
 
-                            <!-- Bộ lọc 3D Fresnel Rim-Light (viền sáng băng trắng mịn mờ dần vào lõi trong suốt) -->
-                            <filter id="mvFresnelRim" x="-18%" y="-18%" width="136%" height="136%">
-                                <feMorphology in="SourceAlpha" operator="erode" radius="3.4" result="eroded"/>
-                                <feGaussianBlur in="eroded" stdDeviation="2.8" result="innerBlur"/>
+                            <!-- SHADER 3D DA THẬT MỊN MÀNG: nâng sàn ánh sáng tán xạ dưới da (intercept 0.64) để không bao giờ bị viền nâu sẫm -->
+                            <filter id="mvSkin3D" x="-14%" y="-14%" width="128%" height="128%" color-interpolation-filters="sRGB">
+                                <feGaussianBlur in="SourceAlpha" stdDeviation="5.6" result="heightMap"/>
+                                <feDiffuseLighting in="heightMap" surfaceScale="5.2" diffuseConstant="1.0" lighting-color="#fff6ee" result="diffRaw">
+                                    <feDistantLight azimuth="235" elevation="62"/>
+                                </feDiffuseLighting>
+                                <feComponentTransfer in="diffRaw" result="diffSoft">
+                                    <feFuncR type="linear" slope="0.38" intercept="0.65"/>
+                                    <feFuncG type="linear" slope="0.40" intercept="0.61"/>
+                                    <feFuncB type="linear" slope="0.42" intercept="0.58"/>
+                                </feComponentTransfer>
+                                <feComposite in="diffSoft" in2="SourceAlpha" operator="in" result="diffClipped"/>
+                                <feBlend in="SourceGraphic" in2="diffClipped" mode="multiply" result="litBase"/>
+
+                                <feSpecularLighting in="heightMap" surfaceScale="4.8" specularConstant="0.18" specularExponent="18" lighting-color="#fffaf5" result="specLight">
+                                    <feDistantLight azimuth="230" elevation="66"/>
+                                </feSpecularLighting>
+                                <feComposite in="specLight" in2="SourceAlpha" operator="in" result="specClipped"/>
+                                <feComposite in="litBase" in2="specClipped" operator="arithmetic" k1="0" k2="1.02" k3="0.55" k4="0.01" result="skin3d"/>
+                                <feComposite in="skin3d" in2="SourceAlpha" operator="in"/>
+                            </filter>
+
+                            <!-- SHADER 3D KÍNH MỜ FRESNEL: Phản xạ 3D dọc sống ngón + Viền phát sáng băng trắng sắc nét như ảnh mẫu -->
+                            <filter id="mvGlass3D" x="-16%" y="-16%" width="132%" height="132%" color-interpolation-filters="sRGB">
+                                <feGaussianBlur in="SourceAlpha" stdDeviation="4.2" result="heightMap"/>
+                                <feSpecularLighting in="heightMap" surfaceScale="7.0" specularConstant="0.82" specularExponent="22" lighting-color="#e0f2fe" result="specRaw">
+                                    <feDistantLight azimuth="235" elevation="55"/>
+                                </feSpecularLighting>
+                                <feComposite in="specRaw" in2="SourceAlpha" operator="in" result="specClipped"/>
+
+                                <feMorphology in="SourceAlpha" operator="erode" radius="2.4" result="eroded"/>
+                                <feGaussianBlur in="eroded" stdDeviation="2.0" result="innerBlur"/>
                                 <feComposite in="SourceAlpha" in2="innerBlur" operator="out" result="rimAlpha"/>
-                                <feFlood flood-color="#ffffff" flood-opacity="0.96" result="rimColor"/>
-                                <feComposite in="rimColor" in2="rimAlpha" operator="in" result="rimLight"/>
-                                <feGaussianBlur in="rimLight" stdDeviation="1.4" result="rimGlow"/>
+                                <feFlood flood-color="#ffffff" flood-opacity="0.98" result="rimWhite"/>
+                                <feComposite in="rimWhite" in2="rimAlpha" operator="in" result="rimSharp"/>
+                                <feGaussianBlur in="rimSharp" stdDeviation="1.3" result="rimGlow"/>
+
                                 <feMerge>
+                                    <feMergeNode in="SourceGraphic"/>
+                                    <feMergeNode in="specClipped"/>
                                     <feMergeNode in="rimGlow"/>
-                                    <feMergeNode in="rimLight"/>
+                                    <feMergeNode in="rimSharp"/>
                                 </feMerge>
                             </filter>
 
-                            <!-- Bóng tương phản mềm dưới tay kính 3D để viền sáng nổi bật trên phím trắng -->
-                            <filter id="mvGlassShadow" x="-18%" y="-18%" width="136%" height="136%">
-                                <feGaussianBlur in="SourceAlpha" stdDeviation="3.4" result="b"/>
-                                <feFlood flood-color="#1e3a5f" flood-opacity="0.24" result="c"/>
+                            <!-- Bóng đổ mềm rơi lên phím đàn piano -->
+                            <filter id="mvSolidShadow" x="-18%" y="-14%" width="136%" height="140%">
+                                <feDropShadow dx="0" dy="3.8" stdDeviation="3.5" flood-color="#0f172a" flood-opacity="0.18"/>
+                            </filter>
+                            <filter id="mvGlassShadow" x="-18%" y="-14%" width="136%" height="140%">
+                                <feGaussianBlur in="SourceAlpha" stdDeviation="3.0" result="b"/>
+                                <feFlood flood-color="#1e3a5f" flood-opacity="0.20" result="c"/>
                                 <feComposite in="c" in2="b" operator="in"/>
                             </filter>
-
-                            <!-- Bộ lọc 3D khối trụ & bóng cạnh mềm cho bàn tay Da thật (Đục) -->
-                            <filter id="mvSkinVolume" x="-10%" y="-10%" width="120%" height="120%">
-                                <feMorphology in="SourceAlpha" operator="erode" radius="4.4" result="eroded"/>
-                                <feGaussianBlur in="eroded" stdDeviation="3.8" result="innerBlur"/>
-                                <feComposite in="SourceAlpha" in2="innerBlur" operator="out" result="edgeAlpha"/>
-                                <feFlood flood-color="#9a5c3f" flood-opacity="0.38" result="edgeCol"/>
-                                <feComposite in="edgeCol" in2="edgeAlpha" operator="in"/>
-                            </filter>
-
-                            <!-- Bóng đổ mềm rơi lên phím đàn piano -->
-                            <filter id="mvKeyShadow" x="-18%" y="-15%" width="136%" height="145%">
-                                <feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#0f172a" flood-opacity="0.24"/>
-                            </filter>
-                            <filter id="mvSoftBlur" x="-40%" y="-40%" width="180%" height="180%">
-                                <feGaussianBlur stdDeviation="2.6"/>
-                            </filter>
                             <filter id="mvMicroBlur" x="-30%" y="-30%" width="160%" height="160%">
-                                <feGaussianBlur stdDeviation="1.4"/>
+                                <feGaussianBlur stdDeviation="1.6"/>
                             </filter>
                     `];
 
-                    // Hàm dựng dữ liệu giải phẫu từng ngón tay (giới hạn chiều dài giải phẫu để ngón cái không bị kéo dài bất thường)
-                    const computeFingerGeom = (f, rawKx, rawKy, fg, isRh, thumbSign) => {
+                    const computeFingerGeom = (f, kx, ky, fg, isRh, thumbSign) => {
                         const press = fg.press || 0;
-                        const dipY = press * 3.8;
+                        const dipY = press * 3.5;
                         const ftX = fg.x;
                         const ftY = fg.y + dipY;
 
-                        // Tự động đẩy nhẹ gốc khớp về phía đầu ngón nếu hợp âm quá rộng -> giữ chiều dài ngón tay chuẩn giải phẫu người thật
-                        let kx = rawKx, ky = rawKy;
-                        const maxLenMap = { 1: 58, 2: 64, 3: 68, 4: 64, 5: 56 };
-                        const maxLen = maxLenMap[f] * sc;
-                        const rawDx = ftX - kx, rawDy = ftY - ky;
-                        const rawLen = Math.hypot(rawDx, rawDy);
-                        if (rawLen > maxLen && rawLen > 1) {
-                            const pull = (rawLen - maxLen) * (f === 1 ? 0.62 : 0.42);
-                            kx += (rawDx / rawLen) * pull;
-                            ky += (rawDy / rawLen) * pull;
-                        }
-
                         const dx = ftX - kx, dy = ftY - ky;
-                        const len = Math.max(16, Math.hypot(dx, dy));
+                        const len = Math.max(18, Math.hypot(dx, dy));
                         const ux = dx / len, uy = dy / len;
-                        // Vector hướng sang TRÁI & PHẢI màn hình vuông góc trục ngón tay hướng lên (uy < 0)
                         const lx = uy, ly = -ux;
                         const rx = -uy, ry = ux;
 
-                        // Bán kính ngón tay đầy đặn, tròn trịa tự nhiên ở tư thế khum chơi piano
-                        const baseRMap = { 1: 11.4, 2: 9.2, 3: 9.4, 4: 8.8, 5: 7.9 };
+                        // Đường kính ngón tay đầy đặn, thon mềm tự nhiên chuẩn giải phẫu người lớn
+                        const baseRMap = { 1: 11.4, 2: 9.6, 3: 9.8, 4: 9.2, 5: 8.2 };
                         const baseR = baseRMap[f] * sc;
-                        const midR = baseR * 0.89;
-                        const tipR = baseR * 0.76;
+                        const pipR = baseR * 0.90;
+                        const dipR = baseR * 0.82;
+                        const tipR = baseR * 0.77;
 
-                        // Độ cong sinh lý tự nhiên: ngón cái hơi uốn vào trong (về phía ngón trỏ), 4 ngón kia thả lỏng khum nhẹ
-                        const bendMag = (f === 1 ? (-thumbSign * 5.2 * sc) : (thumbSign * (f - 3) * 1.15 * sc)) * (1 - press * 0.25);
-                        const mx = kx + dx * 0.50 + rx * bendMag;
-                        const my = ky + dy * 0.50 + ry * bendMag;
-                        const dipX = kx + dx * 0.75 + rx * (bendMag * 0.6);
-                        const dipYpt = ky + dy * 0.75 + ry * (bendMag * 0.6);
+                        // Ngón cái uốn cong nhẹ ôm vào bàn phím; 4 ngón kia thẳng mềm tự nhiên
+                        const bendMid = f === 1
+                            ? (-thumbSign * 5.2 * sc * (1 - press * 0.30))
+                            : (thumbSign * (f - 3) * 0.7 * sc);
+                        const bendDip = f === 1 ? (bendMid * 0.55) : (bendMid * 0.65);
 
+                        const p1x = kx + dx * 0.42 + rx * bendMid;
+                        const p1y = ky + dy * 0.42 + ry * bendMid;
+                        const p2x = kx + dx * 0.74 + rx * bendDip;
+                        const p2y = ky + dy * 0.74 + ry * bendDip;
+
+                        const kArc = 0.5523;
                         const bLx = kx + lx * baseR, bLy = ky + ly * baseR;
                         const bRx = kx + rx * baseR, bRy = ky + ry * baseR;
-                        const mLx = mx + lx * midR, mLy = my + ly * midR;
-                        const mRx = mx + rx * midR, mRy = my + ry * midR;
+                        const mLx = p1x + lx * pipR, mLy = p1y + ly * pipR;
+                        const mRx = p1x + rx * pipR, mRy = p1y + ry * pipR;
+                        const dLx = p2x + lx * dipR, dLy = p2y + ly * dipR;
+                        const dRx = p2x + rx * dipR, dRy = p2y + ry * dipR;
                         const tLx = ftX + lx * tipR, tLy = ftY + ly * tipR;
                         const tRx = ftX + rx * tipR, tRy = ftY + ry * tipR;
-                        const capX = ftX + ux * (tipR * 1.12), capY = ftY + uy * (tipR * 1.12);
+                        const capX = ftX + ux * (tipR * 1.04), capY = ftY + uy * (tipR * 1.04);
 
                         return {
-                            f, kx, ky, ftX, ftY, mx, my, dipX, dipYpt,
+                            f, kx, ky, ftX, ftY, p1x, p1y, p2x, p2y,
                             ux, uy, lx, ly, rx, ry, len, press,
-                            baseR, midR, tipR,
+                            baseR, pipR, dipR, tipR, kArc,
                             bLx, bLy, bRx, bRy, mLx, mLy, mRx, mRy,
-                            tLx, tLy, tRx, tRy, capX, capY
+                            dLx, dLy, dRx, dRy, tLx, tLy, tRx, tRy, capX, capY
                         };
                     };
 
+                    const fingerTipArcSegs = (g) => {
+                        const r = g.tipR;
+                        const c = r * g.kArc;
+                        return [
+                            `C ${(g.tLx + g.ux * c).toFixed(1)} ${(g.tLy + g.uy * c).toFixed(1)}, ${(g.capX + g.lx * c).toFixed(1)} ${(g.capY + g.ly * c).toFixed(1)}, ${g.capX.toFixed(1)} ${g.capY.toFixed(1)}`,
+                            `C ${(g.capX + g.rx * c).toFixed(1)} ${(g.capY + g.ry * c).toFixed(1)}, ${(g.tRx + g.ux * c).toFixed(1)} ${(g.tRy + g.uy * c).toFixed(1)}, ${g.tRx.toFixed(1)} ${g.tRy.toFixed(1)}`
+                        ];
+                    };
+
                     const fingerClosedPath = (g) => {
-                        const rootCx = g.kx - g.ux * (g.baseR * 0.9);
-                        const rootCy = g.ky - g.uy * (g.baseR * 0.9);
+                        const rootCx = g.kx - g.ux * (g.baseR * 0.85);
+                        const rootCy = g.ky - g.uy * (g.baseR * 0.85);
                         return [
                             `M ${g.bLx.toFixed(1)} ${g.bLy.toFixed(1)}`,
-                            `Q ${g.mLx.toFixed(1)} ${g.mLy.toFixed(1)} ${g.tLx.toFixed(1)} ${g.tLy.toFixed(1)}`,
-                            `Q ${(g.tLx + g.ux * g.tipR * 1.04).toFixed(1)} ${(g.tLy + g.uy * g.tipR * 1.04).toFixed(1)} ${g.capX.toFixed(1)} ${g.capY.toFixed(1)}`,
-                            `Q ${(g.tRx + g.ux * g.tipR * 1.04).toFixed(1)} ${(g.tRy + g.uy * g.tipR * 1.04).toFixed(1)} ${g.tRx.toFixed(1)} ${g.tRy.toFixed(1)}`,
-                            `Q ${g.mRx.toFixed(1)} ${g.mRy.toFixed(1)} ${g.bRx.toFixed(1)} ${g.bRy.toFixed(1)}`,
+                            `C ${g.mLx.toFixed(1)} ${g.mLy.toFixed(1)}, ${g.dLx.toFixed(1)} ${g.dLy.toFixed(1)}, ${g.tLx.toFixed(1)} ${g.tLy.toFixed(1)}`,
+                            ...fingerTipArcSegs(g),
+                            `C ${g.dRx.toFixed(1)} ${g.dRy.toFixed(1)}, ${g.mRx.toFixed(1)} ${g.mRy.toFixed(1)}, ${g.bRx.toFixed(1)} ${g.bRy.toFixed(1)}`,
                             `Q ${rootCx.toFixed(1)} ${rootCy.toFixed(1)} ${g.bLx.toFixed(1)} ${g.bLy.toFixed(1)} Z`
                         ].join(" ");
                     };
@@ -16162,24 +16390,74 @@
                         const wy = anim.wristY || 0;
                         const tilt = anim.tilt || 0;
 
-                        const pw = szSpec.palmW;
-                        const ww = szSpec.wristW;
                         const thumbSign = isRh ? -1 : 1; // RH: ngón cái bên trái (-1); LH: ngón cái bên phải (+1)
-                        // Mu bàn tay đặt tự nhiên lên 1/3 dưới phím trắng (nhìn xuyên chữ phím giống hệt ảnh tham khảo!)
-                        const topKnuckleY = 104 + wy - (sc - 1) * 5;
-                        const wristY = 152 + wy * 0.48;
-                        const forearmBotY = 192;
+                        // Đảm bảo hàng khớp gốc luôn nằm thấp hơn đầu ngón đang bấm gần nhất tối thiểu 24*sc px -> không bao giờ gập ngang khi bấm lẫn phím trắng & phím đen!
+                        let frontmostFingerY = -Infinity;
+                        [2, 3, 4, 5].forEach(f => {
+                            const fg = anim.fingers[f];
+                            if (fg && fg.press > 0.35) frontmostFingerY = Math.max(frontmostFingerY, fg.y + 3.5);
+                        });
+                        const minKnuckleY = Number.isFinite(frontmostFingerY) ? (frontmostFingerY + 24 * sc) : 74;
+                        const topKnuckleY = Math.max(minKnuckleY, 104 + wy - (sc - 1) * 4);
+                        const wristY = Math.max(topKnuckleY + 46 * sc, 154 + wy * 0.44);
+                        const forearmBotY = 194;
 
-                        const knuckleX = isRh
-                            ? { 1: wx - pw * 0.88, 2: wx - pw * 0.48, 3: wx - pw * 0.04, 4: wx + pw * 0.36, 5: wx + pw * 0.74 }
-                            : { 5: wx - pw * 0.74, 4: wx - pw * 0.36, 3: wx + pw * 0.04, 2: wx + pw * 0.48, 1: wx + pw * 0.88 };
+                        // 1. Tính tọa độ 4 khớp bàn tay (2, 3, 4, 5) với giới hạn độ rộng giải phẫu chuẩn người thật (KHÔNG kéo dẹt bàn tay!)
+                        const fourOrder = isRh ? [2, 3, 4, 5] : [5, 4, 3, 2];
+                        const st = szSpec.fStep;
+                        const defaultFourDx = isRh
+                            ? { 2: -st * 1.12, 3: -st * 0.30, 4: st * 0.48, 5: st * 1.24 }
+                            : { 5: -st * 1.24, 4: -st * 0.48, 3: st * 0.30, 2: st * 1.12 };
+
+                        const knuckleX = {};
                         const knuckleY = {
-                            1: topKnuckleY + 26 * sc,
+                            1: topKnuckleY + 21 * sc,
                             2: topKnuckleY + 3,
                             3: topKnuckleY,
                             4: topKnuckleY + 4,
                             5: topKnuckleY + 11
                         };
+
+                        // Căn tâm khối 4 khớp (2–5) thuận theo các ngón 2–5 đang nhấn để ngón 3–4–5 không bao giờ chéo thân nhau khi ngón cái rướn xa!
+                        let fourAnchorWx = wx;
+                        let p4Sum = 0, p4Cnt = 0;
+                        fourOrder.forEach(f => {
+                            const fg = anim.fingers[f];
+                            if (fg && fg.press > 0.35) {
+                                p4Sum += (fg.x - defaultFourDx[f]);
+                                p4Cnt++;
+                            }
+                        });
+                        if (p4Cnt > 0) {
+                            fourAnchorWx = wx * 0.25 + (p4Sum / p4Cnt) * 0.75;
+                        }
+
+                        fourOrder.forEach(f => {
+                            const fg = anim.fingers[f];
+                            const baseX = fourAnchorWx + defaultFourDx[f];
+                            knuckleX[f] = fg ? (baseX * 0.35 + fg.x * 0.65) : baseX;
+                        });
+
+                        // Bảo đảm khe khớp đều đặn [22*sc .. 33*sc] -> bàn tay luôn giữ phom giải phẫu đẹp trên cả hợp âm hẹp lẫn quãng rộng!
+                        const minKGap = 22.0 * sc;
+                        const maxKGap = 33.0 * sc;
+                        for (let i = 1; i < fourOrder.length; i++) {
+                            const prevF = fourOrder[i - 1], curF = fourOrder[i];
+                            const d = knuckleX[curF] - knuckleX[prevF];
+                            if (d < minKGap) knuckleX[curF] = knuckleX[prevF] + minKGap;
+                            else if (d > maxKGap) knuckleX[curF] = knuckleX[prevF] + maxKGap;
+                        }
+                        const fourCenter = (knuckleX[fourOrder[0]] + knuckleX[fourOrder[3]]) * 0.5;
+                        const palmCenterX = fourCenter * 0.85 + wx * 0.15;
+
+                        // Gốc ngón cái gắn liền gọn vào bờ trong bàn tay (giới hạn chặt [21..34]*sc từ khớp ngón trỏ -> KHÔNG BAO GIỜ có gờ ngang dị tật!)
+                        const fg1 = anim.fingers[1];
+                        const rawThumbOffset = fg1 ? ((fg1.x - knuckleX[2]) * 0.42) : (thumbSign * 24 * sc);
+                        const clampedThumbDist = Math.max(21 * sc, Math.min(34 * sc, Math.abs(rawThumbOffset)));
+                        knuckleX[1] = knuckleX[2] + thumbSign * clampedThumbDist;
+                        if (fg1 && fg1.y < 66) {
+                            knuckleY[1] -= Math.min(10, (66 - fg1.y) * 0.35);
+                        }
 
                         const geoms = {};
                         [1, 2, 3, 4, 5].forEach(f => {
@@ -16188,80 +16466,79 @@
                         });
                         if (!geoms[1] || !geoms[2] || !geoms[3] || !geoms[4] || !geoms[5]) return "";
 
-                        // Kiểm tra luồn ngón cái dưới ngón 2/3
-                        const isThumbUnder = Boolean((isRh && geoms[1].ftX > knuckleX[2] - 2) || (!isRh && geoms[1].ftX < knuckleX[2] + 2));
+                        const isThumbUnder = Boolean((isRh && geoms[1].ftX > knuckleX[2] - 4) || (!isRh && geoms[1].ftX < knuckleX[2] + 4));
 
                         const orderedIds = isRh
                             ? (isThumbUnder ? [2, 3, 4, 5] : [1, 2, 3, 4, 5])
                             : (isThumbUnder ? [5, 4, 3, 2] : [5, 4, 3, 2, 1]);
 
-                        const xForeL = wx - ww * 1.12;
-                        const xForeR = wx + ww * 1.12;
-                        const xWristL = wx - ww;
-                        const xWristR = wx + ww;
+                        // Cổ tay & cẳng tay cân đối hài hòa với lòng bàn tay người thật
+                        const palmSpan = knuckleX[fourOrder[3]] - knuckleX[fourOrder[0]];
+                        const dynamicWristHalf = Math.max(szSpec.wristHalfW, Math.min(szSpec.wristHalfW * 1.18, palmSpan * 0.39));
+                        const xWristL = palmCenterX - dynamicWristHalf;
+                        const xWristR = palmCenterX + dynamicWristHalf;
+                        const xForeL = xWristL - 3.5 * sc;
+                        const xForeR = xWristR + 3.5 * sc;
+
                         const firstG = geoms[orderedIds[0]];
                         const lastG = geoms[orderedIds[orderedIds.length - 1]];
-
                         const leftIsThumb = orderedIds[0] === 1;
                         const rightIsThumb = orderedIds[orderedIds.length - 1] === 1;
-                        const webValleys = [];
 
-                        // Đường viền hợp nhất liền mạch từ cẳng tay -> gò ngón cái / cạnh bàn tay -> 5 ngón liền kẽ -> cổ tay -> cẳng tay
+                        // Đường cong nối cổ tay -> cạnh bàn tay siêu mượt, cong lồi nhẹ đều đặn (tuyệt đối KHÔNG tạo góc vuông hay gờ ngang!)
+                        const buildSideCurve = (fromX, fromY, toX, toY, isThumbSide, sideSign) => {
+                            const midX = (fromX + toX) * 0.5;
+                            const midY = (fromY + toY) * 0.5;
+                            const bulge = (isThumbSide ? 6.5 : 5.0) * sc * sideSign;
+                            return `C ${(fromX + (midX - fromX) * 0.5 + bulge * 0.55).toFixed(1)} ${(fromY + (midY - fromY) * 0.65).toFixed(1)}, ${(toX + (midX - toX) * 0.45 + bulge * 0.85).toFixed(1)} ${(toY + (midY - toY) * 0.45).toFixed(1)}, ${toX.toFixed(1)} ${toY.toFixed(1)}`;
+                        };
+
+                        const webValleys = [];
                         const segs = [
                             `M ${xForeL.toFixed(1)} ${forearmBotY}`,
                             `L ${xWristL.toFixed(1)} ${wristY.toFixed(1)}`,
-                            leftIsThumb
-                                ? `C ${(xWristL - 8 * sc).toFixed(1)} ${(wristY - 12 * sc).toFixed(1)}, ${(firstG.bLx - 4 * sc).toFixed(1)} ${(firstG.bLy + 12 * sc).toFixed(1)}, ${firstG.bLx.toFixed(1)} ${firstG.bLy.toFixed(1)}`
-                                : `C ${(xWristL - 5 * sc).toFixed(1)} ${(wristY - 16 * sc).toFixed(1)}, ${(firstG.bLx - 3 * sc).toFixed(1)} ${(firstG.bLy + 18 * sc).toFixed(1)}, ${firstG.bLx.toFixed(1)} ${firstG.bLy.toFixed(1)}`
+                            buildSideCurve(xWristL, wristY, firstG.bLx, firstG.bLy, leftIsThumb, -1)
                         ];
 
                         for (let i = 0; i < orderedIds.length; i++) {
                             const g = geoms[orderedIds[i]];
                             const nxt = (i < orderedIds.length - 1) ? geoms[orderedIds[i + 1]] : null;
-                            const prev = (i > 0) ? geoms[orderedIds[i - 1]] : null;
-
-                            // Điểm bắt đầu lên bờ trái (nếu kề sau ngón cái và bị gần nhau -> nối gọn không tự cắt!)
-                            let downEndRx = g.bRx, downEndRy = g.bRy;
-                            let nxtStartLx = nxt ? nxt.bLx : 0, nxtStartLy = nxt ? nxt.bLy : 0;
                             const isThumbWeb = nxt && (g.f === 1 || nxt.f === 1);
-                            if (nxt && downEndRx > nxtStartLx - 2.5) {
-                                // Đưa điểm nối kẽ lên nhẹ trên thân ngón để tránh tuyệt đối vòng xoắn tự cắt
-                                if (g.f === 1) {
-                                    downEndRx = g.bRx * 0.45 + g.mRx * 0.55;
-                                    downEndRy = g.bRy * 0.45 + g.mRy * 0.55;
-                                } else if (nxt.f === 1) {
-                                    nxtStartLx = nxt.bLx * 0.45 + nxt.mLx * 0.55;
-                                    nxtStartLy = nxt.bLy * 0.45 + nxt.mLy * 0.55;
-                                }
-                                if (downEndRx > nxtStartLx - 1.5) {
-                                    const midX = (downEndRx + nxtStartLx) * 0.5;
-                                    downEndRx = midX - 1.2;
-                                    nxtStartLx = midX + 1.2;
-                                }
-                            }
-                            if (prev && g.f === 1 && prev.bRx > g.bLx - 2.5) {
-                                // Đã được nối trực tiếp từ vòng trước ở trên
-                            }
 
-                            segs.push(`Q ${g.mLx.toFixed(1)} ${g.mLy.toFixed(1)} ${g.tLx.toFixed(1)} ${g.tLy.toFixed(1)}`);
-                            segs.push(`Q ${(g.tLx + g.ux * g.tipR * 1.04).toFixed(1)} ${(g.tLy + g.uy * g.tipR * 1.04).toFixed(1)} ${g.capX.toFixed(1)} ${g.capY.toFixed(1)}`);
-                            segs.push(`Q ${(g.tRx + g.ux * g.tipR * 1.04).toFixed(1)} ${(g.tRy + g.uy * g.tipR * 1.04).toFixed(1)} ${g.tRx.toFixed(1)} ${g.tRy.toFixed(1)}`);
-                            segs.push(`Q ${g.mRx.toFixed(1)} ${g.mRy.toFixed(1)} ${downEndRx.toFixed(1)} ${downEndRy.toFixed(1)}`);
+                            segs.push(`C ${g.mLx.toFixed(1)} ${g.mLy.toFixed(1)}, ${g.dLx.toFixed(1)} ${g.dLy.toFixed(1)}, ${g.tLx.toFixed(1)} ${g.tLy.toFixed(1)}`);
+                            segs.push(...fingerTipArcSegs(g));
+
+                            let endRx = g.bRx, endRy = g.bRy;
+                            let nxtLx = nxt ? nxt.bLx : 0, nxtLy = nxt ? nxt.bLy : 0;
 
                             if (nxt) {
-                                const wxMid = (downEndRx + nxtStartLx) * 0.5;
-                                const wyBase = Math.max(downEndRy, nxtStartLy);
-                                const wyDip = isThumbWeb ? (wyBase + 7.5 * sc) : (wyBase + 3.2 * sc);
+                                if (endRx > nxtLx - 3.0) {
+                                    if (g.f === 1) {
+                                        endRx = g.bRx * 0.42 + g.mRx * 0.58;
+                                        endRy = g.bRy * 0.42 + g.mRy * 0.58;
+                                    } else if (nxt.f === 1) {
+                                        nxtLx = nxt.bLx * 0.42 + nxt.mLx * 0.58;
+                                        nxtLy = nxt.bLy * 0.42 + nxt.mLy * 0.58;
+                                    }
+                                    if (endRx > nxtLx - 2.0) {
+                                        const mid = (endRx + nxtLx) * 0.5;
+                                        endRx = mid - 1.5;
+                                        nxtLx = mid + 1.5;
+                                    }
+                                }
+                                segs.push(`C ${g.dRx.toFixed(1)} ${g.dRy.toFixed(1)}, ${g.mRx.toFixed(1)} ${g.mRy.toFixed(1)}, ${endRx.toFixed(1)} ${endRy.toFixed(1)}`);
+
+                                const wxMid = (endRx + nxtLx) * 0.5;
+                                const wyBase = Math.max(endRy, nxtLy);
+                                const wyDip = isThumbWeb ? (wyBase + 7.5 * sc) : (wyBase + 3.6 * sc);
                                 webValleys.push({ x: wxMid, y: wyDip, isThumbWeb });
-                                segs.push(`Q ${wxMid.toFixed(1)} ${wyDip.toFixed(1)} ${nxtStartLx.toFixed(1)} ${nxtStartLy.toFixed(1)}`);
+                                segs.push(`Q ${wxMid.toFixed(1)} ${wyDip.toFixed(1)} ${nxtLx.toFixed(1)} ${nxtLy.toFixed(1)}`);
+                            } else {
+                                segs.push(`C ${g.dRx.toFixed(1)} ${g.dRy.toFixed(1)}, ${g.mRx.toFixed(1)} ${g.mRy.toFixed(1)}, ${endRx.toFixed(1)} ${endRy.toFixed(1)}`);
                             }
                         }
 
-                        segs.push(
-                            rightIsThumb
-                                ? `C ${(lastG.bRx + 4 * sc).toFixed(1)} ${(lastG.bRy + 12 * sc).toFixed(1)}, ${(xWristR + 8 * sc).toFixed(1)} ${(wristY - 12 * sc).toFixed(1)}, ${xWristR.toFixed(1)} ${wristY.toFixed(1)}`
-                                : `C ${(lastG.bRx + 3 * sc).toFixed(1)} ${(lastG.bRy + 18 * sc).toFixed(1)}, ${(xWristR + 5 * sc).toFixed(1)} ${(wristY - 16 * sc).toFixed(1)}, ${xWristR.toFixed(1)} ${wristY.toFixed(1)}`
-                        );
+                        segs.push(buildSideCurve(lastG.bRx, lastG.bRy, xWristR, wristY, rightIsThumb, 1));
                         segs.push(`L ${xForeR.toFixed(1)} ${forearmBotY} Z`);
                         const unifiedPath = segs.join(" ");
                         const clipId = "mvHandClip_" + handKey;
@@ -16269,138 +16546,110 @@
                         const accentCol = isRh ? "#f59e0b" : "#8b5cf6";
                         const tipGlowUrl = isRh ? "url(#mvRhTipGlow)" : "url(#mvLhTipGlow)";
 
-                        // Khai báo gradient mềm cho các ngón đang nhấn (tan dần về 0% trước khớp, không có đường cắt cứng!)
                         [1, 2, 3, 4, 5].forEach(f => {
                             const g = geoms[f];
                             if (g.press > 0.35) {
                                 const gid = `mvPressGrad_${handKey}_${f}`;
                                 defsParts.push(`
                                     <linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${g.ftX.toFixed(1)}" y1="${g.ftY.toFixed(1)}" x2="${g.kx.toFixed(1)}" y2="${g.ky.toFixed(1)}">
-                                        <stop offset="0%" stop-color="${accentCol}" stop-opacity="${isSolid ? "0.42" : "0.34"}"/>
-                                        <stop offset="55%" stop-color="${accentCol}" stop-opacity="${isSolid ? "0.14" : "0.12"}"/>
+                                        <stop offset="0%" stop-color="${accentCol}" stop-opacity="${isSolid ? "0.30" : "0.26"}"/>
+                                        <stop offset="50%" stop-color="${accentCol}" stop-opacity="${isSolid ? "0.09" : "0.08"}"/>
                                         <stop offset="100%" stop-color="${accentCol}" stop-opacity="0"/>
                                     </linearGradient>
                                 `);
                             }
                         });
 
-                        let out = `<g transform="rotate(${tilt.toFixed(2)} ${wx.toFixed(1)} ${(wristY + 10).toFixed(1)})">`;
+                        let out = `<g transform="rotate(${tilt.toFixed(2)} ${palmCenterX.toFixed(1)} ${(wristY + 14).toFixed(1)})">`;
 
                         // 0. Ngón cái luồn dưới lòng bàn tay (nếu có)
                         if (isThumbUnder) {
                             const tp = fingerClosedPath(geoms[1]);
-                            out += `<path d="${tp}" fill="${isSolid ? "url(#mvSkinBase)" : "url(#mvGlassBody)"}" stroke="${isSolid ? "#b88468" : "#e0f2fe"}" stroke-width="1.1" opacity="0.9"/>`;
+                            out += `<path d="${tp}" fill="${isSolid ? "url(#mvSkinBase)" : "url(#mvGlassBody)"}" filter="${isSolid ? "url(#mvSkin3D)" : "url(#mvGlass3D)"}" opacity="0.92"/>`;
                         }
 
-                        // 1. BÓNG ĐỔ / BÓNG TƯƠNG PHẢN LÊN PHÍM ĐÀN
+                        // 1. BÓNG ĐỔ MỀM LÊN PHÍM ĐÀN
                         if (isSolid) {
-                            out += `<path d="${unifiedPath}" fill="#0f172a" fill-opacity="0.01" filter="url(#mvKeyShadow)"/>`;
-                            out += `<path d="${unifiedPath}" transform="translate(0, 4)" fill="#0f172a" fill-opacity="0.14" filter="url(#mvSoftBlur)"/>`;
+                            out += `<path d="${unifiedPath}" fill="#0f172a" fill-opacity="0.01" filter="url(#mvSolidShadow)"/>`;
                         } else {
                             out += `<path d="${unifiedPath}" transform="translate(0, 2)" fill="#1e3a5f" filter="url(#mvGlassShadow)"/>`;
                         }
 
-                        // 2. THÂN BÀN TAY HỢP NHẤT LIỀN MẠCH (BASE + 3D VOLUME / FRESNEL RIM)
+                        // 2. KHỐI BÀN TAY 3D HỢP NHẤT LIỀN MẠCH (DA THẬT 3D MỊN / KÍNH 3D FRESNEL)
                         out += `<clipPath id="${clipId}"><path d="${unifiedPath}"/></clipPath>`;
                         if (isSolid) {
-                            out += `<path d="${unifiedPath}" fill="url(#mvSkinBase)"/>`;
-                            out += `<path d="${unifiedPath}" fill="#ffffff" filter="url(#mvSkinVolume)"/>`;
-                            out += `<ellipse cx="${wx.toFixed(1)}" cy="${(topKnuckleY + 25 * sc).toFixed(1)}" rx="${(pw * 0.85).toFixed(1)}" ry="${(32 * sc).toFixed(1)}" fill="url(#mvSkinDorsal)" clip-path="url(#${clipId})"/>`;
+                            out += `<path d="${unifiedPath}" fill="url(#mvSkinBase)" filter="url(#mvSkin3D)"/>`;
                         } else {
-                            out += `<path d="${unifiedPath}" fill="url(#mvGlassBody)"/>`;
-                            out += `<ellipse cx="${wx.toFixed(1)}" cy="${(topKnuckleY + 24 * sc).toFixed(1)}" rx="${(pw * 0.86).toFixed(1)}" ry="${(34 * sc).toFixed(1)}" fill="url(#mvGlassDorsal)" clip-path="url(#${clipId})"/>`;
-                            // Hiệu ứng Fresnel Rim-Light phát sáng viền kính 3D như ảnh mẫu
-                            out += `<path d="${unifiedPath}" fill="#ffffff" filter="url(#mvFresnelRim)"/>`;
+                            out += `<path d="${unifiedPath}" fill="url(#mvGlassBody)" filter="url(#mvGlass3D)"/>`;
                         }
 
-                        // 3. CHI TIẾT GIẢI PHẪU 3D MỀM MẠI (CLIP GỌN TRONG BÀN TAY)
+                        // 3. CHI TIẾT GIẢI PHẪU TINH TẾ BÊN TRONG KHỐI (KHÔNG CÓ CHẤM TỐI THÔ!)
                         out += `<g clip-path="url(#${clipId})">`;
 
-                        // 3a. Gân mu bàn tay & khối khớp MCP làm mềm bằng blur (không bị chấm tròn cứng)
+                        // Nổi khớp gốc MCP siêu mềm bằng blur (tạo khối mu bàn tay thanh thoát)
                         out += `<g filter="url(#mvMicroBlur)">`;
                         [2, 3, 4, 5].forEach(f => {
                             const g = geoms[f];
-                            const txEnd = wx + (g.kx - wx) * 0.34;
-                            const tyEnd = wristY - 5 * sc;
-                            out += `<line x1="${g.kx.toFixed(1)}" y1="${(g.ky + 6 * sc).toFixed(1)}" x2="${txEnd.toFixed(1)}" y2="${tyEnd.toFixed(1)}" stroke="${isSolid ? "#fff4ea" : "#e0f2fe"}" stroke-width="${(2.4 * sc).toFixed(1)}" stroke-opacity="${isSolid ? "0.32" : "0.18"}" stroke-linecap="round"/>`;
-                            out += `<ellipse cx="${g.kx.toFixed(1)}" cy="${(g.ky + 4 * sc).toFixed(1)}" rx="${(5.4 * sc).toFixed(1)}" ry="${(2.8 * sc).toFixed(1)}" fill="${isSolid ? "#fff8f2" : "#f0f9ff"}" fill-opacity="${isSolid ? "0.36" : "0.22"}"/>`;
-                        });
-                        // Bóng kẽ ngón mềm mại (interdigital ambient occlusion có blur -> hoàn toàn tự nhiên)
-                        webValleys.forEach(w => {
-                            out += `<ellipse cx="${w.x.toFixed(1)}" cy="${(w.y + 1).toFixed(1)}" rx="${(w.isThumbWeb ? 6.5 : 3.8) * sc}" ry="${(w.isThumbWeb ? 4.8 : 2.8) * sc}" fill="${isSolid ? "#a8694c" : "#1e3a5f"}" fill-opacity="${isSolid ? "0.14" : "0.16"}"/>`;
+                            out += `<ellipse cx="${g.kx.toFixed(1)}" cy="${(g.ky + 4 * sc).toFixed(1)}" rx="${(5.0 * sc).toFixed(1)}" ry="${(2.6 * sc).toFixed(1)}" fill="${isSolid ? "#fff8f2" : "#f0f9ff"}" fill-opacity="${isSolid ? "0.26" : "0.18"}"/>`;
                         });
                         out += `</g>`;
 
-                        // 3b. Từng ngón: dải sáng trụ 3D + hiệu ứng nhấn mềm tan dần + nếp gấp khớp + móng tay thật
+                        // Từng ngón: ánh sáng nhấn mềm + nếp gấp khớp thanh mảnh + móng tay 3D tự nhiên
                         [1, 2, 3, 4, 5].forEach(f => {
                             const g = geoms[f];
                             if (f === 1 && isThumbUnder) return;
                             const isPressed = g.press > 0.35;
 
-                            // Dải highlight chạy dọc sống lưng ngón tay tạo khối tròn 3D
-                            out += `<path d="M ${g.kx.toFixed(1)} ${g.ky.toFixed(1)} Q ${g.mx.toFixed(1)} ${g.my.toFixed(1)} ${g.ftX.toFixed(1)} ${g.ftY.toFixed(1)}" fill="none" stroke="${isSolid ? "#fffaf5" : "#f0f9ff"}" stroke-width="${(g.midR * 0.56).toFixed(1)}" stroke-opacity="${isSolid ? "0.24" : "0.18"}" stroke-linecap="round"/>`;
-
-                            // Ánh sáng nhấn phím mượt mà tan dần về gốc ngón (không bị viền ống cắt ngang!)
                             if (isPressed) {
                                 const fp = fingerClosedPath(g);
                                 out += `<path d="${fp}" fill="url(#mvPressGrad_${handKey}_${f})"/>`;
                             }
 
-                            // Nếp gấp khớp giữa (PIP) và khớp xa (DIP) tinh tế
                             const drawCrease = (cx, cy, r, op) => {
-                                const x1 = cx + g.lx * (r * 0.50), y1 = cy + g.ly * (r * 0.50);
-                                const x2 = cx + g.rx * (r * 0.50), y2 = cy + g.ry * (r * 0.50);
-                                out += `<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${(cx - g.ux * 1.5).toFixed(1)} ${(cy - g.uy * 1.5).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${isSolid ? "#a86d52" : "#dbeafe"}" stroke-width="0.9" stroke-opacity="${op}" stroke-linecap="round"/>`;
+                                const x1 = cx + g.lx * (r * 0.42), y1 = cy + g.ly * (r * 0.42);
+                                const x2 = cx + g.rx * (r * 0.42), y2 = cy + g.ry * (r * 0.42);
+                                out += `<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${(cx - g.ux * 1.3).toFixed(1)} ${(cy - g.uy * 1.3).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${isSolid ? "#b0765b" : "#e0f2fe"}" stroke-width="0.8" stroke-opacity="${op}" stroke-linecap="round"/>`;
                             };
-                            drawCrease(g.mx, g.my, g.midR, isSolid ? "0.28" : "0.22");
-                            if (f !== 1) drawCrease(g.dipX, g.dipYpt, g.tipR, isSolid ? "0.18" : "0.14");
+                            drawCrease(g.p1x, g.p1y, g.pipR, isSolid ? "0.20" : "0.16");
+                            if (f !== 1) drawCrease(g.p2x, g.p2y, g.dipR, isSolid ? "0.13" : "0.11");
 
-                            // Móng tay 3D bo tròn tự nhiên ở đầu ngón
                             const nailAngle = (Math.atan2(g.uy, g.ux) * 180) / Math.PI;
-                            const nailX = g.ftX + g.ux * (g.tipR * 0.22);
-                            const nailY = g.ftY + g.uy * (g.tipR * 0.22);
-                            const nailRx = g.tipR * (0.62 - g.press * 0.08);
-                            const nailRy = g.tipR * 0.54;
+                            const nailX = g.ftX + g.ux * (g.tipR * 0.16);
+                            const nailY = g.ftY + g.uy * (g.tipR * 0.16);
+                            const nailRx = g.tipR * (0.56 - g.press * 0.05);
+                            const nailRy = g.tipR * 0.48;
                             if (isSolid) {
-                                out += `<ellipse cx="${nailX.toFixed(1)}" cy="${nailY.toFixed(1)}" rx="${nailRx.toFixed(1)}" ry="${nailRy.toFixed(1)}" transform="rotate(${nailAngle.toFixed(1)} ${nailX.toFixed(1)} ${nailY.toFixed(1)})" fill="url(#mvSkinNail)" stroke="#cf9a82" stroke-width="0.6"/>`;
-                                out += `<ellipse cx="${(nailX - g.ux * 1.1).toFixed(1)}" cy="${(nailY - g.uy * 1.1).toFixed(1)}" rx="${(nailRx * 0.45).toFixed(1)}" ry="${(nailRy * 0.28).toFixed(1)}" transform="rotate(${nailAngle.toFixed(1)} ${(nailX - g.ux * 1.1).toFixed(1)} ${(nailY - g.uy * 1.1).toFixed(1)})" fill="#ffffff" fill-opacity="0.70"/>`;
+                                out += `<ellipse cx="${nailX.toFixed(1)}" cy="${nailY.toFixed(1)}" rx="${nailRx.toFixed(1)}" ry="${nailRy.toFixed(1)}" transform="rotate(${nailAngle.toFixed(1)} ${nailX.toFixed(1)} ${nailY.toFixed(1)})" fill="url(#mvSkinNail)" stroke="#cfa08c" stroke-width="0.5" stroke-opacity="0.68"/>`;
+                                out += `<ellipse cx="${(nailX - g.ux * 0.9).toFixed(1)}" cy="${(nailY - g.uy * 0.9).toFixed(1)}" rx="${(nailRx * 0.42).toFixed(1)}" ry="${(nailRy * 0.25).toFixed(1)}" transform="rotate(${nailAngle.toFixed(1)} ${(nailX - g.ux * 0.9).toFixed(1)} ${(nailY - g.uy * 0.9).toFixed(1)})" fill="#ffffff" fill-opacity="0.65"/>`;
                             } else {
-                                out += `<ellipse cx="${nailX.toFixed(1)}" cy="${nailY.toFixed(1)}" rx="${nailRx.toFixed(1)}" ry="${nailRy.toFixed(1)}" transform="rotate(${nailAngle.toFixed(1)} ${nailX.toFixed(1)} ${nailY.toFixed(1)})" fill="#e0f2fe" fill-opacity="0.28" stroke="#ffffff" stroke-width="0.65" stroke-opacity="0.68"/>`;
+                                out += `<ellipse cx="${nailX.toFixed(1)}" cy="${nailY.toFixed(1)}" rx="${nailRx.toFixed(1)}" ry="${nailRy.toFixed(1)}" transform="rotate(${nailAngle.toFixed(1)} ${nailX.toFixed(1)} ${nailY.toFixed(1)})" fill="#e0f2fe" fill-opacity="0.22" stroke="#ffffff" stroke-width="0.6" stroke-opacity="0.58"/>`;
                             }
                         });
 
-                        out += `</g>`; // Kết thúc clipPath
+                        out += `</g>`;
 
                         // 4. ĐƯỜNG VIỀN SẮC NÉT NGOÀI CÙNG
                         if (isSolid) {
-                            out += `<path d="${unifiedPath}" fill="none" stroke="#b98769" stroke-width="0.95" stroke-opacity="0.68" stroke-linejoin="round"/>`;
+                            out += `<path d="${unifiedPath}" fill="none" stroke="#c08e72" stroke-width="0.7" stroke-opacity="0.45" stroke-linejoin="round"/>`;
                         } else {
-                            // Viền mảnh xanh thép bên ngoài + viền sáng trắng bên trong -> nổi bật tuyệt đối cả trên phím trắng lẫn phím đen
-                            out += `<path d="${unifiedPath}" fill="none" stroke="#6488b8" stroke-width="2.1" stroke-opacity="0.40" stroke-linejoin="round"/>`;
-                            out += `<path d="${unifiedPath}" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-opacity="0.95" stroke-linejoin="round"/>`;
+                            out += `<path d="${unifiedPath}" fill="none" stroke="#4f74a3" stroke-width="1.6" stroke-opacity="0.32" stroke-linejoin="round"/>`;
+                            out += `<path d="${unifiedPath}" fill="none" stroke="#ffffff" stroke-width="1.25" stroke-opacity="0.94" stroke-linejoin="round"/>`;
                         }
 
-                        // 5. HÀO QUANG CHẠM PHÍM + HUY HIỆU SỐ NGÓN (1–5) RÕ NÉT TRÊN NGÓN ĐANG BẤM
+                        // 5. HÀO QUANG CHẠM PHÍM + HUY HIỆU SỐ NGÓN (1–5) TRÒN SẮC NÉT NHƯ ẢNH MẪU
                         [1, 2, 3, 4, 5].forEach(f => {
                             const g = geoms[f];
                             const isPressed = g.press > 0.35;
                             if (isPressed) {
-                                const rGlow = Math.max(15, g.tipR * 2.15);
-                                const rBadge = Math.max(8.4, g.tipR * 1.12);
+                                const rGlow = Math.max(15, g.tipR * 2.05);
+                                const rBadge = Math.max(8.4, g.tipR * 1.06);
                                 out += `<circle cx="${g.ftX.toFixed(1)}" cy="${g.ftY.toFixed(1)}" r="${rGlow.toFixed(1)}" fill="${tipGlowUrl}"/>`;
-                                out += `<circle cx="${g.ftX.toFixed(1)}" cy="${g.ftY.toFixed(1)}" r="${rBadge.toFixed(1)}" fill="${accentCol}" stroke="#ffffff" stroke-width="1.8"/>`;
-                                out += `<text x="${g.ftX.toFixed(1)}" y="${(g.ftY + 3.6).toFixed(1)}" text-anchor="middle" fill="${isRh ? "#0f172a" : "#ffffff"}" font-size="${(10.5 * Math.max(0.92, sc * 0.94)).toFixed(1)}" font-weight="900">${f}</text>`;
+                                out += `<circle cx="${g.ftX.toFixed(1)}" cy="${g.ftY.toFixed(1)}" r="${rBadge.toFixed(1)}" fill="${isSolid ? accentCol : "#ffffff"}" stroke="${isSolid ? "#ffffff" : accentCol}" stroke-width="1.8"/>`;
+                                out += `<text x="${g.ftX.toFixed(1)}" y="${(g.ftY + 3.6).toFixed(1)}" text-anchor="middle" fill="${isSolid ? (isRh ? "#0f172a" : "#ffffff") : "#0f172a"}" font-size="${(10.4 * Math.max(0.92, sc * 0.94)).toFixed(1)}" font-weight="900">${f}</text>`;
                             } else if (this.showSheetFingering) {
-                                out += `<text x="${g.ftX.toFixed(1)}" y="${(g.ftY + 2.8).toFixed(1)}" text-anchor="middle" fill="${isSolid ? "#8a5a40" : "#1e3a5f"}" font-size="${(8.0 * Math.max(0.9, sc * 0.92)).toFixed(1)}" font-weight="800" opacity="${isSolid ? "0.48" : "0.62"}">${f}</text>`;
+                                out += `<text x="${g.ftX.toFixed(1)}" y="${(g.ftY + 2.8).toFixed(1)}" text-anchor="middle" fill="${isSolid ? "#855942" : "#1e3a5f"}" font-size="${(7.8 * Math.max(0.9, sc * 0.92)).toFixed(1)}" font-weight="800" opacity="${isSolid ? "0.42" : "0.52"}">${f}</text>`;
                             }
                         });
-
-                        // 6. NHÃN PHÂN BIỆT TAY PHẢI / TAY TRÁI GỌN GÀNG TRÊN CỔ TAY (KHÔNG BỊ CẮT MÉP DƯỚI)
-                        const tagW = 68 * Math.max(0.9, sc * 0.92);
-                        const tagY = Math.min(156, wristY + 6);
-                        out += `<rect x="${(wx - tagW / 2).toFixed(1)}" y="${(tagY - 8.5).toFixed(1)}" width="${tagW.toFixed(1)}" height="13.5" rx="6.75" fill="${isSolid ? "rgba(255,255,255,0.86)" : "rgba(15,23,42,0.58)"}" stroke="${accentCol}" stroke-width="0.9"/>`;
-                        out += `<circle cx="${(wx - tagW / 2 + 8).toFixed(1)}" cy="${(tagY - 1.8).toFixed(1)}" r="2.8" fill="${accentCol}"/>`;
-                        out += `<text x="${(wx + 3.5).toFixed(1)}" y="${(tagY + 1.2).toFixed(1)}" text-anchor="middle" fill="${isSolid ? "#334155" : "#f8fafc"}" font-size="8.2" font-weight="800">${isRh ? "Tay phải" : "Tay trái"} (${szSpec.tag})</text>`;
 
                         out += `</g>`;
                         return out;
@@ -19920,6 +20169,12 @@
                 render() {
                     const root = document.getElementById("sheetsScreen");
                     if (!root) return;
+                    if (!this._uiPrefsLoaded) {
+                        this.loadUiPrefs();
+                        this._uiPrefsLoaded = true;
+                    } else {
+                        this.saveUiPrefs();
+                    }
                     const list = this.ensureSeededLibrary();
                     const esc = (s) => this.escHtml(s);
 
@@ -21396,7 +21651,7 @@
                         const inpAbB = root.querySelector("#inpAbB");
                         if (inpAbB) inpAbB.addEventListener("change", e => { this.abEndBar = Math.max(this.abStartBar, Math.min(sh.bars, Number(e.target.value) || sh.bars)); if (this.studioMode === "wait") this.startWaitMode(); else this.render(); });
                         const chkM = root.querySelector("#chkStudioMetro");
-                        if (chkM) chkM.addEventListener("change", e => { this.metroOn = e.target.checked; });
+                        if (chkM) chkM.addEventListener("change", e => { this.metroOn = e.target.checked; this.saveUiPrefs(); });
 
                         const doSaveSheet = () => {
                             if (inpT) sh.title = inpT.value.trim() || "Bản nhạc mới";
@@ -21515,6 +21770,7 @@
                         const chkAutoSync = root.querySelector("#chkRefAutoSync");
                         if (chkAutoSync) chkAutoSync.addEventListener("change", e => {
                             this.refAutoSync = e.target.checked;
+                            this.saveUiPrefs();
                             if (this.refAutoSync) { this.syncRefSliceToBar(this.selBar || 1); this.render(); }
                         });
                         const bRefZOut = root.querySelector("#btnRefZoomOut");
@@ -21541,6 +21797,7 @@
                                     if (this.compareLayout === "side") refPaneEl.style.width = v + "%";
                                     else refPaneEl.style.height = Math.round(v * 4.5) + "px";
                                 }
+                                this.saveUiPrefs();
                             });
                         }
                         const inpRefFiles = root.querySelector("#inpRefFiles");
